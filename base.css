@@ -1,3 +1,4 @@
+/* shared base: design tokens, colours, fonts and every component. Desktop and phone layouts are in desktop.css and mobile.css. */
 :root{
   --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
   --n0:#fff;--n50:#f7f7f8;--n100:#efeff1;--n200:#e1e1e5;--n300:#c9c9cf;--n400:#a2a2ab;--n500:#7b7b85;--n600:#5a5a63;--n700:#3e3e45;--n800:#27272c;--n900:#17171a;--n950:#0b0b0d;
@@ -9,32 +10,30 @@
 [data-theme=light]{--bg:var(--n0);--surface:var(--n50);--surface-2:var(--n100);--line:var(--n200);--ink:var(--n950);--muted:var(--n600);color-scheme:light}
 [data-theme=dark]{--bg:var(--n950);--surface:var(--n900);--surface-2:var(--n800);--line:var(--n700);--ink:var(--n50);--muted:var(--n400);color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--font-body);transition:background-color .25s ease,color .25s ease}
 h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.1;letter-spacing:-.015em}
 [lang=ar] h1,[lang=ar] h2,[lang=ar] h3{letter-spacing:0;line-height:1.35}
-a{color:inherit}ul,ol{list-style:none;padding:0}
+a{color:inherit}
+ul,ol{list-style:none;padding:0}
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
-
 /* header + page dots */
 .top{position:fixed;inset-inline:0;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(16px,4vw,32px);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .brand{font:800 1.25rem var(--font-display);text-decoration:none}
 .ctl{display:flex;gap:8px}
 .chip{font:500 .875rem var(--font-body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer;text-decoration:none;transition:background-color .2s}
 .chip:active{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine){.chip:hover{background:var(--surface-2)}}
 .dots{position:fixed;inset-inline-end:12px;top:50%;transform:translateY(-50%);z-index:30;display:grid;gap:10px;padding:10px 6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .dots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;cursor:pointer;background:var(--n400);transition:height .25s var(--ease-out),background-color .2s}
 .dots button[aria-current=true]{height:26px;background:var(--violet)}
-.dots button{position:relative}.dots button::after{content:"";position:absolute;inset:-8px -10px}
-
+.dots button{position:relative}
+.dots button::after{content:"";position:absolute;inset:-8px -10px}
 /* slides: one full screen each, snap like a feed */
 .slide{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;padding:84px clamp(16px,5vw,64px) 40px;display:grid;align-content:center;justify-items:center;text-align:center;position:relative;overflow:hidden}
 .slide[hidden]{display:none}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out);transition-delay:calc(var(--i,0)*70ms)}
 .is-active .rv{opacity:1;transform:none}
 [data-theme=dark] .hero{background:radial-gradient(900px 480px at 50% 0,color-mix(in srgb,var(--violet) 26%,transparent),transparent)}
-
 /* shared bits */
 .tag{font:500 .8125rem var(--font-mono);padding:5px 13px;border-radius:999px;color:var(--n950);background:var(--c);white-space:nowrap;display:inline-block}
 .tag.w{color:#fff}
@@ -42,12 +41,10 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mint) 60%,transparent)}70%,100%{box-shadow:0 0 0 12px transparent}}
 .btn{font:700 1rem var(--font-body);padding:14px 26px;border-radius:14px;border:2px solid var(--ink);text-decoration:none;display:inline-block;color:var(--ink);transition:background-color .15s ease,color .15s ease}
 .btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
-@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--ink);color:var(--bg)}.btn.primary:hover{background:var(--n950);border-color:var(--n950);color:#fff}[data-theme=dark] .btn.primary:hover{background:#fff;border-color:#fff;color:var(--n950)}}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:rotate(var(--r)) scale(.9)}to{opacity:1;transform:rotate(var(--r))}}
-
 /* 1. about */
 .hero{gap:18px}
 .hero h1{font-size:clamp(2.7rem,8.2vw,6.8rem);max-width:16ch;text-wrap:balance}
@@ -68,7 +65,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .hint svg{animation:nudge 1.6s var(--ease-out) infinite}
 @keyframes nudge{50%{transform:translateY(5px)}}
 .moved .hint{opacity:0}
-
 /* 2. projects: a pile of real-looking cards. The front one is the project; the ones behind are fanned out a little */
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
 .work{align-content:center;gap:4px;padding-block:70px 16px;padding-inline:clamp(8px,2vw,28px) clamp(36px,3.4vw,52px)}
@@ -123,7 +119,9 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .dkknob svg{stroke:#fff}
 .vs{height:100%;display:grid;grid-template-rows:auto auto 1fr auto;font-family:var(--font-mono);direction:ltr;text-align:left}
 .vs-bar{display:flex;align-items:center;gap:7px;padding:8px 12px;background:#101014;color:var(--n400);font:500 .6875rem var(--font-mono);border-block-end:1px solid #26262d}
-.vs-bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.vs-bar i:nth-child(2){background:#febc2e}.vs-bar i:nth-child(3){background:#28c840}
+.vs-bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.vs-bar i:nth-child(2){background:#febc2e}
+.vs-bar i:nth-child(3){background:#28c840}
 .vs-bar span{margin-inline:auto;transform:translateX(-18px)}
 .vs-tabs{display:flex;background:#101014;font:500 .75rem var(--font-mono)}
 .vs-tabs span{padding:7px 16px;color:var(--n500);border-inline-end:1px solid #26262d}
@@ -134,7 +132,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .vs-code code{font:inherit;color:#e4e4ea}
 .vs-status{display:flex;justify-content:space-between;gap:10px;padding:5px 12px;background:var(--c);color:var(--n950);font:500 .6875rem var(--font-mono)}
 .vs-status.w{color:#fff}
-
 /* the brief: a lit panel. A light follows the pointer, a bright edge slowly circles the border, and the way in is its footer */
 .dkpanel{--pad:clamp(18px,2vw,30px);position:relative;isolation:isolate;display:grid;grid-template-rows:1fr auto;overflow:hidden;border-radius:20px;
   background:linear-gradient(140deg,color-mix(in srgb,var(--c) 14%,var(--surface)),color-mix(in srgb,var(--c) 3%,var(--surface)) 62%);
@@ -164,14 +161,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 [dir=rtl] .dkarrow svg{transform:scaleX(-1)}
 .dkgo:active .dkarrow{scale:.92}
 .dkgo:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
-@media (hover:hover) and (pointer:fine){
-  .dkgo:hover,.dkgo:focus-visible{color:var(--n950)}
-  .dkgo.w:hover,.dkgo.w:focus-visible{color:#fff}
-  .dkgo:hover::before,.dkgo:focus-visible::before{transform:scaleX(1)}
-  .dkgo:hover .dkarrow{background:var(--n950);border-color:var(--n950);color:#fff}
-  .dkgo:hover .dkarrow svg{transform:translate(3px,-3px)}
-  [dir=rtl] .dkgo:hover .dkarrow svg{transform:scaleX(-1) translate(3px,-3px)}
-}
 .dkcard[data-d="0"] .dkmain>*{animation:rise .45s var(--ease-out) both}
 .dkcard[data-d="0"] .dkmain>*:nth-child(2){animation-delay:70ms}
 @media(max-height:800px){
@@ -188,9 +177,7 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
   .dkgo{padding-block:12px;font-size:1.05rem}
   .dkarrow{width:40px}
 }
-@media(max-width:860px){.dkcard{min-height:0}.dksplit{grid-template-columns:1fr;height:auto}.dksplit .dkpane.biz{min-height:120px}.dkseam{display:none}.dklabels{grid-template-columns:1fr}.dklabels .dkchip.t{display:none}.dkcols{grid-template-columns:1fr}.dkwhat{max-width:none}}
 @media (prefers-reduced-motion:reduce){.dkcard,.dkface,.dkgo::before,.dkarrow,.dkarrow svg{transition:none}.dkpanel::after{animation:none}.dkcard[data-d="0"] .dkmain>*{animation:none}}
-
 /* 3-5. project slides */
 .proj{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-content:center;justify-items:stretch;text-align:start;max-width:1240px;margin-inline:auto;width:100%}
 .proj .info{display:grid;gap:16px;align-content:center;justify-items:start}
@@ -221,8 +208,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .chart .g{transition:opacity .3s ease}
 .chart[data-lens=anomaly] .g-fore,.chart[data-lens=forecast] .g-anom{opacity:0}
 .note{font-size:.8125rem;color:var(--muted)}
-@media(max-width:860px){.proj{grid-template-columns:1fr;align-content:start}.stage{min-height:0}}
-
 /* overview: three large cards */
 .overview{gap:18px;align-content:center}
 .overview h2{font-size:clamp(2.2rem,5vw,3.6rem)}
@@ -240,15 +225,14 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .date{font:500 .8125rem var(--font-mono);color:var(--muted)}
 .hl{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 70%,transparent) 58%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding-inline:.12em;margin-inline:-.12em}
 .ovcard p{color:var(--muted);font-size:1rem}
-.ovcard p.role{color:var(--ink)}.ovcard p.role b{font-weight:700}
+.ovcard p.role{color:var(--ink)}
+.ovcard p.role b{font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips li{font:500 .75rem var(--font-mono);padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .olinks{display:flex;flex-wrap:wrap;gap:8px}
 .olinks a{font:500 .875rem var(--font-body);padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s}
-@media (hover:hover) and (pointer:fine){.olinks a:hover{border-color:var(--c)}}
 .ovcard .ask{margin-block-start:auto;font:700 1rem var(--font-body);background:var(--c);color:var(--n950);border:0;border-radius:14px;padding:13px 22px;cursor:pointer;transition:background-color .15s ease,color .15s ease}
 .ovcard .ask.w{color:#fff}
-@media (hover:hover) and (pointer:fine){.ovcard:hover{border-color:var(--c)}.ovcard .ask:hover{background:var(--ink);color:var(--bg)}}
 .morelist{width:min(100%,1180px);text-align:start;margin-block-start:4px}
 .morelist h3{font-size:1.25rem;margin-block-end:6px}
 .morelist details{border-block-start:1px solid var(--line)}
@@ -272,7 +256,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .mine{list-style:none;display:grid;gap:12px}
 .mine li{position:relative;padding-inline-start:26px;font-weight:500}
 .mine li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--c)}
-
 /* contact: a big typographic list; each row fills with its colour on hover */
 .contact{align-content:center;justify-items:stretch;text-align:start}
 .cwrap{width:min(100%,1040px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:clamp(24px,5vw,64px);align-items:center}
@@ -289,25 +272,15 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .crow .ca{grid-column:2;grid-row:1/3;width:44px;height:44px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;transition:transform .35s var(--ease-out),background-color .2s,color .2s}
 [dir=rtl] .crow .ca svg{transform:scaleX(-1)}
 .crow:active{transform:scale(.99)}
-@media (hover:hover) and (pointer:fine){
-  a.crow:hover,a.crow:focus-visible{color:var(--n950)}
-  a.crow:hover::before,a.crow:focus-visible::before{transform:scaleX(1)}
-  a.crow:hover .cv,a.crow:focus-visible .cv{color:color-mix(in srgb,var(--n950) 70%,transparent)}
-  a.crow:hover .ca,a.crow:focus-visible .ca{transform:translate(4px,-4px) rotate(0)}
-  [dir=rtl] a.crow:hover .ca{transform:translate(-4px,-4px)}
-}
 .crow.unset{opacity:.45}
 .crow.unset .ca{border-style:dashed}
-@media(max-width:820px){.cwrap{grid-template-columns:1fr}.chead{text-align:center;justify-items:center}}
 .credit{position:absolute;inset-inline:0;bottom:16px;font-size:.75rem;color:var(--muted)}
-
 /* language swap + theme reveal */
 [data-i18n],#ask,.proj>*{transition:opacity .18s ease}
 .swapping [data-i18n],.swapping #ask,.swapping .proj>*{opacity:0}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){clip-path:circle(0 at var(--tx,50%) var(--ty,0));animation:reveal .55s var(--ease-in-out) forwards}
 @keyframes reveal{to{clip-path:circle(150% at var(--tx,50%) var(--ty,0))}}
-
 @media (prefers-reduced-motion:reduce){
   .dkcard{transition:none}.dkcard[data-d="0"] .dkmain>*{animation:none}
   .is-active .knob{animation:none}
@@ -319,8 +292,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
   .panel{animation:none}
   ::view-transition-new(root){animation:none;clip-path:none}
 }
-
-
 /* tuning after the first look: calmer fan, text aligned to the start, a tighter body so the whole card fits */
 .dkcard{text-align:start}
 .dkcard[data-d="1"]{transform:translate(8px,calc(var(--peek) * -1)) rotate(.8deg) scaleX(.975)}
@@ -331,7 +302,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .dkface{padding-bottom:clamp(20px,2.6vh,30px)}
 .dkmain{gap:clamp(12px,1.8vh,20px)}
 .dkgo{padding-block:clamp(12px,2vh,20px)}
-
 /* second pass: back cards lean the other way so their titles stay readable, and the brief is more compact */
 .dkcard[data-d="1"]{transform:translate(-8px,calc(var(--peek) * -1)) rotate(-.8deg) scaleX(.975)}
 .dkcard[data-d="2"]{transform:translate(9px,calc(var(--peek) * -2)) rotate(.9deg) scaleX(.95)}
@@ -345,9 +315,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .dkarrow{width:clamp(40px,3vw,50px)}
 .dkcard{min-height:calc(100svh - 262px)}
 @media(max-height:800px){.dkcard{min-height:calc(100svh - 236px)}}
-@media(max-width:860px){.dkcard{min-height:0}}
-
-
 /* ===== deep-dive pages, themed by the project ===== */
 .proj[data-p]{--ink:#f4f4f8;--muted:#bdbdcc;--surface:rgba(255,255,255,.07);--surface-2:rgba(255,255,255,.12);--line:rgba(255,255,255,.22);color:var(--ink);color-scheme:dark;isolation:isolate;
   max-width:none;padding-inline:max(clamp(16px,5vw,64px),calc((100vw - 1240px) / 2))}
@@ -358,7 +325,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .proj[data-p] .tabs button[aria-selected=true].w{color:#fff}
 .proj[data-p] .stage{color:var(--ink)}
 .proj[data-p] .frame{background:rgba(0,0,0,.35)}
-
 /* Ma'al: a finance dashboard at night. Grid, a glow, a faint trend line, a glass panel, and the chart draws itself */
 .proj[data-p=maal]{background:radial-gradient(900px 520px at 82% 6%,rgba(108,77,255,.42),transparent 62%),radial-gradient(700px 420px at 6% 100%,rgba(47,168,255,.18),transparent 60%),linear-gradient(180deg,#0c0a1c,#161033)}
 .proj[data-p=maal]::before{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 88%);mask-image:linear-gradient(180deg,#000,transparent 88%)}
@@ -367,7 +333,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .proj[data-p=maal] .stage{border-radius:24px;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 24px 60px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
 .proj[data-p=maal] .chart>path:first-of-type{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s var(--ease-out) .15s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-
 /* Zamil PLM: a blueprint. Drafting grid, a double border like a drawing sheet, a title block, a dimension line under the title */
 .proj[data-p=plm]{background:radial-gradient(1000px 600px at 50% 0,#1d4676 0,#112b50 55%,#0a1b34 100%)}
 .proj[data-p=plm]::before{background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:96px 96px,96px 96px,16px 16px,16px 16px}
@@ -382,7 +347,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .pl-title div:first-child{border-inline-start:0}
 .pl-title span{color:rgba(255,255,255,.62)}
 .pl-title b{font-weight:500;color:#fff}
-
 /* World Cup and AFC 2027: a pitch under floodlights, with a scoreboard panel */
 .proj:is([data-p=afc],[data-p=wc]){background:repeating-linear-gradient(90deg,#0b4a33 0 9.09%,#0e5a3f 9.09% 18.18%)}
 .proj:is([data-p=afc],[data-p=wc])::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1050 680' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='rgb(255,255,255)' stroke-opacity='.28' stroke-width='3'%3E%3Crect x='25' y='25' width='1000' height='630'/%3E%3Cpath d='M525 25V655'/%3E%3Ccircle cx='525' cy='340' r='86'/%3E%3Crect x='25' y='165' width='165' height='350'/%3E%3Crect x='860' y='165' width='165' height='350'/%3E%3Crect x='25' y='255' width='60' height='170'/%3E%3Crect x='965' y='255' width='60' height='170'/%3E%3C/g%3E%3Ccircle cx='525' cy='340' r='6' fill='rgb(255,255,255)' fill-opacity='.35'/%3E%3C/svg%3E") center/cover no-repeat}
@@ -394,9 +358,7 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .proj:is([data-p=afc],[data-p=wc]) .stage{border-radius:18px;background:rgba(4,22,15,.78);border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 60px -24px rgba(0,0,0,.8)}
 .proj:is([data-p=afc],[data-p=wc]) .tabs button{background:rgba(0,0,0,.35);border-radius:10px}
 @media (prefers-reduced-motion:reduce){.proj[data-p=maal] .chart>path:first-of-type{animation:none;stroke-dashoffset:0}}
-@media(max-width:860px){.pl-title{display:none}}
 .proj:is([data-p=afc],[data-p=wc]) .tabs button[aria-selected=true]{background:var(--c);border-color:var(--c);color:var(--n950)}
-
 /* page 1: get-to-know-me magnets you can drag around */
 .mag{position:relative;display:grid;gap:12px;width:min(100%,860px);margin-block-start:6px;padding:14px 18px;border-radius:20px;border:1px dashed var(--line);background:color-mix(in srgb,var(--surface) 60%,transparent)}
 .magrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px}
@@ -409,7 +371,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 [lang=ar] .magnet{letter-spacing:0}
 .magnet.held{cursor:grabbing;transition:box-shadow .2s ease;z-index:3;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 58%,#000),0 22px 26px -10px rgba(0,0,0,.45);transform:translate(var(--x,0px),var(--y,0px)) rotate(0deg) scale(1.06)}
 .magnet:active:not(.held){transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg)) scale(.97)}
-@media (hover:hover) and (pointer:fine){.magnet:hover:not(.held){transform:translate(var(--x,0px),calc(var(--y,0px) - 3px)) rotate(var(--r,0deg))}}
 .magnet.wiggle{animation:wiggle .5s var(--ease-out)}
 @keyframes wiggle{20%{rotate:-6deg}45%{rotate:5deg}70%{rotate:-3deg}100%{rotate:0deg}}
 .magnet:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -422,8 +383,6 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 @media (prefers-reduced-motion:reduce){.magnet,.magbubble{transition:none;animation:none}.magnet.wiggle{animation:none}}
 .magrow{display:grid;grid-template-columns:7rem minmax(0,1fr);align-items:center;gap:8px 16px}
 .magrow ul{justify-content:flex-start}
-@media(max-width:620px){.magrow{grid-template-columns:1fr}.magk{min-width:0}}
-
 /* certificates: a rail of certificate-style cards */
 .certs{align-content:center;gap:10px}
 .certs h2{font-size:clamp(2.2rem,5vw,3.8rem)}
@@ -432,7 +391,8 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .certrail[hidden]{display:none}
 .cert{--c:var(--violet);position:relative;flex:0 0 clamp(250px,25vw,330px);aspect-ratio:1.42;scroll-snap-align:center;display:grid;align-content:space-between;justify-items:start;gap:6px;text-align:start;padding:clamp(18px,2vw,26px);border-radius:16px;
   background:var(--surface);border:1px solid var(--line);box-shadow:0 16px 34px -18px rgba(0,0,0,.35);transform:rotate(var(--r,0deg));transition:transform .35s var(--ease-out),box-shadow .3s}
-.cert:nth-child(odd){--r:-1.2deg}.cert:nth-child(even){--r:1deg}
+.cert:nth-child(odd){--r:-1.2deg}
+.cert:nth-child(even){--r:1deg}
 .cert::before{content:"";position:absolute;inset:8px;border:2px solid color-mix(in srgb,var(--c) 70%,transparent);border-radius:10px;pointer-events:none}
 .cert::after{content:"";position:absolute;inset:12px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);border-radius:7px;pointer-events:none}
 .cert .seal{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--c);color:var(--n950);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--c) 80%,#000)}
@@ -443,18 +403,13 @@ a{color:inherit}ul,ol{list-style:none;padding:0}
 .cert.empty{opacity:.55;border-style:dashed;align-content:center;justify-items:center;text-align:center;gap:10px}
 .cert.empty b{font-size:1rem;color:var(--muted)}
 .cert.empty .seal{background:transparent;border:2px dashed var(--line);color:var(--muted);box-shadow:none}
-@media (hover:hover) and (pointer:fine){.cert:not(.empty):hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 24px 40px -18px color-mix(in srgb,var(--c) 55%,rgba(0,0,0,.5))}}
 @media (prefers-reduced-motion:reduce){.cert{transition:none}}
-
 .cert .cmeta{position:relative;z-index:1;font-size:.8125rem;color:var(--muted)}
 .cert{align-content:end;gap:4px}
 .cert .seal{position:absolute;inset-block-start:clamp(16px,2vw,24px);inset-inline-start:clamp(18px,2vw,26px)}
-
 /* certificate cards open into the real certificate */
 button.cert{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line)}
 .cert .cvhint{position:absolute;inset-inline-end:22px;inset-block-end:18px;display:inline-flex;gap:6px;align-items:center;font:700 .8125rem var(--font-body);color:var(--ink);opacity:0;translate:0 4px;transition:opacity .25s ease,translate .3s var(--ease-out);z-index:2}
-@media (hover:hover) and (pointer:fine){button.cert:hover .cvhint,button.cert:focus-visible .cvhint{opacity:1;translate:0 0}}
-@media (hover:none){.cert .cvhint{opacity:.8;translate:0 0}}
 button.cert:active{transform:rotate(0deg) scale(.985)}
 button.cert:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .cview{border:0;padding:0;background:rgba(8,8,12,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);width:100vw;height:100vh;max-width:none;max-height:none;color:#fff;overflow:hidden}
@@ -472,12 +427,10 @@ button.cert:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .cv-next{inset-inline-end:clamp(10px,3vw,40px);top:50%;translate:0 -50%}
 [dir=rtl] .cv-nav svg{transform:scaleX(-1)}
 .cv-close:active,.cv-nav:active{scale:.94}
-@media (hover:hover) and (pointer:fine){.cv-close:hover,.cv-nav:hover{background:rgba(255,255,255,.22)}}
 .cv-nav[hidden]{display:none}
 .cview button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 html:has(dialog[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){.cert .cvhint{transition:none}}
-
 /* many certificates: compact tiles, filter chips by issuer, pages */
 .certbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .certbar[hidden]{display:none}
@@ -490,7 +443,8 @@ html:has(dialog[open]){overflow:hidden}
 .certrail.compact .cert b{font-size:1rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .certrail.compact .cert .by{font-size:.75rem}
 .certrail.compact .cert .cdate{inset-block-start:14px;inset-inline-end:16px;font-size:.6875rem}
-.certrail.compact .cert::before{inset:6px}.certrail.compact .cert::after{inset:9px}
+.certrail.compact .cert::before{inset:6px}
+.certrail.compact .cert::after{inset:9px}
 .certpager{display:flex;align-items:center;justify-content:center;gap:14px}
 .certpager:empty{display:none}
 .certpager .pgn{font:500 .875rem var(--font-mono);color:var(--muted)}
@@ -498,8 +452,6 @@ html:has(dialog[open]){overflow:hidden}
 [dir=rtl] .certpager .nav svg{transform:scaleX(-1)}
 .certpager .nav{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .16s var(--ease-out),border-color .2s}
 .certpager .nav:active:not(:disabled){transform:scale(.95)}
-@media (hover:hover) and (pointer:fine){.certpager .nav:hover:not(:disabled){border-color:var(--ink)}}
-
 /* the fan: every card visible on an arc; the one under the pointer lifts, straightens and shows its face */
 .certrail.fan{display:block;overflow:visible;scroll-snap-type:none;padding:6px 0 0;width:min(100%,1240px)}
 .fanwrap{position:relative;width:100%}
@@ -520,8 +472,6 @@ html:has(dialog[open]){overflow:hidden}
 .certrail.fan .cert.hot{transform:translateY(-28px) rotate(0deg) scale(1.1)}
 .certrail.fan .cert .spine{inset-block:auto;inset-inline:auto;top:68px;bottom:16px;left:25px;max-height:calc(100% - 84px)}
 [dir=rtl] .certrail.fan .cert .spine{left:auto;right:25px}
-
-
 /* ===== the certificate bookshelf ===== */
 :root{--wood-a:#d9c7a7;--wood-b:#b89b72;--wood-c:#8f7550}
 [data-theme=dark]{--wood-a:#6d5a42;--wood-b:#54432f;--wood-c:#3d3123}
@@ -534,12 +484,12 @@ html:has(dialog[open]){overflow:hidden}
 .shelf::after{content:"";position:absolute;inset-inline:-30px;bottom:-16px;height:16px;border-radius:3px;background:linear-gradient(180deg,var(--wood-a),var(--wood-b) 60%,var(--wood-c));box-shadow:0 12px 18px -8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);z-index:3;pointer-events:none}
 .book{position:relative;flex:none;width:var(--w);height:var(--h);align-self:flex-end;overflow:hidden;border-radius:5px 5px 1px 1px;transition:width .6s var(--ease-out),transform .3s var(--ease-out),height .4s var(--ease-out)}
 .book.open{width:calc(var(--sh) * 1.34);height:96%;overflow:visible}
-@media (hover:hover) and (pointer:fine){.book:not(.open):not(.ghost):hover{transform:translateY(-10px)}}
 .spine{position:absolute;inset:0;width:var(--w);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0 14px;border:0;cursor:pointer;color:var(--tx);border-radius:inherit;
   background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.2) 20%,rgba(255,255,255,0) 42%,rgba(0,0,0,.24)),var(--c);
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 2px 0 rgba(0,0,0,.12);transition:opacity .25s ease}
 .spine::before,.spine::after{content:"";position:absolute;inset-inline:0;height:7px;background:rgba(255,255,255,.55);mix-blend-mode:soft-light}
-.spine::before{top:6px}.spine::after{bottom:6px}
+.spine::before{top:6px}
+.spine::after{bottom:6px}
 .sseal{flex:none;display:grid;place-items:center;opacity:.9}
 .sseal svg{width:22px;height:22px}
 .stitle{flex:1;min-height:0;writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:800 .875rem var(--font-display);letter-spacing:.01em}
@@ -554,8 +504,6 @@ html:has(dialog[open]){overflow:hidden}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
 button.cover{cursor:zoom-in}
 .cover .cvhint{position:absolute;inset-inline-end:10px;inset-block-end:10px;display:inline-flex;gap:6px;align-items:center;font:700 .75rem var(--font-body);padding:5px 10px;border-radius:999px;background:rgba(10,10,14,.78);color:#fff;opacity:0;translate:0 4px;transition:opacity .25s ease,translate .3s var(--ease-out)}
-@media (hover:hover) and (pointer:fine){button.cover:hover .cvhint,button.cover:focus-visible .cvhint{opacity:1;translate:0 0}}
-@media (hover:none){.cover .cvhint{opacity:.9;translate:0 0}}
 button.cover:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .cover.plain{align-content:end;justify-items:start;gap:4px;padding:16px 18px;border:2px solid var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,var(--surface)),var(--surface))}
 .cover.plain .seal{position:absolute;inset-block-start:14px;inset-inline-start:16px;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--c);color:var(--n950)}
@@ -567,8 +515,6 @@ button.cover:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .book.ghost{border:2px dashed var(--line);border-radius:5px;overflow:hidden}
 .ghosttxt{align-self:center;margin-inline-start:14px;color:var(--muted);font-weight:700}
 @media (prefers-reduced-motion:reduce){.book,.cover,.spine{transition:none}}
-
-
 /* ===== the gallery wall: calm, in the site's own colours. White in light mode, near-black in dark mode, colour only in the small label bars ===== */
 .slide.certs{--shade:rgba(22,22,40,.26);--wire:var(--n600);--pl-bg:#fff;--pl-ink:var(--n950);--pl-sub:var(--n600);--pl-edge:var(--line);
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:92px 0 64px;color:var(--ink);text-align:center;background:var(--bg)}
@@ -611,11 +557,9 @@ button.cover:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .fr .wire{position:absolute;top:0;left:21%;width:58%;height:var(--nail,18px);overflow:visible;pointer-events:none;color:var(--wire);opacity:.8}
 .fr .nailhead{position:absolute;top:-4px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a9a9b3 55%,#55555e);box-shadow:1px 3px 3px var(--shade)}
 .fr .lamp{position:absolute;top:calc(var(--nail,18px) - 4px);left:27%;width:46%;height:6px;border-radius:3px;opacity:0;transition:opacity .35s ease;z-index:3;background:linear-gradient(180deg,#56565f,#1a1a20);box-shadow:0 3px 6px var(--shade)}
-@media (hover:hover) and (pointer:fine){.fr:has(button.frame:hover) .lamp,.fr:has(button.frame:focus-visible) .lamp{opacity:1}}
 .frame{position:relative;display:block;width:100%;padding:calc(var(--fw) * .04);border:0;border-radius:2px;color:inherit;font:inherit;cursor:default;
   filter:drop-shadow(6px 12px 8px var(--shade)) drop-shadow(1px 2px 2px var(--shade))}
 button.frame,a.frame{cursor:zoom-in;transition:transform .35s var(--ease-out),filter .3s ease}
-@media (hover:hover) and (pointer:fine){button.frame:hover,a.frame:hover{transform:translateY(-4px) scale(1.04);filter:drop-shadow(9px 20px 12px var(--shade)) drop-shadow(1px 2px 2px var(--shade))}}
 button.frame:active,a.frame:active{transform:scale(.985)}
 button.frame:focus-visible,a.frame:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
 .frame.ink{background:linear-gradient(135deg,#34343c,#0a0a0c 50%,#26262d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 3px rgba(0,0,0,.6)}
@@ -638,111 +582,17 @@ button.frame:focus-visible,a.frame:focus-visible{outline:3px solid var(--violet)
 .frame.ghost{background:none;border:2px dashed var(--line);filter:none;box-shadow:none}
 .frame.ghost .mat{background:transparent;box-shadow:none}
 .frame.ghost .paper{background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:none}
-@media(max-width:700px){.row{flex-wrap:wrap}.slide.certs{padding-top:84px}.slide.certs .certrail.wall{flex:none;align-content:start;max-height:calc(100svh - 250px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.grow{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){.fr,button.frame,.fr .lamp{transition:none}}
-
-/* ===== page transitions: every page plays an entrance when it arrives and an exit when it is left ===== */
-@media (prefers-reduced-motion:no-preference){
-  /* all pages: the content rises into place, layer by layer, and lifts away on the way out */
-  .slide.entering>*:not(.spot){animation:pgIn .8s var(--ease-out) both;animation-delay:calc(var(--i,0) * 75ms)}
-  .slide.leaving>*:not(.spot){animation:pgOut .42s var(--ease-out) both}
-  @keyframes pgIn{from{opacity:0;translate:0 9vh;scale:.93;filter:blur(7px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
-  @keyframes pgOut{to{opacity:0;translate:0 -7vh;scale:.95}}
-
-  /* certificates: the frames swing in from their nails like pictures being hung, and drop away on exit */
-  .slide.certs.entering .fr{animation:hangIn 1.15s var(--ease-out) calc(160ms + var(--k,0) * 55ms) both}
-  .slide.certs.leaving .fr{animation:hangOut .4s var(--ease-out) both;animation-delay:calc(var(--k,0) * 18ms)}
-  @keyframes hangIn{0%{opacity:0;translate:0 -30px;rotate:-2.5deg}34%{opacity:1}56%{translate:0 3px;rotate:1deg}76%{translate:0 -1px;rotate:-.4deg}100%{opacity:1;translate:0 0;rotate:0deg}}
-  @keyframes hangOut{to{opacity:0;translate:0 -20px;rotate:2deg}}
-  .slide.certs.entering>.certrail,.slide.certs.leaving>.certrail{animation:none}
-
-  /* projects: the cards are dealt onto the table from below, the one at the back first */
-  .slide.work.entering>.dk,.slide.work.leaving>.dk{animation:none}
-  .slide.work.entering .dkcard{animation:dealIn .9s var(--ease-out) both}
-  .slide.work.entering .dkcard[data-d="2"]{animation-delay:.05s}
-  .slide.work.entering .dkcard[data-d="1"]{animation-delay:.17s}
-  .slide.work.entering .dkcard[data-d="0"]{animation-delay:.29s}
-  .slide.work.leaving .dkcard{animation:dealOut .4s var(--ease-out) both}
-  @keyframes dealIn{from{opacity:0;translate:0 38vh;rotate:-7deg}to{opacity:1;translate:0 0;rotate:0deg}}
-  @keyframes dealOut{to{opacity:0;translate:0 24vh;rotate:5deg}}
-
-  /* the questions and the contact list slide in from alternating sides */
-  .slide.contact.entering .clist li{animation:rowIn .75s var(--ease-out) both;animation-delay:calc(120ms + var(--i,0) * 70ms)}
-  .slide.contact.entering .clist li:nth-child(odd){--from:-70px}.slide.contact.entering .clist li:nth-child(even){--from:70px}
-  [dir=rtl] .slide.contact.entering .clist li{--from:70px}[dir=rtl] .slide.contact.entering .clist li:nth-child(even){--from:-70px}
-  .slide.contact.entering>.cwrap,.slide.contact.leaving>.cwrap{animation:none}
-  @keyframes rowIn{from{opacity:0;translate:var(--from,-70px) 0}to{opacity:1;translate:0 0}}
-
-  /* each project's own page draws its theme in */
-  .slide.proj[data-p=plm].entering::after{animation:sheetDraw 1.1s var(--ease-out) both}
-  @keyframes sheetDraw{from{clip-path:inset(50% 50% 50% 50%)}to{clip-path:inset(0 0 0 0)}}
-  .slide.proj[data-p=maal].entering::after{animation:trendWipe 1.3s var(--ease-out) both}
-  @keyframes trendWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-  .slide.proj:is([data-p=afc],[data-p=wc]).entering::after{animation:floodOn 1s steps(1,end) both,floodFade .9s .25s ease both}
-  @keyframes floodOn{0%{opacity:0}10%{opacity:.9}18%{opacity:.1}30%{opacity:1}42%{opacity:.35}100%{opacity:1}}
-  @keyframes floodFade{from{filter:brightness(.6)}to{filter:brightness(1)}}
-}
-@media (prefers-reduced-motion:no-preference){
-  .slide.contact.entering .chead{animation:pgIn .8s var(--ease-out) both}
-}
-
 html[lang=ar]{--font-mono:"JetBrains Mono","Readex Pro",system-ui,sans-serif}
 html[lang=ar] :is(.sign,.tag,.dkchip,.plaque span,.plaque b,.chips li,.dkroles li){letter-spacing:0}
 .plaque b,.plaque span{unicode-bidi:plaintext}
-@media(max-width:860px){.dkcols{grid-template-columns:1fr;gap:14px}.dkrow{display:grid;gap:8px}.dkwhat{max-width:none}}
-@media(max-width:700px){.dots{display:none}.brand{font-size:1rem;line-height:1.15}.chip{padding:6px 11px;font-size:.8125rem}.top{gap:8px;padding-block:10px}.status{font-size:1rem}}
-/* paging: a page taller than the screen scrolls freely to its bottom. Snapping is only a gentle pull at page edges on desktop and is off on touch screens. */
-html{scroll-snap-type:y proximity}
-.slide{scroll-snap-stop:normal}
-@media (max-width:900px),(pointer:coarse){
-  html{scroll-snap-type:none}
-  .slide{scroll-snap-align:none}
-  .slide.certs .certrail.wall{max-height:none;overflow:visible;overscroll-behavior:auto}
-}
-
 /* both views on one tab, one under the other */
 .views2{display:grid;gap:26px}
 .views2 .v h3{margin-bottom:12px}
 .views2 .v+.v{border-top:2px dashed var(--line);padding-top:22px}
 .views2 .brief{gap:14px}
-@media(max-width:860px){.dklabels{grid-template-columns:1fr 1fr}.dklabels .dkchip.t{display:inline-block}}
-/* touch: every control is at least 44px, taps respond at once, no grey flash */
-@media (pointer:coarse),(max-width:700px){
-  :where(a,button,summary,[role=tab],[role=slider]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  .chip{min-height:44px;padding-inline:16px}
-  .brand{display:inline-flex;align-items:center;min-height:44px}
-  .magnet{min-height:44px;padding-inline:18px}
-  .tabs button,.seg button,.next,.ovmini .m button,.ovcard .ask{min-height:44px}
-  .back{display:inline-flex;align-items:center;min-height:44px}
-  .links a,.olinks a{display:inline-flex;align-items:center;min-height:44px}
-  .slide{padding-top:96px}
-  .top{padding-block:8px}
-}
 /* touch screens: pages fade in without moving, so a button never slides away from a finger that is about to tap it */
 @keyframes pgFade{from{opacity:0}}
-@media (pointer:coarse),(max-width:900px){
-  .rv{transform:none;transition:opacity .35s ease;transition-delay:0s}
-  .slide.entering>*:not(.spot),.slide.certs.entering .fr,.slide.work.entering .dkcard,.slide.contact.entering .clist li,.slide.contact.entering .chead{animation:pgFade .35s ease both!important;animation-delay:0s!important}
-  .slide.leaving>*:not(.spot),.slide.certs.leaving .fr,.slide.work.leaving .dkcard{animation:none!important}
-  .slide.proj.entering::after{animation:none!important}
-}
-
-/* phones: each pane carries its own label, and the cards behind show one tidy line of title */
-@media(max-width:860px){
-  .dklabels{display:none}
-  .dkpane::before{content:attr(data-label);display:block;width:max-content;max-width:calc(100% - 24px);margin:12px 12px 0;padding:5px 12px;border-radius:999px;font:500 .8125rem var(--font-mono);background:var(--c);color:var(--n950)}
-  .dkcard .dkface .dkhead{min-width:0}
-  .dkcard:not([data-d="0"]) .dkhead h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.05rem;min-width:0}
-}
-@media(max-width:860px){.dkpane.tech::before{background:var(--n50);color:var(--n950)}.dkpane.biz::before{color:var(--n950)}.dkcard[style*="violet"] .dkpane.biz::before{color:#fff}}
-@media(max-width:860px){.dksplit{height:auto!important;grid-template-columns:1fr!important}.dkpane.biz{min-height:0}.dkpane.tech .vs{min-height:230px}.dkbiz{height:auto;padding-block:14px 18px}}
-
 /* certificate viewer on phones: fits the real screen, arrows move to the bottom, pinch to zoom */
 .cview{height:100vh;height:100dvh;width:100vw;width:100dvw}
 .cv-fig img{touch-action:pinch-zoom}
-@media(max-width:700px){
-  .cv-fig{max-width:96vw}
-  .cv-prev,.cv-next{top:auto;bottom:max(18px,env(safe-area-inset-bottom));translate:none}
-  .cv-fig figcaption a{display:inline-flex;align-items:center;min-height:44px}
-}
-@media(max-width:700px){.ovmini{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:14px}.ovmini .m{width:100%}.ovmini .m button{width:100%;justify-content:center}}

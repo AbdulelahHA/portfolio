@@ -1,0 +1,51 @@
+/* phone and touch: layout for small screens, 44px touch targets, free scrolling, fade-only entrances. Loaded on screens up to 900px wide and on touch devices. */
+@media(max-width:860px){.dkcard{min-height:0}.dksplit{grid-template-columns:1fr;height:auto}.dksplit .dkpane.biz{min-height:120px}.dkseam{display:none}.dklabels{grid-template-columns:1fr}.dklabels .dkchip.t{display:none}.dkcols{grid-template-columns:1fr}.dkwhat{max-width:none}}
+@media(max-width:860px){.proj{grid-template-columns:1fr;align-content:start}.stage{min-height:0}}
+@media(max-width:820px){.cwrap{grid-template-columns:1fr}.chead{text-align:center;justify-items:center}}
+@media(max-width:860px){.dkcard{min-height:0}}
+@media(max-width:860px){.pl-title{display:none}}
+@media(max-width:620px){.magrow{grid-template-columns:1fr}.magk{min-width:0}}
+@media (hover:none){.cert .cvhint{opacity:.8;translate:0 0}}
+@media (hover:none){.cover .cvhint{opacity:.9;translate:0 0}}
+@media(max-width:700px){.row{flex-wrap:wrap}.slide.certs{padding-top:84px}.slide.certs .certrail.wall{flex:none;align-content:start;max-height:calc(100svh - 250px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.grow{flex-wrap:wrap}}
+@media(max-width:860px){.dkcols{grid-template-columns:1fr;gap:14px}.dkrow{display:grid;gap:8px}.dkwhat{max-width:none}}
+@media(max-width:700px){.dots{display:none}.brand{font-size:1rem;line-height:1.15}.chip{padding:6px 11px;font-size:.8125rem}.top{gap:8px;padding-block:10px}.status{font-size:1rem}}
+@media (max-width:900px),(pointer:coarse){
+  html{scroll-snap-type:none}
+  .slide{scroll-snap-align:none}
+  .slide.certs .certrail.wall{max-height:none;overflow:visible;overscroll-behavior:auto}
+}
+@media(max-width:860px){.dklabels{grid-template-columns:1fr 1fr}.dklabels .dkchip.t{display:inline-block}}
+/* touch: every control is at least 44px, taps respond at once, no grey flash */
+@media (pointer:coarse),(max-width:700px){
+  :where(a,button,summary,[role=tab],[role=slider]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .chip{min-height:44px;padding-inline:16px}
+  .brand{display:inline-flex;align-items:center;min-height:44px}
+  .magnet{min-height:44px;padding-inline:18px}
+  .tabs button,.seg button,.next,.ovmini .m button,.ovcard .ask{min-height:44px}
+  .back{display:inline-flex;align-items:center;min-height:44px}
+  .links a,.olinks a{display:inline-flex;align-items:center;min-height:44px}
+  .slide{padding-top:96px}
+  .top{padding-block:8px}
+}
+@media (pointer:coarse),(max-width:900px){
+  .rv{transform:none;transition:opacity .35s ease;transition-delay:0s}
+  .slide.entering>*:not(.spot),.slide.certs.entering .fr,.slide.work.entering .dkcard,.slide.contact.entering .clist li,.slide.contact.entering .chead{animation:pgFade .35s ease both!important;animation-delay:0s!important}
+  .slide.leaving>*:not(.spot),.slide.certs.leaving .fr,.slide.work.leaving .dkcard{animation:none!important}
+  .slide.proj.entering::after{animation:none!important}
+}
+/* phones: each pane carries its own label, and the cards behind show one tidy line of title */
+@media(max-width:860px){
+  .dklabels{display:none}
+  .dkpane::before{content:attr(data-label);display:block;width:max-content;max-width:calc(100% - 24px);margin:12px 12px 0;padding:5px 12px;border-radius:999px;font:500 .8125rem var(--font-mono);background:var(--c);color:var(--n950)}
+  .dkcard .dkface .dkhead{min-width:0}
+  .dkcard:not([data-d="0"]) .dkhead h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.05rem;min-width:0}
+}
+@media(max-width:860px){.dkpane.tech::before{background:var(--n50);color:var(--n950)}.dkpane.biz::before{color:var(--n950)}.dkcard[style*="violet"] .dkpane.biz::before{color:#fff}}
+@media(max-width:860px){.dksplit{height:auto!important;grid-template-columns:1fr!important}.dkpane.biz{min-height:0}.dkpane.tech .vs{min-height:230px}.dkbiz{height:auto;padding-block:14px 18px}}
+@media(max-width:700px){
+  .cv-fig{max-width:96vw}
+  .cv-prev,.cv-next{top:auto;bottom:max(18px,env(safe-area-inset-bottom));translate:none}
+  .cv-fig figcaption a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:700px){.ovmini{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:14px}.ovmini .m{width:100%}.ovmini .m button{width:100%;justify-content:center}}

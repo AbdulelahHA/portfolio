@@ -1,0 +1,78 @@
+/* desktop: hover and pointer effects, the page-to-page animations and a gentle snap between pages. Loaded on wide screens and wherever there is a mouse. */
+html{scroll-snap-type:y proximity}
+.slide{scroll-snap-stop:normal}
+@media (hover:hover) and (pointer:fine){.chip:hover{background:var(--surface-2)}}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--ink);color:var(--bg)}.btn.primary:hover{background:var(--n950);border-color:var(--n950);color:#fff}[data-theme=dark] .btn.primary:hover{background:#fff;border-color:#fff;color:var(--n950)}}
+@media (hover:hover) and (pointer:fine){
+  .dkgo:hover,.dkgo:focus-visible{color:var(--n950)}
+  .dkgo.w:hover,.dkgo.w:focus-visible{color:#fff}
+  .dkgo:hover::before,.dkgo:focus-visible::before{transform:scaleX(1)}
+  .dkgo:hover .dkarrow{background:var(--n950);border-color:var(--n950);color:#fff}
+  .dkgo:hover .dkarrow svg{transform:translate(3px,-3px)}
+  [dir=rtl] .dkgo:hover .dkarrow svg{transform:scaleX(-1) translate(3px,-3px)}
+}
+@media (hover:hover) and (pointer:fine){.olinks a:hover{border-color:var(--c)}}
+@media (hover:hover) and (pointer:fine){.ovcard:hover{border-color:var(--c)}.ovcard .ask:hover{background:var(--ink);color:var(--bg)}}
+@media (hover:hover) and (pointer:fine){
+  a.crow:hover,a.crow:focus-visible{color:var(--n950)}
+  a.crow:hover::before,a.crow:focus-visible::before{transform:scaleX(1)}
+  a.crow:hover .cv,a.crow:focus-visible .cv{color:color-mix(in srgb,var(--n950) 70%,transparent)}
+  a.crow:hover .ca,a.crow:focus-visible .ca{transform:translate(4px,-4px) rotate(0)}
+  [dir=rtl] a.crow:hover .ca{transform:translate(-4px,-4px)}
+}
+@media (hover:hover) and (pointer:fine){.magnet:hover:not(.held){transform:translate(var(--x,0px),calc(var(--y,0px) - 3px)) rotate(var(--r,0deg))}}
+@media (hover:hover) and (pointer:fine){.cert:not(.empty):hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 24px 40px -18px color-mix(in srgb,var(--c) 55%,rgba(0,0,0,.5))}}
+@media (hover:hover) and (pointer:fine){button.cert:hover .cvhint,button.cert:focus-visible .cvhint{opacity:1;translate:0 0}}
+@media (hover:hover) and (pointer:fine){.cv-close:hover,.cv-nav:hover{background:rgba(255,255,255,.22)}}
+@media (hover:hover) and (pointer:fine){.certpager .nav:hover:not(:disabled){border-color:var(--ink)}}
+@media (hover:hover) and (pointer:fine){.book:not(.open):not(.ghost):hover{transform:translateY(-10px)}}
+@media (hover:hover) and (pointer:fine){button.cover:hover .cvhint,button.cover:focus-visible .cvhint{opacity:1;translate:0 0}}
+@media (hover:hover) and (pointer:fine){.fr:has(button.frame:hover) .lamp,.fr:has(button.frame:focus-visible) .lamp{opacity:1}}
+@media (hover:hover) and (pointer:fine){button.frame:hover,a.frame:hover{transform:translateY(-4px) scale(1.04);filter:drop-shadow(9px 20px 12px var(--shade)) drop-shadow(1px 2px 2px var(--shade))}}
+/* ===== page transitions: every page plays an entrance when it arrives and an exit when it is left ===== */
+@media (prefers-reduced-motion:no-preference){
+  /* all pages: the content rises into place, layer by layer, and lifts away on the way out */
+  .slide.entering>*:not(.spot){animation:pgIn .8s var(--ease-out) both;animation-delay:calc(var(--i,0) * 75ms)}
+  .slide.leaving>*:not(.spot){animation:pgOut .42s var(--ease-out) both}
+  @keyframes pgIn{from{opacity:0;translate:0 9vh;scale:.93;filter:blur(7px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+  @keyframes pgOut{to{opacity:0;translate:0 -7vh;scale:.95}}
+
+  /* certificates: the frames swing in from their nails like pictures being hung, and drop away on exit */
+  .slide.certs.entering .fr{animation:hangIn 1.15s var(--ease-out) calc(160ms + var(--k,0) * 55ms) both}
+  .slide.certs.leaving .fr{animation:hangOut .4s var(--ease-out) both;animation-delay:calc(var(--k,0) * 18ms)}
+  @keyframes hangIn{0%{opacity:0;translate:0 -30px;rotate:-2.5deg}34%{opacity:1}56%{translate:0 3px;rotate:1deg}76%{translate:0 -1px;rotate:-.4deg}100%{opacity:1;translate:0 0;rotate:0deg}}
+  @keyframes hangOut{to{opacity:0;translate:0 -20px;rotate:2deg}}
+  .slide.certs.entering>.certrail,.slide.certs.leaving>.certrail{animation:none}
+
+  /* projects: the cards are dealt onto the table from below, the one at the back first */
+  .slide.work.entering>.dk,.slide.work.leaving>.dk{animation:none}
+  .slide.work.entering .dkcard{animation:dealIn .9s var(--ease-out) both}
+  .slide.work.entering .dkcard[data-d="2"]{animation-delay:.05s}
+  .slide.work.entering .dkcard[data-d="1"]{animation-delay:.17s}
+  .slide.work.entering .dkcard[data-d="0"]{animation-delay:.29s}
+  .slide.work.leaving .dkcard{animation:dealOut .4s var(--ease-out) both}
+  @keyframes dealIn{from{opacity:0;translate:0 38vh;rotate:-7deg}to{opacity:1;translate:0 0;rotate:0deg}}
+  @keyframes dealOut{to{opacity:0;translate:0 24vh;rotate:5deg}}
+
+  /* the questions and the contact list slide in from alternating sides */
+  .slide.contact.entering .clist li{animation:rowIn .75s var(--ease-out) both;animation-delay:calc(120ms + var(--i,0) * 70ms)}
+  .slide.contact.entering .clist li:nth-child(odd){--from:-70px}.slide.contact.entering .clist li:nth-child(even){--from:70px}
+  [dir=rtl] .slide.contact.entering .clist li{--from:70px}[dir=rtl] .slide.contact.entering .clist li:nth-child(even){--from:-70px}
+  .slide.contact.entering>.cwrap,.slide.contact.leaving>.cwrap{animation:none}
+  @keyframes rowIn{from{opacity:0;translate:var(--from,-70px) 0}to{opacity:1;translate:0 0}}
+
+  /* each project's own page draws its theme in */
+  .slide.proj[data-p=plm].entering::after{animation:sheetDraw 1.1s var(--ease-out) both}
+  @keyframes sheetDraw{from{clip-path:inset(50% 50% 50% 50%)}to{clip-path:inset(0 0 0 0)}}
+  .slide.proj[data-p=maal].entering::after{animation:trendWipe 1.3s var(--ease-out) both}
+  @keyframes trendWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .slide.proj:is([data-p=afc],[data-p=wc]).entering::after{animation:floodOn 1s steps(1,end) both,floodFade .9s .25s ease both}
+  @keyframes floodOn{0%{opacity:0}10%{opacity:.9}18%{opacity:.1}30%{opacity:1}42%{opacity:.35}100%{opacity:1}}
+  @keyframes floodFade{from{filter:brightness(.6)}to{filter:brightness(1)}}
+}
+@media (prefers-reduced-motion:no-preference){
+  .slide.contact.entering .chead{animation:pgIn .8s var(--ease-out) both}
+}
+/* paging: a page taller than the screen scrolls freely to its bottom. Snapping is only a gentle pull at page edges on desktop and is off on touch screens. */
+html{scroll-snap-type:y proximity}
+.slide{scroll-snap-stop:normal}
