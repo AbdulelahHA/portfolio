@@ -94,7 +94,7 @@ const T={
   tab_brief:"The project",tab_views:"Business and tech",tab_biz:"Business view",tab_tech:"Tech view",tab_mine:"What I did",tab_lens:"Try the lenses",tab_video:"Watch",nextbtn:"Next",
   what:"What it is",who:"Who it's for",more:"More",soon:"Video coming soon",
   lens_a:"Anomaly lens",lens_f:"Forecast lens",lens_ca:"Two months stand out from the usual pattern.",lens_cf:"The next six months, with the range widening further out.",sample:"Sample data for illustration, not real client numbers.",unusual:"Unusual",forecast:"Forecast",
-  certh:"Certificates",certsub:"Courses and learning paths I have completed. Click a frame to read the certificate.",certverify:"Verify",certall:"All",certpg:"Page",certview:"View certificate",certclose:"Close",certprev:"Previous",certnext:"Next",certadd:"Add a certificate",contacth:"Contact",availline:"Available for co-op: [dates]",c_email:"Email",c_phone:"Phone",c_wa:"WhatsApp",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"CV",c_cvv:"Download my CV",unset:"Not added yet",dark:"Dark",light:"Light",other:"العربية"},
+  certh:"Certificates",certsub:"Courses and learning paths I have completed. Click a frame to read the certificate.",certverify:"Verify",certfull:"Full size",certall:"All",certpg:"Page",certview:"View certificate",certclose:"Close",certprev:"Previous",certnext:"Next",certadd:"Add a certificate",contacth:"Contact",availline:"Available for co-op: [dates]",c_email:"Email",c_phone:"Phone",c_wa:"WhatsApp",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"CV",c_cvv:"Download my CV",unset:"Not added yet",dark:"Dark",light:"Light",other:"العربية"},
  ar:{name:"عبدالإله السلامة",contactnav:"تواصل",ask:"منهو عبدالإله؟",headline:"طالب هندسة برمجيات في سنته الأخيرة، متخصص في التحول الرقمي.",
   about:"أبني برامج، وأفهم وش تحتاجه الأعمال منها.",
   status:"هندسة البرمجيات في جامعة الأمير سلطان (PSU)",statuss:"مسار التحول الرقمي، الرياض",club:"عضو نادي هندسة البرمجيات (PSU)، من سبتمبر 2024 إلى ديسمبر 2026",ilabel:"المجالات اللي تهمني",f1:"تحليل الأعمال",f2:"المنتجات",f3:"إدارة المشاريع",swipe:"مرّر أو اسحب لفوق",
@@ -137,7 +137,7 @@ const T={
   tab_brief:"المشروع",tab_views:"الأعمال والتقنية",tab_biz:"منظور الأعمال",tab_tech:"المنظور التقني",tab_mine:"وش سويت",tab_lens:"جرّب العدسات",tab_video:"شاهد",nextbtn:"التالي",
   what:"وش هو",who:"لمن",more:"زيادة",soon:"الفيديو قريباً",
   lens_a:"عدسة الشذوذ",lens_f:"عدسة التنبؤ",lens_ca:"شهران يطلعون عن النمط المعتاد.",lens_cf:"الأشهر الستة الجاية، والنطاق يتّسع كل ما بعدنا.",sample:"بيانات تجريبية للتوضيح، مو أرقام عملاء حقيقية.",unusual:"غير معتاد",forecast:"توقع",
-  certh:"الشهادات",certsub:"دورات ومسارات خلّصتها. اضغط على إطار عشان تقرأ الشهادة.",certverify:"تحقق",certall:"الكل",certpg:"الصفحة",certview:"عرض الشهادة",certclose:"إغلاق",certprev:"السابقة",certnext:"التالية",certadd:"أضف شهادة",contacth:"تواصل معي",availline:"متاح للتدريب التعاوني: [التواريخ]",c_email:"البريد الإلكتروني",c_phone:"الهاتف",c_wa:"واتساب",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"السيرة الذاتية",c_cvv:"حمّل سيرتي الذاتية",unset:"لم تُضف بعد",dark:"داكن",light:"فاتح",other:"English"}
+  certh:"الشهادات",certsub:"دورات ومسارات خلّصتها. اضغط على إطار عشان تقرأ الشهادة.",certverify:"تحقق",certfull:"حجم كامل",certall:"الكل",certpg:"الصفحة",certview:"عرض الشهادة",certclose:"إغلاق",certprev:"السابقة",certnext:"التالية",certadd:"أضف شهادة",contacth:"تواصل معي",availline:"متاح للتدريب التعاوني: [التواريخ]",c_email:"البريد الإلكتروني",c_phone:"الهاتف",c_wa:"واتساب",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"السيرة الذاتية",c_cvv:"حمّل سيرتي الذاتية",unset:"لم تُضف بعد",dark:"داكن",light:"فاتح",other:"English"}
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -290,7 +290,7 @@ const viewable=()=>certNav.filter(i=>CERTS[i].img);
 function fillCert(i){
   const c=CERTS[i],x=c[lang]||c.en;cvi=i;
   cvimg.src=c.img;cvimg.alt=`${x.t}, ${x.by}`;
-  $("#cvcap").innerHTML=`<b>${x.t}</b><span>${x.by}${(x.date||c.date)?", "+(x.date||c.date):""}</span>${c.href?`<a href="${c.href}" target="_blank" rel="noopener">${t("certverify")}</a>`:""}`;
+  $("#cvcap").innerHTML=`<b>${x.t}</b><span>${x.by}${(x.date||c.date)?", "+(x.date||c.date):""}</span>${c.img?`<a href="${c.img}" target="_blank" rel="noopener">${t("certfull")}</a>`:""}${c.href?`<a href="${c.href}" target="_blank" rel="noopener">${t("certverify")}</a>`:""}`;
   const many=viewable().length>1;$("#cvprev").hidden=$("#cvnext").hidden=!many;
   $("#cvclose").setAttribute("aria-label",t("certclose"));$("#cvprev").setAttribute("aria-label",t("certprev"));$("#cvnext").setAttribute("aria-label",t("certnext"));
 }
@@ -322,6 +322,8 @@ function stepCert(d){
 $("#cvclose").onclick=closeCert;
 $("#cvprev").onclick=()=>stepCert(root.dir==="rtl"?1:-1);$("#cvnext").onclick=()=>stepCert(root.dir==="rtl"?-1:1);
 dlg.addEventListener("click",e=>{if(e.target===dlg)closeCert()});
+{let sx=0,sy=0;dlg.addEventListener("touchstart",e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+ dlg.addEventListener("touchend",e=>{const t0=e.changedTouches[0],dx=t0.clientX-sx,dy=t0.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)stepCert(dx<0?1:-1)},{passive:true})}
 dlg.addEventListener("cancel",e=>{e.preventDefault();closeCert()});
 dlg.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")stepCert(root.dir==="rtl"?1:-1);else if(e.key==="ArrowRight")stepCert(root.dir==="rtl"?-1:1)});
 function renderContacts(){
@@ -441,7 +443,7 @@ function cardHTML(p,i){
     <div class="dkmain">
       <div class="dkviews">
         <div class="dklabels"><span class="dkchip ${w}">${t("bizl")}</span><span class="dkchip t">${t("techl")}</span></div>
-        <div class="dksplit"><div class="dkpane biz">${bizHTML(p)}</div><div class="dkpane tech">${vsHTML(p)}</div>
+        <div class="dksplit"><div class="dkpane biz" data-label="${t("bizl")}">${bizHTML(p)}</div><div class="dkpane tech" data-label="${t("techl")}">${vsHTML(p)}</div>
           <div class="dkseam" role="slider" tabindex="0" aria-label="${t("seamlabel")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="dkknob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div></div>
       </div>
       <div class="dkpanel">

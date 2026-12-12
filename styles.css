@@ -706,3 +706,43 @@ html{scroll-snap-type:y proximity}
 .views2 .v+.v{border-top:2px dashed var(--line);padding-top:22px}
 .views2 .brief{gap:14px}
 @media(max-width:860px){.dklabels{grid-template-columns:1fr 1fr}.dklabels .dkchip.t{display:inline-block}}
+/* touch: every control is at least 44px, taps respond at once, no grey flash */
+@media (pointer:coarse),(max-width:700px){
+  :where(a,button,summary,[role=tab],[role=slider]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .chip{min-height:44px;padding-inline:16px}
+  .brand{display:inline-flex;align-items:center;min-height:44px}
+  .magnet{min-height:44px;padding-inline:18px}
+  .tabs button,.seg button,.next,.ovmini .m button,.ovcard .ask{min-height:44px}
+  .back{display:inline-flex;align-items:center;min-height:44px}
+  .links a,.olinks a{display:inline-flex;align-items:center;min-height:44px}
+  .slide{padding-top:96px}
+  .top{padding-block:8px}
+}
+/* touch screens: pages fade in without moving, so a button never slides away from a finger that is about to tap it */
+@keyframes pgFade{from{opacity:0}}
+@media (pointer:coarse),(max-width:900px){
+  .rv{transform:none;transition:opacity .35s ease;transition-delay:0s}
+  .slide.entering>*:not(.spot),.slide.certs.entering .fr,.slide.work.entering .dkcard,.slide.contact.entering .clist li,.slide.contact.entering .chead{animation:pgFade .35s ease both!important;animation-delay:0s!important}
+  .slide.leaving>*:not(.spot),.slide.certs.leaving .fr,.slide.work.leaving .dkcard{animation:none!important}
+  .slide.proj.entering::after{animation:none!important}
+}
+
+/* phones: each pane carries its own label, and the cards behind show one tidy line of title */
+@media(max-width:860px){
+  .dklabels{display:none}
+  .dkpane::before{content:attr(data-label);display:block;width:max-content;max-width:calc(100% - 24px);margin:12px 12px 0;padding:5px 12px;border-radius:999px;font:500 .8125rem var(--font-mono);background:var(--c);color:var(--n950)}
+  .dkcard .dkface .dkhead{min-width:0}
+  .dkcard:not([data-d="0"]) .dkhead h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.05rem;min-width:0}
+}
+@media(max-width:860px){.dkpane.tech::before{background:var(--n50);color:var(--n950)}.dkpane.biz::before{color:var(--n950)}.dkcard[style*="violet"] .dkpane.biz::before{color:#fff}}
+@media(max-width:860px){.dksplit{height:auto!important;grid-template-columns:1fr!important}.dkpane.biz{min-height:0}.dkpane.tech .vs{min-height:230px}.dkbiz{height:auto;padding-block:14px 18px}}
+
+/* certificate viewer on phones: fits the real screen, arrows move to the bottom, pinch to zoom */
+.cview{height:100vh;height:100dvh;width:100vw;width:100dvw}
+.cv-fig img{touch-action:pinch-zoom}
+@media(max-width:700px){
+  .cv-fig{max-width:96vw}
+  .cv-prev,.cv-next{top:auto;bottom:max(18px,env(safe-area-inset-bottom));translate:none}
+  .cv-fig figcaption a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:700px){.ovmini{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:14px}.ovmini .m{width:100%}.ovmini .m button{width:100%;justify-content:center}}
