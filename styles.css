@@ -699,3 +699,10 @@ html{scroll-snap-type:y proximity}
   .slide{scroll-snap-align:none}
   .slide.certs .certrail.wall{max-height:none;overflow:visible;overscroll-behavior:auto}
 }
+
+/* both views on one tab, one under the other */
+.views2{display:grid;gap:26px}
+.views2 .v h3{margin-bottom:12px}
+.views2 .v+.v{border-top:2px dashed var(--line);padding-top:22px}
+.views2 .brief{gap:14px}
+@media(max-width:860px){.dklabels{grid-template-columns:1fr 1fr}.dklabels .dkchip.t{display:inline-block}}
