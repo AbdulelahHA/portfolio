@@ -691,3 +691,11 @@ html[lang=ar] :is(.sign,.tag,.dkchip,.plaque span,.plaque b,.chips li,.dkroles l
 .plaque b,.plaque span{unicode-bidi:plaintext}
 @media(max-width:860px){.dkcols{grid-template-columns:1fr;gap:14px}.dkrow{display:grid;gap:8px}.dkwhat{max-width:none}}
 @media(max-width:700px){.dots{display:none}.brand{font-size:1rem;line-height:1.15}.chip{padding:6px 11px;font-size:.8125rem}.top{gap:8px;padding-block:10px}.status{font-size:1rem}}
+/* paging: a page taller than the screen scrolls freely to its bottom. Snapping is only a gentle pull at page edges on desktop and is off on touch screens. */
+html{scroll-snap-type:y proximity}
+.slide{scroll-snap-stop:normal}
+@media (max-width:900px),(pointer:coarse){
+  html{scroll-snap-type:none}
+  .slide{scroll-snap-align:none}
+  .slide.certs .certrail.wall{max-height:none;overflow:visible;overscroll-behavior:auto}
+}
