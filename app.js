@@ -1,0 +1,585 @@
+/* ===== Fill these in before launch ===== */
+const CONTACT={email:"Abdulelah-Hamad@outlook.com",phone:"+966 505567821",whatsapp:"966505567821",github:"https://github.com/AbdulelahHA",linkedin:"https://linkedin.com/in/abdulelah-alsalamah-463622360",cv:""};
+/* email: "you@example.com"   phone: "+9665XXXXXXXX"   whatsapp: "9665XXXXXXXX" (digits only)
+   github / linkedin: full URLs   cv: "media/cv.pdf" (put the file in media/) */
+const SHOW_UNSET=false;
+/* To add a project: add an object here, then add its strings (id_t, id_w, optional id_who, id_more, id_mine, id_cta) to T.en and T.ar.
+   Business and tech views on the bridge page: add bv_<id> and tv_<id> to T.en and T.ar as a list of [heading, text] pairs, e.g.  bv_maal:[["The idea","..."],["The analysis","..."]]. Blank until you add them.
+   stack = the tools used, shown on the tech view. Empty video/link values stay hidden. Put video files in media/. */
+/* Page 1, "get to know me": draggable magnets. Personality words are set. Write a line for each in T (trd_<key>) and it shows when a magnet is tapped.
+   Interests are blank for now: add entries like {k:"football",color:"mint"} and strings tr_<key> / trd_<key> in T.en and T.ar. */
+const TRAITS=[{k:"curious",color:"violet",white:true},{k:"detail",color:"mango"},{k:"team",color:"mint"},{k:"calm",color:"coral"}];
+const INTERESTS=[];
+/* Certificates page. Add entries like:
+   {color:"violet", date:"2025", href:"https://...", en:{t:"Course name", by:"Issuer"}, ar:{t:"اسم الدورة", by:"الجهة"}}
+   genre is the subject (a key from GENRES). img is the picture of the certificate (opens large when the card is clicked). href is the link to verify it (optional). Empty list = dashed placeholder cards while SHOW_UNSET is true. */
+/* Subjects: they become the filter chips above the wall. Rename, reorder or add subjects here, then give each certificate a genre key. */
+const GENRES=[
+  {"k":"ai","color":"violet","en":"AI and data","ar":"الذكاء الاصطناعي والبيانات"},
+  {"k":"cloud","color":"sky","en":"Cloud","ar":"الحوسبة السحابية"},
+  {"k":"front","color":"mango","en":"Web development: front end","ar":"تطوير الويب: الواجهة الأمامية"},
+  {"k":"back","color":"coral","en":"Web development: back end","ar":"تطوير الويب: الواجهة الخلفية"},
+  {"k":"systems","color":"lime","en":"Systems","ar":"الأنظمة"},
+  {"k":"biz","color":"mint","en":"Business and professional skills","ar":"الأعمال والمهارات المهنية"},
+  {"k":"ethics","color":"violet","en":"Ethics","ar":"الأخلاقيات"}
+];
+const CERTS=[
+  {"genre":"ai","color":"violet","img":"media/certs/aws-ai.png","en":{"t":"AWS Certified AI Practitioner","by":"Amazon Web Services","date":"Sep 2026"},"ar":{"t":"AWS Certified AI Practitioner","by":"أمازون ويب سيرفيسز","date":"سبتمبر 2026"},"href":"https://mcit.futurex.sa/certificates/168290a937df45448a877d6cdc810d4c"},
+  {"genre":"ai","color":"violet","img":"media/certs/databricks.png","en":{"t":"Databricks Generative AI","by":"Databricks","date":"Jan 2026"},"ar":{"t":"Databricks للذكاء الاصطناعي التوليدي","by":"Databricks","date":"يناير 2026"}},
+  {"genre":"ai","color":"violet","img":"","en":{"t":"Artificial Intelligence Fundamentals","by":"IBM","date":"Oct 2025"},"ar":{"t":"أساسيات الذكاء الاصطناعي","by":"IBM","date":"أكتوبر 2025"},"href":"https://www.credly.com/badges/d647bc3d-7164-4f0f-96f7-e37f49cca359/linked_in_profile"},
+  {"genre":"cloud","color":"sky","img":"media/certs/aws-learning-path.png","en":{"t":"AWS Certified Cloud Practitioner","by":"Amazon Web Services","date":"Aug 2026"},"ar":{"t":"AWS Certified Cloud Practitioner","by":"أمازون ويب سيرفيسز","date":"أغسطس 2026"},"href":"https://mcit.futurex.sa/certificates/277b62186d124b1f861edcd79822348c"},
+  {"genre":"front","color":"mango","img":"media/certs/html.png","en":{"t":"Introduction to Programming Using HTML","by":"Tuwaiq Academy","date":"Sep 2025"},"ar":{"t":"مقدمة في البرمجة باستخدام HTML","by":"أكاديمية طويق","date":"سبتمبر 2025"}},
+  {"genre":"front","color":"mango","img":"media/certs/css.png","en":{"t":"Introduction to Programming Using CSS","by":"Tuwaiq Academy","date":"Sep 2025"},"ar":{"t":"مقدمة في البرمجة باستخدام CSS","by":"أكاديمية طويق","date":"سبتمبر 2025"}},
+  {"genre":"front","color":"mango","img":"media/certs/js101.png","en":{"t":"Introduction to Programming Using JavaScript","by":"Tuwaiq Academy","date":"Sep 2025"},"ar":{"t":"مقدمة في البرمجة باستخدام JavaScript","by":"أكاديمية طويق","date":"سبتمبر 2025"}},
+  {"genre":"front","color":"mango","img":"media/certs/dom.png","en":{"t":"Introduction to DOM","by":"Tuwaiq Academy","date":"Sep 2025"},"ar":{"t":"مقدمة في DOM","by":"أكاديمية طويق","date":"سبتمبر 2025"}},
+  {"genre":"front","color":"mango","img":"media/certs/js102.png","en":{"t":"JavaScript 102","by":"Tuwaiq Academy"},"ar":{"t":"JavaScript 102","by":"أكاديمية طويق"}},
+  {"genre":"front","color":"mango","img":"media/certs/js103.png","en":{"t":"JavaScript 103","by":"Tuwaiq Academy"},"ar":{"t":"JavaScript 103","by":"أكاديمية طويق"}},
+  {"genre":"back","color":"coral","img":"media/certs/nodejs.png","en":{"t":"Node JavaScript","by":"Tuwaiq Academy"},"ar":{"t":"Node JavaScript","by":"أكاديمية طويق"}},
+  {"genre":"back","color":"coral","img":"media/certs/express.png","en":{"t":"Node Express","by":"Tuwaiq Academy"},"ar":{"t":"Node Express","by":"أكاديمية طويق"}},
+  {"genre":"systems","color":"lime","img":"media/certs/coursera-unix.png","en":{"t":"Unix System Basics","by":"Codio, on Coursera","date":"Nov 2025"},"ar":{"t":"أساسيات نظام يونكس","by":"Codio على Coursera","date":"نوفمبر 2025"},"href":"https://coursera.org/verify/YZ73KZ2E5I87"},
+  {"genre":"biz","color":"mint","img":"","en":{"t":"McKinsey.org Forward Program","by":"McKinsey &amp; Company","date":"Dec 2026"},"ar":{"t":"برنامج McKinsey.org Forward","by":"ماكنزي آند كومباني","date":"ديسمبر 2026"},"href":"https://www.credly.com/badges/5e0d0716-a5be-4e83-ad1c-39bf2edbe077/linked_in_profile"},
+  {"genre":"ethics","color":"violet","img":"media/certs/coursera-ethics.png","en":{"t":"Ethics, Technology and Engineering","by":"Coursera","date":"Apr 2025"},"ar":{"t":"الأخلاقيات والتقنية والهندسة","by":"Coursera","date":"أبريل 2025"},"href":"https://coursera.org/verify/ELLA455TU2FJ"}
+];
+const PROJECTS=[
+  {"id":"maal","color":"violet","white":true,"tag":"Ma'al","tagAr":"مآل","stack":["Python","pandas","scikit-learn","Isolation Forest","DuckDB","FastAPI","Next.js","React","TypeScript","Tailwind CSS"],"demo":true,"thumb":"","date":"","video":"","links":[]},
+  {"id":"plm","color":"coral","tag":"IS454","tagAr":"IS454","stack":[],"thumb":"","date":"","video":"","links":[]},
+  {"id":"afc","color":"mint","tag":"AFC2027","tagAr":"AFC2027","stack":["JavaScript (ES modules)","CSS","GitHub Pages","GitHub Actions","Node test runner","Cloudflare Workers","Web Push","VAPID"],"thumb":"media/afc2027.png","date":"","video":"","links":[{"label":"Live site","ar":"الموقع المباشر","href":"https://abdulelahha.github.io/AFC2027"}]},
+  {"id":"wc","color":"sky","tag":"WC26","tagAr":"WC26","stack":["JavaScript (ES modules)","CSS","GitHub Pages","GitHub Actions","Node test runner","Cloudflare Workers"],"thumb":"","date":"","video":"","links":[{"label":"Live site","ar":"الموقع المباشر","href":"https://abdulelahha.github.io/WC26"}]}
+];
+
+const T={
+ en:{name:"Abdulelah Alsalamah",contactnav:"Contact",ask:"Who is Abdulelah?",headline:"Senior Software Engineering Student Specializing in Digital transformation.",
+  about:"I build software, and I work out what a business needs from it.",
+  status:"Software Engineering at Prince Sultan University (PSU)",statuss:"Digital Transformation track, Riyadh",club:"Member, Software Engineering Club (PSU), Sep 2024 to Dec 2026",ilabel:"Fields I'm interested in",f1:"Business analysis",f2:"Product",f3:"Project management",swipe:"Scroll or swipe up",
+  bridgeh:"Where business meets tech",bsub:"Two views of every project.",bh_a:"Where",bh_biz:"business",bh_mid:"meets",bh_tech:"tech",bizl:"Business view",techl:"Tech · Coding view",magp:"Personality",magi:"Outside work",tr_curious:"Curious",tr_detail:"Detail-oriented",tr_team:"Team player",tr_calm:"Calm under pressure",trd_curious:"",trd_detail:"",trd_team:"",trd_calm:"",workh:"Projects I worked on",sp1:"Schedule",sp2:"Groups",sp3:"Knockout",sp4:"Stats",pl1:"Project",pl2:"For",pl3:"Sheet",builtwith:"Built with",worksub:"One card per project. Click a card behind, or swipe the front one away.",stackh:"Stack",seamlabel:"Drag to give a side more room",
+  legb:"Business side: understanding the problem",legt:"Tech side: building the solution",hintcap:"Drag the line, or tap a project.",sideb:"Business side",sidet:"Tech side",open:"Open project",
+  b_plm:"Transformation blueprint for Zamil's chillers",b_maal:"Anomaly and forecast lenses",t_maal:"Desktop and mobile UI",t_sites:"Built and shipped both sites",
+  ovh:"Projects",ovs:"The short version of each one. Open the ones that catch your eye.",ctas:["Wanna explore this?","Wanna dig into this?","Curious how it works?","Want the full story?","Caught your interest?"],csub:"Pick whichever is easiest for you.",myrole:"My role",moreh:"More projects",view:"View",morep:"Since that caught your interest, you should explore the rest.",back:"Back to the overview",
+  side:"Side project, shipped",
+  maal_t:"SME financial health platform",
+  maal_w:"Helps a Saudi small business get finance: one profile built from its own bank transactions, read through credit, forecast and anomaly lenses, with Sharia and Zakat checks and every decision explained.",
+  maal_who:"Saudi small and medium businesses seeking finance, and the lenders who assess them.",
+  maal_more:"Senior project, team of five. Presented at the CCIS Expo, PSU. Supervisor: Dr. Suliman Mohamed Fati. Team: Abdulrahman Alharbi, Ahmed Altunusi, Faris Alsharifi, Mohammad Alshaibani and me.",
+  maal_mine:["Owner of the cash-flow forecast lens","Owner of the anomaly-detection lens","Built the UI for desktop and mobile"],
+  bv_maal:[["The problem","A Saudi SME seeking finance is usually a thin-file borrower: it has bank transaction flow but no credit history a lender can score. It must also stay Sharia-compliant, and every decision must be explainable to the owner. Cash flow, anomaly detection and Zakat are one data problem, spread across separate tools."],["The market problem","[To be written: one paragraph on the market problem.]"],["The solution","One behavioural profile (71 features) built from the business's own transactions, read through three lenses (Credit, Forecast, Anomaly) and two deterministic governance modules (Sharia screening and Zakat). \"insufficient_data\" is a first-class answer. A Compliance View shows which rules fired. The interface is bilingual and uses the riyal sign."]],
+  tv_maal:[["Models","Python 3.13 with pandas and scikit-learn. Credit: L2 logistic regression (XGBoost was tested and lost). Anomalies: Isolation Forest. Forecast: naive90 (Prophet and ARIMA were tested and lost)."],["Data and API","A DuckDB store and a FastAPI API with 10 routes, API-key auth and rate limiting."],["Trust","Every response carries a SHA-256 receipt, and a verifier re-runs any saved decision byte for byte. About 30 evaluation harnesses, and the build fails if a quoted figure drifts."],["Frontend","Next.js 16, React 19, TypeScript and Tailwind 4, with Arabic and English routes. Tested with Vitest, Playwright and axe accessibility checks."]],
+  bvs_maal:["Thin file: transactions, no credit history","One 71-feature profile, three lenses","Sharia screening and Zakat","Every decision explained"],
+  tvs_maal:["credit   = logistic_regression(l2)","anomaly  = isolation_forest","forecast = naive90","duckdb + fastapi (10 routes)","sha256 receipt on every response"],
+  plm_t:"PLM transformation blueprint for Zamil's ASY chillers",
+  plm_w:"A lifecycle plan for Zamil Air Conditioners' ASY air-cooled screw chillers: one serial-linked record of each unit from design to field service, tried in a small pilot first.",
+  plm_who:"Zamil Air Conditioners, for its ASY air-cooled screw chillers (35 sizes, 50 to 590 tons).",
+  plm_more:"IS454 course project, team of three: Faisal Almansour, Hussain Al Quraish and me. Instructor: Dr. Saeed Abo Oleet. Delivered as a 23-page report and a 12-slide deck.",
+  bv_plm:[["The product","ASY air-cooled screw chillers: 35 sizes, 50 to 590 tons, R-134a, rated to 55 °C."],["Three gaps","There is no controlled configuration and BOM master per variant. Field data stops at the building's BMS and never returns to Zamil. And there is no serial-level thread linking design revision, as-built record and service history."],["The concept","C5, the \"ASY Lifecycle Twin\": one serial-linked lifecycle record fed by approved configuration, factory and commissioning data and verified field data, with a diagnostic model and technician review before anything becomes an engineering finding."],["The plan","A read-only pilot of 10 units at 2 sites, then a gated roadmap (0 to 6, 6 to 18 and 18 to 36 months) with KPIs, and a commercial path from connected diagnostics to a service tier."]],
+  tv_plm:[["Systems mapped","PTC Creo and Windchill+, Oracle Fusion Cloud ERP and MES, Incorta analytics, Genesys Cloud CX, the ASY controller (BACnet, Modbus, GSM) and a ThingWorx proof of concept."],["Target state","It reuses the existing systems, with the serial number as the join key across lifecycle phases."],["The decision","Five concepts were scored in a weighted decision matrix. C5 won at 3.80 out of 5."]],
+  bvs_plm:["No controlled BOM master per variant","Field data never returns to Zamil","No serial-level thread","Concept C5: ASY Lifecycle Twin"],
+  tvs_plm:["PTC Creo + Windchill+","Oracle Fusion ERP / MES","Incorta + Genesys Cloud CX","ASY: BACnet, Modbus, GSM","join key = serial number"],
+  afc_t:"AFC Asian Cup 2027 live scores",
+  afc_w:"Arabic-first, right-to-left live scores for the Asian Cup coming to Saudi Arabia in January 2027 (24 teams, 51 matches). Mecca time, four regional Saudi styles, and goal alerts to your phone.",
+  afc_who:"Football fans in Saudi Arabia following the Asian Cup in Arabic.",
+  afc_more:"Score apps are English-first, in the wrong time zone, and look the same for every tournament, and the feeds are messy. This one shows honest data: \"Qualified\" only when certain, and no invented scores. Group tables, bracket, stats and lineups on a pitch. A different Saudi style each visit: Najdi, Hejazi, Asiri or Hasawi.",
+  afc_mine:["Came up with the idea, system workflow and design","Led the build: an AI agent challenged the idea and wrote the code","Shipped it live on GitHub Pages"],
+  bv_afc:[["The problem","The Asian Cup comes to Saudi Arabia in January 2027 (24 teams, 51 matches). Score apps are English-first, show the wrong time zone, look the same for every tournament, and the feeds are messy."],["The solution","Arabic-first and right-to-left, on Mecca time. Four regional Saudi styles (Najdi, Hejazi, Asiri, Hasawi), one per visit, and goal alerts to your phone. Honest data: \"Qualified\" only when certain, and no invented scores. Group tables, bracket, stats and lineups on a pitch."],["How I work","I come up with the idea, the system workflow, the design and the approach. The AI agent challenges the idea and writes the code."]],
+  tv_afc:[["Stack","Zero-dependency vanilla JavaScript (ES modules) and plain CSS on GitHub Pages, with no build step. Tested with the Node test runner; GitHub Actions tests, then deploys."],["Push alerts","Goal alerts run on a Cloudflare Worker with Web Push (RFC 8291) and VAPID (RFC 8292), with no dependencies."],["One engine","Tournament facts live as JSON in a folder, so a new tournament is a new folder. The same engine runs WC26."]],
+  bvs_afc:["Score apps: English-first, wrong time zone","Arabic-first, right-to-left, Mecca time","4 regional Saudi styles, one per visit","Honest data, no invented scores"],
+  tvs_afc:["vanilla js + css, no build step","github pages + github actions","push = a cloudflare worker","web push rfc 8291, vapid 8292","tournament = a json folder"],
+  wc_t:"FIFA World Cup 2026 live scores",
+  wc_w:"Live scores for the 2026 World Cup, rebuilt from one 5,000-line file into a documented, tested site. The finished tournament is archived, so the site keeps working after the feed is gone.",
+  wc_who:"Football fans following the 2026 World Cup.",
+  wc_more:"Version 1 was one 5,000-line index.html written live. It joined data by team name, and its feed would vanish after the tournament. The rebuild is 270 lines plus 7 CSS files and about 20 modules, with its own match clock and a \"clean sheets\" stat no source offered. Tested with a football expert, a non-fan and a non-technical user.",
+  wc_mine:["Came up with the idea, system workflow and design","Led the rebuild: an AI agent challenged the idea and wrote the code","Tested it with three kinds of user"],
+  bv_wc:[["The problem","Version 1 was one 5,000-line index.html written live. It joined data by team name, and the feed would vanish after the tournament."],["The rebuild","Documented, with the finished tournament archived so the site keeps working. The engine was made reusable, which is why AFC2027 exists. 5,000 lines became 270 lines, 7 CSS files and about 20 modules."],["Checked with people","Tested with a football expert, a non-fan and a non-technical user. It found real bugs, such as Mbappé showing as top scorer with 9."],["How I work","I come up with the idea, the system workflow, the design and the approach. The AI agent challenges the idea and writes the code."]],
+  tv_wc:[["Stack","The same as AFC2027: zero-dependency vanilla JavaScript (ES modules), plain CSS, GitHub Pages, no build step, and the Node test runner."],["Data","Two Cloudflare Workers act as an API-key proxy. The knockout bracket is computed and tested against FIFA's published Round of 32. It has its own match clock and a clean-sheets stat no source offered."]],
+  bvs_wc:["v1: 5,000 lines in one file","Data joined by team name","Feed vanishes after the tournament","Rebuilt, archived, reusable"],
+  tvs_wc:["5,000 lines -> 270 + 7 css files","~20 es modules, no build","2 workers = api-key proxy","bracket tested vs FIFA's R32","own match clock"],
+  tab_brief:"The project",tab_biz:"Business view",tab_tech:"Tech view",tab_mine:"What I did",tab_lens:"Try the lenses",tab_video:"Watch",nextbtn:"Next",
+  what:"What it is",who:"Who it's for",more:"More",soon:"Video coming soon",
+  lens_a:"Anomaly lens",lens_f:"Forecast lens",lens_ca:"Two months stand out from the usual pattern.",lens_cf:"The next six months, with the range widening further out.",sample:"Sample data for illustration, not real client numbers.",unusual:"Unusual",forecast:"Forecast",
+  certh:"Certificates",certsub:"Courses and learning paths I have completed. Click a frame to read the certificate.",certverify:"Verify",certall:"All",certpg:"Page",certview:"View certificate",certclose:"Close",certprev:"Previous",certnext:"Next",certadd:"Add a certificate",contacth:"Contact",availline:"Available for co-op: [dates]",c_email:"Email",c_phone:"Phone",c_wa:"WhatsApp",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"CV",c_cvv:"Download my CV",unset:"Not added yet",dark:"Dark",light:"Light",other:"العربية"},
+ ar:{name:"عبدالإله السلامة",contactnav:"تواصل",ask:"من هو عبدالإله؟",headline:"طالب هندسة برمجيات في سنته الأخيرة، متخصص في التحول الرقمي.",
+  about:"أبني البرمجيات وأفهم ما تحتاجه الأعمال منها.",
+  status:"هندسة البرمجيات في جامعة الأمير سلطان (PSU)",statuss:"مسار التحول الرقمي، الرياض",club:"عضو نادي هندسة البرمجيات (PSU)، من سبتمبر 2024 إلى ديسمبر 2026",ilabel:"المجالات التي تهمني",f1:"تحليل الأعمال",f2:"المنتجات",f3:"إدارة المشاريع",swipe:"مرر أو اسحب للأعلى",
+  bridgeh:"حيث يلتقي الأعمال بالتقنية",bsub:"منظوران لكل مشروع.",bh_a:"حيث يلتقي",bh_biz:"الأعمال",bh_mid:"مع",bh_tech:"التقنية",bizl:"منظور الأعمال",techl:"المنظور التقني · البرمجة",magp:"شخصيتي",magi:"خارج العمل",tr_curious:"فضولي",tr_detail:"دقيق في التفاصيل",tr_team:"أعمل ضمن فريق",tr_calm:"هادئ تحت الضغط",trd_curious:"",trd_detail:"",trd_team:"",trd_calm:"",workh:"مشاريع عملت عليها",sp1:"المباريات",sp2:"المجموعات",sp3:"الإقصائيات",sp4:"الإحصاءات",pl1:"المشروع",pl2:"لصالح",pl3:"اللوحة",builtwith:"بُني بـ",worksub:"بطاقة لكل مشروع. اضغط على بطاقة خلفية، أو اسحب الأمامية جانباً.",stackh:"الأدوات",seamlabel:"اسحب لتمنح أحد الجانبين مساحة أكبر",
+  legb:"جانب الأعمال: فهم المشكلة",legt:"جانب التقنية: بناء الحل",hintcap:"اسحب الخط، أو اضغط على مشروع.",sideb:"جانب الأعمال",sidet:"جانب التقنية",open:"افتح المشروع",
+  b_plm:"مخطط التحول لمبردات زامل",b_maal:"عدسات كشف الشذوذ والتنبؤ",t_maal:"واجهات سطح المكتب والجوال",t_sites:"بنيت الموقعين وأطلقتهما",
+  ovh:"المشاريع",ovs:"النسخة المختصرة من كل مشروع. افتح ما يلفت انتباهك.",ctas:["هل تود استكشاف هذا؟","هل تود التعمق في هذا؟","هل أثار فضولك كيف يعمل؟","هل تريد القصة كاملة؟","هل لفت انتباهك؟"],csub:"اختر الطريقة الأسهل لك.",myrole:"دوري",moreh:"مشاريع أخرى",view:"عرض",morep:"بما أن هذا لفت انتباهك، فاستكشف البقية.",back:"العودة إلى النظرة العامة",
+  side:"مشروع جانبي منشور",
+  maal_t:"منصة الصحة المالية للمنشآت الصغيرة والمتوسطة",
+  maal_w:"تساعد المنشأة السعودية الصغيرة على الحصول على التمويل: ملف واحد من معاملاتها البنكية، يُقرأ بعدسات الائتمان والتنبؤ وكشف الشذوذ، مع فحص الشريعة والزكاة، وكل قرار قابل للتفسير.",
+  maal_who:"المنشآت الصغيرة والمتوسطة السعودية الباحثة عن تمويل، والجهات الممولة التي تقيّمها.",
+  maal_more:"مشروع تخرج بفريق من خمسة. عُرض في معرض CCIS في جامعة الأمير سلطان. المشرف: د. سليمان محمد فاتي. الفريق: عبدالرحمن الحربي، أحمد التونسي، فارس الشريفي، محمد الشيباني وأنا.",
+  maal_mine:["مسؤول عن عدسة التنبؤ بالتدفق النقدي","مسؤول عن عدسة كشف الشذوذ","بنيت واجهة سطح المكتب والجوال"],
+  bv_maal:[["المشكلة","المنشأة الصغيرة والمتوسطة السعودية الباحثة عن تمويل غالباً ملفها الائتماني رقيق: لديها حركة معاملات بنكية لكن بلا تاريخ ائتماني يستطيع الممول تقييمه. وعليها أن تبقى متوافقة مع الشريعة، ويجب أن يكون كل قرار قابلاً للتفسير لصاحب المنشأة. والتدفق النقدي وكشف الشذوذ والزكاة مشكلة بيانات واحدة موزعة على أدوات منفصلة."],["مشكلة السوق","[قيد الكتابة: فقرة واحدة عن مشكلة السوق.]"],["الحل","ملف سلوكي واحد (71 خاصية) يُبنى من معاملات المنشأة نفسها، ويُقرأ بثلاث عدسات (الائتمان والتنبؤ والشذوذ) ووحدتي حوكمة حتميتين (فحص الشريعة والزكاة). عبارة «insufficient_data» إجابة أساسية مقبولة. وتعرض واجهة الامتثال القواعد التي فُعّلت. الواجهة بلغتين وتستخدم رمز الريال."]],
+  tv_maal:[["النماذج","Python 3.13 مع pandas وscikit-learn. الائتمان: انحدار لوجستي بتنظيم L2 (جُرّب XGBoost وخسر). الشذوذ: Isolation Forest. التنبؤ: naive90 (جُرّب Prophet وARIMA وخسرا)."],["البيانات والواجهة البرمجية","مخزن DuckDB وواجهة FastAPI بعشرة مسارات، مع مصادقة بمفتاح API وتحديد للمعدل."],["الثقة","كل استجابة تحمل إيصال SHA-256، ويعيد المدقق تشغيل أي قرار محفوظ بايتاً ببايت. نحو 30 أداة تقييم، ويفشل البناء إذا انحرف أي رقم مذكور."],["الواجهة الأمامية","Next.js 16 وReact 19 وTypeScript وTailwind 4، بمسارات عربية وإنجليزية. اختبارات Vitest وPlaywright وفحوص الوصول axe."]],
+  bvs_maal:["ملف رقيق: معاملات بلا تاريخ ائتماني","ملف واحد من 71 خاصية وثلاث عدسات","فحص الشريعة والزكاة","كل قرار قابل للتفسير"],
+  plm_t:"مخطط التحول في إدارة دورة حياة المنتج لمبردات ASY من زامل",
+  plm_w:"خطة دورة حياة لمبردات ASY اللولبية المبردة بالهواء من زامل للمكيفات: سجل واحد مرتبط بالرقم التسلسلي لكل وحدة من التصميم حتى خدمة الميدان، يُجرَّب أولاً في تجربة صغيرة.",
+  plm_who:"زامل للمكيفات، لمبردات ASY اللولبية المبردة بالهواء (35 حجماً، من 50 إلى 590 طناً).",
+  plm_more:"مشروع مقرر IS454 بفريق من ثلاثة: فيصل المنصور وحسين القريش وأنا. المدرس: د. سعيد أبو عليت. سُلّم كتقرير من 23 صفحة وعرض من 12 شريحة.",
+  bv_plm:[["المنتج","مبردات ASY اللولبية المبردة بالهواء: 35 حجماً من 50 إلى 590 طناً، غاز R-134a، ومصنفة حتى 55 درجة مئوية."],["ثلاث فجوات","لا يوجد مرجع مضبوط للتهيئة وقائمة المواد لكل متغير. وبيانات الميدان تتوقف عند نظام إدارة المبنى ولا تعود إلى زامل. ولا يوجد خيط على مستوى الرقم التسلسلي يربط مراجعة التصميم وسجل التصنيع وتاريخ الخدمة."],["المفهوم","C5 «التوأم الرقمي لدورة حياة ASY»: سجل واحد لدورة الحياة مرتبط بالرقم التسلسلي، يتغذى من التهيئة المعتمدة وبيانات المصنع والتشغيل والبيانات الميدانية الموثقة، مع نموذج تشخيص ومراجعة فني قبل أن يتحول أي أمر إلى نتيجة هندسية."],["الخطة","تجربة للقراءة فقط على 10 وحدات في موقعين، ثم خارطة طريق مرحلية (من 0 إلى 6 أشهر، ومن 6 إلى 18، ومن 18 إلى 36) مع مؤشرات أداء، ومسار تجاري من التشخيص المتصل إلى باقة خدمة."]],
+  tv_plm:[["الأنظمة التي رُسمت","PTC Creo وWindchill+، وOracle Fusion Cloud ERP وMES، وIncorta للتحليلات، وGenesys Cloud CX، ووحدة تحكم ASY (BACnet وModbus وGSM)، وتجربة مفهوم على ThingWorx."],["الحالة المستهدفة","تعيد استخدام الأنظمة القائمة، ويكون الرقم التسلسلي مفتاح الربط بين مراحل دورة الحياة."],["القرار","قُيّمت خمسة مفاهيم في مصفوفة قرار موزونة، وفاز C5 بدرجة 3.80 من 5."]],
+  bvs_plm:["لا مرجع مضبوط لقائمة المواد لكل متغير","بيانات الميدان لا تعود إلى زامل","لا خيط بالرقم التسلسلي","المفهوم C5: التوأم الرقمي لـ ASY"],
+  afc_t:"نتائج كأس آسيا 2027 مباشرة",
+  afc_w:"نتائج مباشرة بالعربية أولاً ومن اليمين إلى اليسار لكأس آسيا التي تستضيفها السعودية في يناير 2027 (24 منتخباً و51 مباراة). بتوقيت مكة، وبأربعة أنماط سعودية إقليمية، مع تنبيهات الأهداف على جوالك.",
+  afc_who:"مشجعو كرة القدم في السعودية الذين يتابعون كأس آسيا بالعربية.",
+  afc_more:"تطبيقات النتائج تبدأ بالإنجليزية وبتوقيت خاطئ وشكلها واحد لكل بطولة، والمصادر فوضوية. هنا بيانات صادقة: «تأهل» فقط عند التأكد، ولا نتائج مخترعة. جداول المجموعات والقرعة والإحصاءات والتشكيلات على الملعب. ونمط سعودي مختلف في كل زيارة: نجدي أو حجازي أو عسيري أو حسائي.",
+  afc_mine:["جئت بالفكرة وتدفق النظام والتصميم","قدت البناء: وكيل ذكاء اصطناعي ناقش الفكرة وكتب الكود","أطلقته مباشرة على GitHub Pages"],
+  bv_afc:[["المشكلة","تستضيف السعودية كأس آسيا في يناير 2027 (24 منتخباً و51 مباراة). تطبيقات النتائج تبدأ بالإنجليزية، وتعرض توقيتاً خاطئاً، وتبدو متشابهة في كل بطولة، ومصادرها فوضوية."],["الحل","واجهة عربية أولاً من اليمين إلى اليسار بتوقيت مكة، وأربعة أنماط سعودية إقليمية (نجدي وحجازي وعسيري وحسائي) يظهر واحد منها في كل زيارة، وتنبيهات أهداف على الجوال. بيانات صادقة: «تأهل» فقط عند التأكد، ولا نتائج مخترعة. جداول المجموعات والقرعة والإحصاءات وتشكيلات اللاعبين على الملعب."],["طريقة عملي","أنا أضع الفكرة وتدفق النظام والتصميم والنهج، ووكيل الذكاء الاصطناعي يناقش الفكرة ويكتب الكود."]],
+  tv_afc:[["الأدوات","JavaScript خالصة بلا تبعيات (وحدات ES) وCSS عادية على GitHub Pages، بلا خطوة بناء. اختبارات بمشغّل Node، وGitHub Actions يختبر ثم ينشر."],["التنبيهات","تنبيهات الأهداف تعمل على Cloudflare Worker بـ Web Push (RFC 8291) وVAPID (RFC 8292)، بلا تبعيات."],["محرك واحد","حقائق البطولة ملفات JSON في مجلد، فالبطولة الجديدة مجلد جديد. المحرك نفسه يشغّل WC26."]],
+  bvs_afc:["تطبيقات النتائج: إنجليزية أولاً وتوقيت خاطئ","عربي أولاً، من اليمين لليسار، بتوقيت مكة","4 أنماط سعودية إقليمية، واحد لكل زيارة","بيانات صادقة، بلا نتائج مخترعة"],
+  wc_t:"نتائج كأس العالم 2026 مباشرة",
+  wc_w:"نتائج مباشرة لكأس العالم 2026، أُعيد بناؤها من ملف واحد بخمسة آلاف سطر إلى موقع موثق ومختبر. البطولة المنتهية مؤرشفة، فيبقى الموقع يعمل بعد توقف المصدر.",
+  wc_who:"مشجعو كرة القدم الذين يتابعون كأس العالم 2026.",
+  wc_more:"النسخة الأولى كانت ملف index.html واحداً بخمسة آلاف سطر كُتب مباشرة، ويربط البيانات باسم الفريق، وكان مصدره سيختفي بعد البطولة. إعادة البناء: 270 سطراً و7 ملفات CSS ونحو 20 وحدة، مع ساعة مباراة خاصة وإحصائية «الشباك النظيفة» التي لا يقدمها أي مصدر. اختُبر مع خبير كرة وشخص غير متابع وآخر غير تقني.",
+  wc_mine:["جئت بالفكرة وتدفق النظام والتصميم","قدت إعادة البناء: وكيل ذكاء اصطناعي ناقش الفكرة وكتب الكود","اختبرته مع ثلاثة أنواع من المستخدمين"],
+  bv_wc:[["المشكلة","النسخة الأولى كانت ملف index.html واحداً بخمسة آلاف سطر كُتب مباشرة. كانت تربط البيانات باسم الفريق، وكان المصدر سيختفي بعد البطولة."],["إعادة البناء","موثقة، والبطولة المنتهية مؤرشفة فيبقى الموقع يعمل. جُعل المحرك قابلاً لإعادة الاستخدام، ولهذا وُجد AFC2027. صارت خمسة آلاف سطر 270 سطراً و7 ملفات CSS ونحو 20 وحدة."],["اختبار مع الناس","اختُبر مع خبير كرة وشخص غير متابع وآخر غير تقني. وكشف أخطاء حقيقية، منها ظهور مبابي هدافاً بـ 9 أهداف."],["طريقة عملي","أنا أضع الفكرة وتدفق النظام والتصميم والنهج، ووكيل الذكاء الاصطناعي يناقش الفكرة ويكتب الكود."]],
+  tv_wc:[["الأدوات","مثل AFC2027: JavaScript خالصة بلا تبعيات (وحدات ES) وCSS عادية وGitHub Pages، بلا خطوة بناء، ومشغّل اختبار Node."],["البيانات","Cloudflare Workers اثنان يعملان وسيطاً بمفتاح API. جدول الأدوار الإقصائية يُحسب ويُختبر مقابل دور الـ32 المنشور من FIFA. وله ساعة مباراة خاصة وإحصائية شباك نظيف لا يقدمها أي مصدر."]],
+  bvs_wc:["النسخة 1: خمسة آلاف سطر في ملف","البيانات مرتبطة باسم الفريق","المصدر يختفي بعد البطولة","أُعيد بناؤه، مؤرشف، وقابل للتكرار"],
+  tab_brief:"المشروع",tab_biz:"منظور الأعمال",tab_tech:"المنظور التقني",tab_mine:"ما فعلته",tab_lens:"جرّب العدسات",tab_video:"شاهد",nextbtn:"التالي",
+  what:"ما هو",who:"لمن",more:"المزيد",soon:"الفيديو قريباً",
+  lens_a:"عدسة الشذوذ",lens_f:"عدسة التنبؤ",lens_ca:"شهران يخرجان عن النمط المعتاد.",lens_cf:"الأشهر الستة القادمة، ويتسع النطاق كلما ابتعدنا.",sample:"بيانات تجريبية للتوضيح، وليست أرقام عملاء حقيقية.",unusual:"غير معتاد",forecast:"توقع",
+  certh:"الشهادات",certsub:"دورات ومسارات تعليمية أتممتها. اضغط على إطار لقراءة الشهادة.",certverify:"تحقق",certall:"الكل",certpg:"الصفحة",certview:"عرض الشهادة",certclose:"إغلاق",certprev:"السابقة",certnext:"التالية",certadd:"أضف شهادة",contacth:"تواصل",availline:"متاح للتدريب التعاوني: [التواريخ]",c_email:"البريد الإلكتروني",c_phone:"الهاتف",c_wa:"واتساب",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"السيرة الذاتية",c_cvv:"حمّل سيرتي الذاتية",unset:"لم تُضف بعد",dark:"داكن",light:"فاتح",other:"English"}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang="en";const t=k=>T[lang][k];
+
+/* ---------- hero question ---------- */
+function renderAsk(){
+  const n=t("ask"),h=$("#ask");
+  if(lang==="ar"){h.className="whole";h.textContent=n;h.removeAttribute("aria-label");return}
+  h.className="";h.setAttribute("aria-label",n);let i=0;
+  h.innerHTML=n.split(" ").map(w=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="l" style="--i:${i++}">${c}</span>`).join("")}</span>`).join(" ");
+}
+function renderMag(){
+  const box=$("#mag"),L=T[lang];
+  const magnet=(m,i)=>`<li><button class="magnet ${m.white?"w":""}" type="button" style="--c:var(--${m.color});--r:${[-3,2.5,-1.5,3.5,-2.5,1.5][i%6]}deg" data-k="${m.k}">${L["tr_"+m.k]}</button></li>`;
+  const slot=()=>'<li><span class="magslot" aria-hidden="true">+</span></li>';
+  const interests=INTERESTS.length?INTERESTS.map(magnet).join(""):(SHOW_UNSET?slot()+slot()+slot():"");
+  box.innerHTML=`<div class="magrow"><span class="magk">${t("magp")}</span><ul>${TRAITS.map(magnet).join("")}</ul></div>
+    ${interests?`<div class="magrow"><span class="magk">${t("magi")}</span><ul>${interests}</ul></div>`:""}
+    <p class="magbubble" id="magbubble" role="status" aria-live="polite" hidden></p>`;
+  const bubble=$("#magbubble");
+  $$("#mag .magnet").forEach(el=>{
+    let x=0,y=0,sx=0,sy=0,id=null,moved=0,bx=0,by=0,lim=null;
+    el.addEventListener("pointerdown",e=>{id=e.pointerId;sx=e.clientX;sy=e.clientY;moved=0;bx=x;by=y;el.setPointerCapture(id);el.classList.add("held");
+      const r=box.getBoundingClientRect(),m=el.getBoundingClientRect();lim={minX:r.left-(m.left-x),maxX:r.right-(m.right-x),minY:r.top-(m.top-y),maxY:r.bottom-(m.bottom-y)}});
+    el.addEventListener("pointermove",e=>{if(id===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;moved=Math.max(moved,Math.hypot(dx,dy));
+      x=Math.max(lim.minX,Math.min(lim.maxX,bx+dx));y=Math.max(lim.minY,Math.min(lim.maxY,by+dy));
+      el.style.setProperty("--x",x+"px");el.style.setProperty("--y",y+"px")});
+    const end=()=>{if(id===null)return;id=null;el.classList.remove("held");
+      if(moved<6){const d=L["trd_"+el.dataset.k];
+        if(d){bubble.textContent=d;bubble.hidden=false;const m=el.getBoundingClientRect(),b=box.getBoundingClientRect();bubble.style.setProperty("--bx",(m.left+m.width/2-b.left)+"px")}
+        else{bubble.hidden=true;el.classList.remove("wiggle");void el.offsetWidth;el.classList.add("wiggle")}}
+      else bubble.hidden=true};
+    el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+  });
+}
+function renderWho(){
+  const f=[["var(--violet)","f1","w"],["var(--mango)","f2",""],["var(--mint)","f3",""]];
+  $("#who").innerHTML=`<p class="status">${t("status")} <small>· ${t("statuss")}</small></p>
+    <p class="club">${t("club")}</p>
+    <div class="interests"><span class="ilabel">${t("ilabel")}</span><ul>${f.map(x=>`<li class="tag ${x[2]}" style="--c:${x[0]}">${t(x[1])}</li>`).join("")}</ul></div>`;
+}
+
+/* ---------- contact cards ---------- */
+const ICON={
+ email:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+ phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+ whatsapp:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+ github:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+ linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+ cv:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>'
+};
+const SEAL='<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="20" r="12"/><path d="M17 30l-3 13 10-5 10 5-3-13"/><path d="M19 20l4 4 7-8"/></svg>';
+/* Few certificates (4 or fewer): big cards in a row. More than that: compact tiles in a grid, filter chips by issuer when there is more than one,
+   and pages of 8 when there are more than 8. The viewer steps through whatever the filter currently shows. */
+/* The whole Certificates page is a gallery wall. Frames hang the way they do in a real gallery: every row is centred on an eye-level line,
+   frames come in a few slightly different sizes with an even gap between them, each hangs from its own nail on a wire, and they are never quite level.
+   The frames shrink as there are more of them, so 10, 20 or more stay on one wall. Subjects (GENRES) order the wall. */
+let certFilter="all",certNav=[],certOpen=null;
+const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function setCertOpen(i){certOpen=i}            /* the viewer's arrows call this; the wall has nothing to open */
+function certGroups(){
+  const known=GENRES.map(g=>g.k),groups=GENRES.map(g=>({g,items:[]}));
+  let other=null;
+  CERTS.forEach((c,i)=>{const k=known.includes(c.genre)?c.genre:null;
+    if(k)groups[known.indexOf(k)].items.push({c,i});
+    else{if(!other)other={g:{k:"other",color:"lime",en:"Other",ar:"أخرى"},items:[]};other.items.push({c,i})}});
+  const list=groups.filter(x=>x.items.length);if(other)list.push(other);
+  list.forEach(x=>x.items.forEach(o=>o.g=x.g));          /* each frame knows its field: its plaque colour comes from the field */
+  return list;
+}
+const FIELD_FRAME={ai:"ink",cloud:"graphite",front:"ink",back:"graphite",systems:"white",biz:"white",ethics:"white"};
+const FRAMES=["ink","white","graphite","white","ink"];
+const SIZES=[1,.88,1.1,.94,1.04,.9];
+function frameHTML(o,idx,fw){
+  const {c,i}=o,x=c[lang]||c.en,col=(o.g&&o.g.color)||c.color||"violet",style=(o.g&&FIELD_FRAME[o.g.k])||"ink",mat=Math.max(5,Math.round(fw*.06));
+  const rot=((rnd(i*3+1)-.5)*.5).toFixed(2),nail=20;
+  const inner=c.img
+    ?`<img src="${c.img}" alt="" loading="lazy" decoding="async">`
+    :`<span class="paper"><span class="pseal">${SEAL}</span><b>${x.t}</b><span class="by">${x.by}</span></span>`;
+  const body=`<span class="mat" style="--mat:${mat}px">${inner}</span><span class="glass" aria-hidden="true"></span>`;
+  const btn=c.img
+    ?`<button class="frame ${style}" type="button" data-i="${i}" aria-label="${t("certview")}: ${x.t}">${body}</button>`
+    :c.href?`<a class="frame ${style}" href="${c.href}" target="_blank" rel="noopener" aria-label="${t("certverify")}: ${x.t}">${body}</a>`
+    :`<div class="frame ${style}">${body}</div>`;
+  return `<figure class="fr" style="--k:${idx};--sw:${(5.5+rnd(i*9+4)*4).toFixed(1)}s;--fw:${fw}px;--rot:${rot}deg;--nail:${nail}px;--c:var(--${col})">
+    <span class="lamp" aria-hidden="true"></span>
+    <svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M12 40L50 3L88 40" fill="none" stroke="currentColor" stroke-width="1.1" vector-effect="non-scaling-stroke"/></svg><i class="nailhead" aria-hidden="true"></i>
+    ${btn}<figcaption class="plaque"><b>${x.t}</b><span>${x.by}${(x.date||c.date)?" · "+(x.date||c.date):""}</span></figcaption></figure>`;
+}
+/* rows of near-equal length; the biggest frames that let every certificate fit on the wall */
+function wallLayout(n,W,H){
+  const gap=Math.max(12,Math.min(26,W/55)),rowGap=16,plate=62,avg=.98,tall=1.1;
+  let best=null;
+  for(let rows=1;rows<=8;rows++){
+    const per=Math.ceil(n/rows),byW=Math.floor((W-(per-1)*gap)/(per*avg));
+    const byH=Math.floor(((H-(rows-1)*rowGap)/rows-plate)*1.42*.93/tall);
+    const fw=Math.min(300,byW,byH);
+    if(fw>=64&&(!best||fw>best.fw))best={rows,fw,gap,rowGap};
+  }
+  if(!best){const rows=Math.min(8,Math.ceil(n/12));best={rows,fw:Math.max(64,Math.floor((W-11*gap)/12)),gap,rowGap}}
+  return best;
+}
+function renderCerts(){
+  const rail=$("#certrail"),bar=$("#certbar");$("#certpager").innerHTML="";
+  rail.classList.remove("library","shelves","compact","fan");rail.classList.add("wall");
+  if(!CERTS.length){
+    rail.hidden=!SHOW_UNSET;bar.hidden=true;certNav=[];
+    rail.innerHTML=`<div class="rows"><div class="row">${[0,1,2].map(()=>`<figure class="fr ghostfr" style="--fw:230px;--nail:18px"><svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M12 40L50 3L88 40" fill="none" stroke="currentColor" stroke-width="1.1" vector-effect="non-scaling-stroke"/></svg><i class="nailhead"></i><div class="frame ghost"><span class="mat" style="--mat:12px"><span class="paper"></span></span></div><figcaption class="plaque"><b>${t("certadd")}</b></figcaption></figure>`).join("")}</div></div>`;return;
+  }
+  rail.hidden=false;
+  const groups=certGroups();
+  const items=groups.flatMap(x=>x.items);
+  certNav=items.map(o=>o.i);
+  const phone=innerWidth<700,W=(rail.clientWidth||Math.min(innerWidth-40,1240))-(phone?24:60),H=(rail.clientHeight||Math.min(460,innerHeight*.5))-10;
+  /* every shelf is the same size and holds 4 frames (2 on a phone); a field with more than that gets another shelf directly under the full one.
+     Fields sit side by side in columns; we pick the number of columns that lets the frames be as big as possible while the whole wall still fits. */
+  const per=phone?2:4,gap=phone?10:Math.max(10,Math.min(20,W/70)),cg=phone?0:gap*2.4,fg=22,plate=46,shelfStep=46,signH=30;
+  const fields=groups.map(x=>({g:x.g,total:x.items.length,shelves:Array.from({length:Math.ceil(x.items.length/per)},(_,j)=>x.items.slice(j*per,(j+1)*per))}));
+  const assign=cols=>{const cs=Array.from({length:cols},()=>({f:[],w:0}));
+    fields.forEach(f=>{const w=f.shelves.length+.45;cs.sort((p,q)=>p.w-q.w);cs[0].f.push(f);cs[0].w+=w});
+    cs.sort((p,q)=>(p.f[0]?fields.indexOf(p.f[0]):99)-(q.f[0]?fields.indexOf(q.f[0]):99));return cs.filter(x=>x.f.length)};
+  const colH=(col,fw)=>col.f.reduce((h,f)=>h+signH+8+f.shelves.length*(fw*.78+plate+shelfStep),0)+(col.f.length-1)*fg;
+  let best=null;
+  for(let cols=1;cols<=(phone?1:5);cols++){
+    const cs=assign(cols),n=cs.length,maxFw=Math.floor(((W-(n-1)*cg)/n-12-(per-1)*gap)/per);
+    for(let fw=Math.min(phone?200:300,maxFw);fw>=(phone?56:64);fw-=2){
+      if(phone||Math.max(...cs.map(col=>colH(col,fw)))<=H){if(!best||fw>best.fw)best={fw,cs};break}
+    }
+  }
+  if(!best){const cs=assign(3),n=cs.length;best={fw:Math.max(56,Math.min(84,Math.floor(((W-(n-1)*cg)/n-12-(per-1)*gap)/per))),cs}}
+  const L=best,shelfW=per*L.fw+(per-1)*gap+12,visual=[];let k=0;
+  const html=`<div class="row" style="--gap:${cg}px">${L.cs.map(col=>`<div class="col" style="--fg:${fg}px">${col.f.map(f=>{
+    const nm=f.g[lang]||f.g.en;
+    return `<section class="grp" style="--gc:var(--${f.g.color});--gap:${gap}px" aria-label="${nm}"><h3 class="sign"><i aria-hidden="true"></i>${nm}<em>${f.total}</em></h3><div class="shelves">${f.shelves.map(sh=>`<div class="grow" style="width:${shelfW}px">${sh.map(o=>{visual.push(o.i);return frameHTML(o,k++,L.fw)}).join("")}</div>`).join("")}</div></section>`}).join("")}</div>`).join("")}</div>`;
+  certNav=visual;
+  const rowGap=0;
+  rail.style.setProperty("--rg",rowGap+"px");
+  rail.innerHTML=`<div class="rows">${html}</div>`;
+  $$("#certrail .frame[data-i]").forEach(b=>b.onclick=()=>openCert(+b.dataset.i,b));
+  bar.hidden=true;bar.innerHTML="";
+}
+let certResizeT=0;
+addEventListener("resize",()=>{clearTimeout(certResizeT);certResizeT=setTimeout(()=>{if(CERTS.length)renderCerts()},150)});
+const EXPAND='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+
+/* ---------- the certificate viewer: the card opens into the full certificate ---------- */
+const dlg=$("#certview"),cvimg=$("#cvimg"),cvfig=$("#cvfig");let cvi=0,cvFrom=null,cvBusy=false;
+const viewable=()=>certNav.filter(i=>CERTS[i].img);
+function fillCert(i){
+  const c=CERTS[i],x=c[lang]||c.en;cvi=i;
+  cvimg.src=c.img;cvimg.alt=`${x.t}, ${x.by}`;
+  $("#cvcap").innerHTML=`<b>${x.t}</b><span>${x.by}${(x.date||c.date)?", "+(x.date||c.date):""}</span>${c.href?`<a href="${c.href}" target="_blank" rel="noopener">${t("certverify")}</a>`:""}`;
+  const many=viewable().length>1;$("#cvprev").hidden=$("#cvnext").hidden=!many;
+  $("#cvclose").setAttribute("aria-label",t("certclose"));$("#cvprev").setAttribute("aria-label",t("certprev"));$("#cvnext").setAttribute("aria-label",t("certnext"));
+}
+function openCert(i,from){
+  cvFrom=from;fillCert(i);dlg.showModal();
+  if(reduce){return}
+  const first=from.getBoundingClientRect();
+  cvimg.decode().catch(()=>{}).then(()=>{
+    const last=cvimg.getBoundingClientRect();if(!last.width)return;
+    const dx=first.left+first.width/2-(last.left+last.width/2),dy=first.top+first.height/2-(last.top+last.height/2),k=first.width/last.width;
+    cvfig.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`,opacity:.4},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(0.23,1,0.32,1)"});
+    dlg.animate([{backgroundColor:"rgba(8,8,12,0)"},{backgroundColor:"rgba(8,8,12,.88)"}],{duration:260,easing:"ease-out"});
+  });
+}
+function closeCert(){
+  if(cvBusy||!dlg.open)return;
+  if(reduce){dlg.close();return}
+  cvBusy=true;
+  const target=cvFrom&&document.body.contains(cvFrom)?cvFrom.getBoundingClientRect():null,last=cvimg.getBoundingClientRect();
+  const out=target&&target.top<innerHeight&&target.bottom>0?[{transform:"none",opacity:1},{transform:`translate(${target.left+target.width/2-(last.left+last.width/2)}px,${target.top+target.height/2-(last.top+last.height/2)}px) scale(${target.width/last.width})`,opacity:0}]:[{opacity:1,transform:"none"},{opacity:0,transform:"scale(.96)"}];
+  cvfig.animate(out,{duration:240,easing:"cubic-bezier(0.23,1,0.32,1)",fill:"forwards"});
+  dlg.animate([{backgroundColor:"rgba(8,8,12,.88)"},{backgroundColor:"rgba(8,8,12,0)"}],{duration:240,easing:"ease-out",fill:"forwards"}).finished.then(()=>{dlg.close();cvBusy=false;cvfig.getAnimations().forEach(a=>a.cancel());dlg.getAnimations().forEach(a=>a.cancel())});
+}
+function stepCert(d){
+  const v=viewable(),n=v.length;if(n<2)return;const j=v[(v.indexOf(cvi)+d+n)%n];
+  cvFrom=$("#certrail .frame[data-i=\""+j+"\"]");fillCert(j);
+  if(!reduce)cvfig.animate([{opacity:0,transform:`translateX(${d*24}px)`},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(0.23,1,0.32,1)"});
+}
+$("#cvclose").onclick=closeCert;
+$("#cvprev").onclick=()=>stepCert(root.dir==="rtl"?1:-1);$("#cvnext").onclick=()=>stepCert(root.dir==="rtl"?-1:1);
+dlg.addEventListener("click",e=>{if(e.target===dlg)closeCert()});
+dlg.addEventListener("cancel",e=>{e.preventDefault();closeCert()});
+dlg.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")stepCert(root.dir==="rtl"?1:-1);else if(e.key==="ArrowRight")stepCert(root.dir==="rtl"?-1:1)});
+function renderContacts(){
+  const C=CONTACT;
+  const items=[
+    {k:"email",   c:"violet",label:"c_email",val:C.email,href:C.email&&("mailto:"+C.email)},
+    {k:"whatsapp",c:"mint",  label:"c_wa",   val:C.whatsapp&&("+"+C.whatsapp.replace(/\D/g,"")),href:C.whatsapp&&("https://wa.me/"+C.whatsapp.replace(/\D/g,""))},
+    {k:"phone",   c:"mango", label:"c_phone",val:C.phone,href:C.phone&&("tel:"+C.phone.replace(/\s/g,""))},
+    {k:"github",  c:"sky",   label:"c_gh",   val:C.github&&C.github.replace(/^https?:\/\//,""),href:C.github,ext:1},
+    {k:"linkedin",c:"coral", label:"c_li",   val:C.linkedin&&C.linkedin.replace(/^https?:\/\/(www\.)?/,""),href:C.linkedin,ext:1},
+    {k:"cv",      c:"lime",  label:"c_cv",   val:C.cv&&t("c_cvv"),href:C.cv,dl:1}
+  ].filter(i=>i.href);   /* only what is filled in shows on the contact page */
+  const arrow='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+  $("#contacts").innerHTML=items.map((i,n)=>{
+    const inner=`<span class="cl">${t(i.label)}</span><span class="cv">${i.k==="cv"?i.val:`<bdi dir="ltr">${i.val}</bdi>`}</span><span class="ca">${arrow}</span>`;
+    const st="--c:var(--"+i.c+");--i:"+(n+1);
+    return i.href
+      ?`<li class="rv" style="--i:${n+1}"><a class="crow" style="${st}" href="${i.href}" ${i.ext?'target="_blank" rel="noopener"':""} ${i.dl?"download":""}>${inner}</a></li>`
+      :`<li class="rv" style="--i:${n+1}"><div class="crow unset" style="${st}" aria-disabled="true">${inner}</div></li>`;
+  }).join("");
+}
+
+/* ---------- Ma'al lens demo (synthetic data, labelled as a sample) ---------- */
+function lensSVG(){
+  const d=[42,44,43,46,48,47,50,52,51,54,53,56,58,57,60,38,61,63,62,65,88,66,68,67],f=[69,70,72,73,75,76],odd=[15,20];
+  const W=520,H=210,pl=14,pr=14,pt=22,pb=26,n=d.length+f.length;
+  const x=i=>pl+i*(W-pl-pr)/(n-1),y=v=>H-pb-(v-30)*(H-pt-pb)/(95-30),P=(i,v)=>`${x(i).toFixed(1)} ${y(v).toFixed(1)}`;
+  const line=d.map((v,i)=>(i?"L":"M")+P(i,v)).join(" ");
+  const fp=[d[d.length-1],...f],k0=d.length-1;
+  const fl=fp.map((v,k)=>(k?"L":"M")+P(k0+k,v)).join(" ");
+  const up=fp.map((v,k)=>P(k0+k,v+k*1.5)),lo=fp.map((v,k)=>P(k0+k,v-k*1.5)).reverse();
+  const band="M"+up.join(" L")+" L"+lo.join(" L")+" Z";
+  const rings=odd.map(i=>`<circle cx="${x(i).toFixed(1)}" cy="${y(d[i]).toFixed(1)}" r="8" fill="none" stroke="var(--coral)" stroke-width="3"/>`).join("");
+  const label=`<text x="${(x(20)+12).toFixed(1)}" y="${(y(88)+4).toFixed(1)}" style="fill:var(--coral);font-weight:700">${t("unusual")}</text>`;
+  const flabel=`<text x="${(x(n-1)-4).toFixed(1)}" y="${(y(76+8*1.5)-8).toFixed(1)}" text-anchor="end" style="fill:var(--violet);font-weight:700">${t("forecast")}</text>`;
+  return `<svg class="chart" data-lens="anomaly" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("sample")}">
+    <path d="${line}" pathLength="1" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <g class="g g-anom">${rings}${label}</g>
+    <g class="g g-fore"><path d="${band}" fill="var(--violet)" opacity=".16"/><path d="${fl}" fill="none" stroke="var(--violet)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>${flabel}</g>
+  </svg>`;
+}
+
+/* ---------- project deep-dive slides ---------- */
+const contactSlide=$("#contact");let openId=null;
+PROJECTS.forEach(p=>{const s=document.createElement("section");s.className="slide proj";s.id=p.id;s.dataset.title=p.id;s.hidden=true;contactSlide.before(s)});
+const ptag=p=>(lang==="ar"&&p.tagAr)||p.tag||t(p.tagKey);
+const tagHTML=p=>`<span class="tag ${p.white?"w":""}" style="--c:var(--${p.color})">${ptag(p)}</span>`;
+
+/* each project gets its own question; new projects take the next one in the list */
+const ctaFor=p=>{const L=T[lang];return L[p.id+"_cta"]||L.ctas[PROJECTS.indexOf(p)%L.ctas.length]};
+const hl=txt=>`<span class="hl">${txt}</span>`;
+function renderMore(){
+  $("#ovmini").innerHTML=PROJECTS.filter(p=>p.id!==openId).map(p=>`<div class="m" style="--c:var(--${p.color})">${tagHTML(p)}<b>${hl(t(p.id+"_t"))}</b><button class="${p.white?"w":""}" data-open="${p.id}">${ctaFor(p)}</button></div>`).join("");
+  $$("#ovmini [data-open]").forEach(b=>b.onclick=()=>openDeep(b.dataset.open));
+}
+
+function renderProjects(){
+  PROJECTS.forEach(p=>{
+    const sec=$("#"+p.id),c=`--c:var(--${p.color})`,w=p.white?"w":"";
+    const L=T[lang];
+    const rows=[["what",L[p.id+"_w"]],["who",L[p.id+"_who"]],["more",L[p.id+"_more"]]].filter(r=>r[1]);
+    const mine=L[p.id+"_mine"];
+    const video=p.video?`<div class="frame"><video controls playsinline preload="metadata" src="${p.video}"></video></div>`
+      :`<div class="frame"><div><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>${t("soon")}</div></div>`;
+    /* order is the story: the project first, then what I did, then the extras */
+    const parts=[{k:"brief",label:t("tab_brief"),html:`<dl class="brief">${rows.map(r=>`<div><dt>${t(r[0])}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`}];
+    if(mine)parts.push({k:"mine",label:t("tab_mine"),html:`<ul class="mine">${mine.map(m=>`<li>${m}</li>`).join("")}</ul>`});
+    const dl=list=>`<dl class="brief">${list.filter(r=>!r[1].startsWith("[")).map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`;
+    if(L["bv_"+p.id])parts.push({k:"biz",label:t("tab_biz"),html:dl(L["bv_"+p.id])});
+    if(L["tv_"+p.id])parts.push({k:"tech",label:t("tab_tech"),html:dl(L["tv_"+p.id])});
+    if(p.demo)parts.push({k:"lens",label:t("tab_lens"),html:`<div class="lens"><div class="seg" role="group"><button data-lens="anomaly" aria-pressed="true">${t("lens_a")}</button><button data-lens="forecast" aria-pressed="false">${t("lens_f")}</button></div>${lensSVG()}<p class="lenscap" aria-live="polite">${t("lens_ca")}</p><p class="note">${t("sample")}</p></div>`});
+    if(p.video)parts.push({k:"video",label:t("tab_video"),html:video});
+    const links=p.links.filter(l=>l.href).map(l=>`<a href="${l.href}" target="_blank" rel="noopener">${(lang==="ar"&&l.ar)||l.label}</a>`).join("");
+    sec.setAttribute("aria-labelledby",p.id+"-h");sec.dataset.p=p.id;
+    sec.innerHTML=`
+      <div class="info" style="${c}">
+        <a class="back rv" style="--i:0" href="#projects" data-go="projects">${t("back")}</a>
+        <div class="rv" style="--i:0">${tagHTML(p)}</div>
+        <h2 class="rv" id="${p.id}-h" style="--i:1">${t(p.id+"_t")}</h2>
+        <div class="tabs rv" role="tablist" style="--i:2">${parts.map((b,i)=>`<button role="tab" class="${w}" aria-selected="${i==0}" aria-controls="${p.id}-${b.k}" data-tab="${b.k}">${b.label}</button>`).join("")}</div>
+        ${(p.id==="afc"||p.id==="wc")?`<ul class="spages rv" style="--i:3">${["sp1","sp2","sp3","sp4"].map(k=>`<li>${t(k)}</li>`).join("")}</ul>`:""}
+        ${links?`<p class="links rv" style="--i:3">${links}</p>`:""}
+      </div>
+      <div class="stage rv" style="--i:2;${c}">
+        ${parts.map((b,i)=>`<div class="panel" id="${p.id}-${b.k}" role="tabpanel" ${i?"hidden":""}>${b.html}${i<parts.length-1?`<button class="next ${w}" data-to="${parts[i+1].k}">${t("nextbtn")}: ${parts[i+1].label}</button>`:""}</div>`).join("")}
+      </div>${p.id==="plm"?`<div class="pl-title rv" style="--i:4" aria-hidden="true"><div><span>${t("pl1")}</span><b>PLM</b></div><div><span>${t("pl2")}</span><b>Zamil</b></div><div><span>${t("pl3")}</span><b>1 / 1</b></div></div>`:""}`;
+    const show=k=>{
+      sec.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===k));
+      sec.querySelectorAll(".panel").forEach(pn=>pn.hidden=pn.id!==`${p.id}-${k}`);
+      if(k!=="video")sec.querySelectorAll("video").forEach(v=>v.pause());
+    };
+    sec.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+    sec.querySelectorAll("[data-to]").forEach(b=>b.onclick=()=>show(b.dataset.to));
+    sec.querySelectorAll("[data-lens]").forEach(b=>b.onclick=()=>{
+      sec.querySelectorAll("[data-lens]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+      sec.querySelector(".chart").dataset.lens=b.dataset.lens;
+      sec.querySelector(".lenscap").textContent=t(b.dataset.lens==="anomaly"?"lens_ca":"lens_cf");
+    });
+  });
+}
+
+/* ---------- projects: a pile of cards, the front one is the project ---------- */
+const LINES=["if the idea is clear","    print the plan","else","    ask more questions","","print the result"];
+const esc=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let fi=0;
+const bizHTML=p=>{const l=T[lang]["bvs_"+p.id];return l?`<ul class="dkbiz">${l.map(x=>`<li>${x}</li>`).join("")}</ul>`:""};
+const vsHTML=p=>{const LN=T.en["tvs_"+p.id]||LINES;return `<div class="vs"><div class="vs-bar"><i></i><i></i><i></i><span>${ptag(p)}  -  Visual Studio Code</span></div>
+  <div class="vs-tabs"><span class="on">notes.txt</span><span>README</span></div>
+  <div class="vs-code" aria-hidden="true">${LN.map((l,i)=>`<div><b>${i+1}</b><code>${esc(l)}</code></div>`).join("")}</div>
+  <div class="vs-status ${p.white?"w":""}"><span>Plain Text</span><span>UTF-8</span></div></div>`};
+const ARROW='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+function cardHTML(p,i){
+  const L=T[lang],roles=L[p.id+"_mine"],w=p.white?"w":"";
+  const rolesRow=roles?`<div class="dkrow"><span class="dkk">${t("myrole")}</span><ul class="dkroles">${roles.map(r=>`<li>${r}</li>`).join("")}</ul></div>`:"";
+  const stackRow=p.stack&&p.stack.length?`<div class="dkrow"><span class="dkk">${t("builtwith")}</span><ul class="chips">${p.stack.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
+  return `<article class="dkcard" data-i="${i}" style="--c:var(--${p.color})" tabindex="0"><div class="dkface">
+    <div class="dkhead">${tagHTML(p)}<h3>${hl(t(p.id+"_t"))}</h3></div>
+    <div class="dkmain">
+      <div class="dkviews">
+        <div class="dklabels"><span class="dkchip ${w}">${t("bizl")}</span><span class="dkchip t">${t("techl")}</span></div>
+        <div class="dksplit"><div class="dkpane biz">${bizHTML(p)}</div><div class="dkpane tech">${vsHTML(p)}</div>
+          <div class="dkseam" role="slider" tabindex="0" aria-label="${t("seamlabel")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="dkknob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div></div>
+      </div>
+      <div class="dkpanel">
+        <div class="dkcols"><p class="dkwhat">${t(p.id+"_w")}</p><div class="dkmeta">${rolesRow}${stackRow}</div></div>
+        <button class="dkgo ${w}" type="button" data-open="${p.id}"><span class="dklabel">${ctaFor(p)}</span><span class="dkarrow">${ARROW}</span></button>
+      </div>
+    </div>
+    <span class="dkcorner" aria-hidden="true">${ptag(p)}</span>
+  </div></article>`;
+}
+function layoutDeck(){
+  const n=PROJECTS.length;
+  $$(".dkcard").forEach((el,i)=>{
+    const d=(i-fi+n)%n;el.dataset.d=d;
+    el.setAttribute("aria-label",t(PROJECTS[i].id+"_t"));
+    el.tabIndex=d===0||d>2?-1:0;el.setAttribute("aria-hidden",d>2?"true":"false");
+    if(d!==0){const f=el.querySelector(".dkface");f.style.setProperty("--rx","0deg");f.style.setProperty("--ry","0deg")}
+  });
+}
+function selectProject(i){const n=PROJECTS.length;i=(i+n)%n;if(i===fi)return;fi=i;layoutDeck()}
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduce;
+function renderDeck(){
+  $("#work-h").textContent=t("workh");
+  const deck=$("#deck");deck.innerHTML=PROJECTS.map(cardHTML).join("");
+  $$(".dkcard").forEach(card=>{
+    const i=+card.dataset.i,face=card.querySelector(".dkface");let sx=0,id=null,dx=0,busy=false;
+    card.addEventListener("click",e=>{if(+card.dataset.d>0&&!e.target.closest("button"))selectProject(i)});
+    card.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&+card.dataset.d>0&&e.target===card){e.preventDefault();selectProject(i)}});
+    const go=card.querySelector("[data-open]");go.onclick=()=>openDeep(go.dataset.open);
+    /* the line between the two views */
+    const views=card.querySelector(".dkviews"),sp=card.querySelector(".dksplit"),sm=card.querySelector(".dkseam");let dr=false,pos=50;
+    const setPos=v=>{pos=Math.max(28,Math.min(72,v));views.style.setProperty("--l",pos+"%");sm.setAttribute("aria-valuenow",Math.round(pos))};
+    const mv=e=>{const r=sp.getBoundingClientRect();let v=(e.clientX-r.left)/r.width*100;if(root.dir==="rtl")v=100-v;setPos(v)};
+    sm.addEventListener("pointerdown",e=>{dr=true;busy=true;sm.classList.add("drag");sm.setPointerCapture(e.pointerId);e.preventDefault();e.stopPropagation()});
+    sm.addEventListener("pointermove",e=>{if(dr)mv(e)});
+    const en=()=>{dr=false;busy=false;sm.classList.remove("drag")};sm.addEventListener("pointerup",en);sm.addEventListener("pointercancel",en);
+    sm.addEventListener("keydown",e=>{const dir=root.dir==="rtl"?-1:1;if(e.key==="ArrowRight")setPos(pos+4*dir);else if(e.key==="ArrowLeft")setPos(pos-4*dir);else return;e.preventDefault();e.stopPropagation()});
+    /* swipe the front card away (from its header or text, not from the views) */
+    card.addEventListener("pointerdown",e=>{if(+card.dataset.d!==0||e.target.closest("button,.dksplit"))return;sx=e.clientX;id=e.pointerId;dx=0;busy=true;card.setPointerCapture(id);card.classList.add("drag")});
+    card.addEventListener("pointermove",e=>{if(id===null)return;dx=e.clientX-sx;card.style.transform=`translateX(${dx}px) rotate(${dx/60}deg)`});
+    const end=()=>{if(id===null)return;id=null;busy=false;card.classList.remove("drag");
+      if(Math.abs(dx)>90){card.classList.add("fly");card.style.transform=`translateX(${dx>0?130:-130}%) rotate(${dx>0?8:-8}deg)`;card.style.opacity=0;
+        setTimeout(()=>{card.classList.remove("fly");card.style.transform="";card.style.opacity="";selectProject(fi+(dx<0?1:-1))},240)}
+      else card.style.transform=""};
+    card.addEventListener("pointerup",end);card.addEventListener("pointercancel",end);
+    if(fine){
+      /* a small tilt toward the pointer, and a glare that follows it (front card only) */
+      face.addEventListener("pointermove",e=>{if(+card.dataset.d!==0||busy)return;const r=face.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
+        face.style.setProperty("--ry",((nx-.5)*3.2).toFixed(2)+"deg");face.style.setProperty("--rx",((.5-ny)*2.4).toFixed(2)+"deg");
+        face.style.setProperty("--gx",(nx*100).toFixed(1)+"%");face.style.setProperty("--gy",(ny*100).toFixed(1)+"%")});
+      face.addEventListener("pointerleave",()=>{face.style.setProperty("--rx","0deg");face.style.setProperty("--ry","0deg")});
+      /* the brief panel lights up where the pointer is; the arrow leans toward it */
+      const panel=card.querySelector(".dkpanel"),arrow=card.querySelector(".dkarrow");
+      panel.addEventListener("pointermove",e=>{const r=panel.getBoundingClientRect();panel.style.setProperty("--mx",(e.clientX-r.left)+"px");panel.style.setProperty("--my",(e.clientY-r.top)+"px")});
+      go.addEventListener("pointermove",e=>{const r=arrow.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+        const lim=v=>Math.max(-9,Math.min(9,v));arrow.style.setProperty("--ax",lim((e.clientX-cx)*.18)+"px");arrow.style.setProperty("--ay",lim((e.clientY-cy)*.18)+"px")});
+      go.addEventListener("pointerleave",()=>{arrow.style.setProperty("--ax","0px");arrow.style.setProperty("--ay","0px")});
+    }
+  });
+  layoutDeck();
+}
+
+/* ---------- feed navigation; project slides are a branch the reader opts into ---------- */
+let SLIDES=[],cur=0,deep=false;
+const refresh=()=>{SLIDES=$$(".slide:not([hidden])");
+  $("#dots").innerHTML=SLIDES.map((s,i)=>`<button type="button" data-i="${i}"></button>`).join("");
+  $$("#dots button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  labelDots();$$("#dots button").forEach((b,i)=>b.setAttribute("aria-current",i===cur))};
+function labelDots(){$$("#dots button").forEach((b,i)=>{const h=SLIDES[i].querySelector("h1,h2");const txt=h?h.textContent:SLIDES[i].dataset.title;b.setAttribute("aria-label",txt);b.title=txt})}
+function go(i){i=Math.max(0,Math.min(SLIDES.length-1,i));SLIDES[i].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
+function goId(id){const i=SLIDES.findIndex(s=>s.id===id);if(i>=0)go(i)}
+function openDeep(id){
+  const sec=$("#"+id),more=$("#more");
+  PROJECTS.forEach(p=>{if(p.id!==id)$("#"+p.id).hidden=true});
+  $("#projects").after(sec);sec.after(more);
+  sec.hidden=false;more.hidden=false;openId=id;deep=true;
+  renderMore();refresh();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>goId(id)));
+}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();goId(a.dataset.go)});
+/* every page plays an entrance when it arrives and an exit when it is left (see "page transitions" in the stylesheet) */
+const tTimers=new WeakMap();
+function playPage(slide,kind){
+  if(reduce)return;
+  clearTimeout(tTimers.get(slide));
+  slide.classList.remove("entering","leaving");void slide.offsetWidth;
+  slide.classList.add(kind);
+  tTimers.set(slide,setTimeout(()=>slide.classList.remove(kind),kind==="entering"?1500:700));
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  const sl=e.target,was=sl.classList.contains("is-active");
+  if(e.isIntersecting===was)return;
+  sl.classList.toggle("is-active",e.isIntersecting);
+  if(e.isIntersecting){cur=SLIDES.indexOf(sl);
+    $$("#dots button").forEach((b,i)=>b.setAttribute("aria-current",i===cur));
+    if(cur>0)document.body.classList.add("moved");
+    playPage(sl,"entering");
+  }else playPage(sl,"leaving");
+}),{rootMargin:"-30% 0px -30% 0px"});
+$$(".slide").forEach(s=>io.observe(s));
+addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(dlg.open||e.target.closest("input,textarea,select,video,[role=slider]"))return;
+  const k=e.key;
+  if(k==="ArrowDown"||k==="PageDown"){e.preventDefault();go(cur+1)}
+  else if(k==="ArrowUp"||k==="PageUp"){e.preventDefault();go(cur-1)}
+  else if(k==="Home"){e.preventDefault();go(0)}
+  else if(k==="End"){e.preventDefault();go(SLIDES.length-1)}
+});
+
+/* ---------- language + theme ---------- */
+function apply(l){
+  lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+  $$("[data-i18n]").forEach(el=>{const v=T[l][el.dataset.i18n];if(v)el.textContent=v});
+  $("#lang").textContent=T[l].other;$("#theme").textContent=T[l][root.dataset.theme==="dark"?"light":"dark"];
+  renderAsk();renderWho();renderMag();renderProjects();renderDeck();renderCerts();renderContacts();if(openId)renderMore();
+  if(!SLIDES.length)refresh();else labelDots();
+  SLIDES.forEach((s,i)=>s.classList.toggle("is-active",i===cur));
+}
+$("#lang").onclick=()=>{const next=lang==="en"?"ar":"en";
+  if(reduce){apply(next);return}
+  document.body.classList.add("swapping");setTimeout(()=>{apply(next);document.body.classList.remove("swapping")},180)};
+const saved=localStorage.getItem("theme");if(saved)root.dataset.theme=saved;
+$("#theme").onclick=e=>{
+  const next=root.dataset.theme==="dark"?"light":"dark";
+  const set=()=>{root.dataset.theme=next;localStorage.setItem("theme",next);
+    document.querySelector("meta[name=theme-color]").content=next==="dark"?"#0b0b0d":"#ffffff";
+    $("#theme").textContent=T[lang][next==="dark"?"light":"dark"]};
+  const r=e.currentTarget.getBoundingClientRect();
+  root.style.setProperty("--tx",r.left+r.width/2+"px");root.style.setProperty("--ty",r.top+r.height/2+"px");
+  if(document.startViewTransition&&!reduce)document.startViewTransition(set);else set();
+};
+
+/* the page opens in English; ?lang=ar opens the Arabic version directly */
+/* preview helper: add ?demo=14 to the address to see the page with 14 sample certificates (nothing is saved) */
+{const n=+new URLSearchParams(location.search).get("demo");
+ const need=Math.min(n-CERTS.length,40);for(let k=0;k<need;k++){const by=["Coursera","Satr, Tuwaiq Academy","Udemy"][k%3];
+  CERTS.push({genre:GENRES[k%GENRES.length].k,color:["violet","mango","mint","coral","sky"][k%5],en:{t:"Sample course "+(k+1),by,date:"2025"},ar:{t:"دورة تجريبية "+(k+1),by,date:"2025"}})}}
+apply(new URLSearchParams(location.search).get("lang")==="ar"?"ar":"en");
+const h=location.hash.slice(1);if(PROJECTS.some(p=>p.id===h))openDeep(h);
