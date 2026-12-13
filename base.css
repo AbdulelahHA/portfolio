@@ -529,7 +529,7 @@ button.cover:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .slide.certs h2{font-size:clamp(2rem,4.2vw,3.2rem);color:var(--ink);z-index:5}
 .slide.certs .certsub{color:var(--muted);z-index:5}
 .slide.certs .certbar{display:none}
-.slide.certs .certrail.wall{flex:1 1 0;min-height:300px;width:min(100%,1240px);display:grid;align-content:safe center;justify-content:stretch;margin:0;padding:6px clamp(12px,2vw,30px) 0;overflow-x:clip;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:24px;border:0;border-radius:0;background:none;box-shadow:none;scroll-snap-type:none}
+.slide.certs .certrail.wall{flex:1 1 0;min-height:300px;width:min(100%,1240px);display:grid;align-content:safe center;justify-content:stretch;margin:0;padding:6px clamp(12px,2vw,30px) 0;overflow:visible;padding-bottom:24px;border:0;border-radius:0;background:none;box-shadow:none;scroll-snap-type:none}
 .slide.certs .certrail.wall::before,.slide.certs .certrail.wall::after{display:none}
 .rows{display:grid;gap:var(--rg,16px)}
 .row{display:flex;justify-content:center;align-items:flex-start;gap:var(--gap,18px)}

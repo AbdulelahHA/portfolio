@@ -1,6 +1,6 @@
-/* desktop: hover and pointer effects, the page-to-page animations and a gentle snap between pages. Loaded on wide screens and wherever there is a mouse. */
-html{scroll-snap-type:y proximity}
-.slide{scroll-snap-stop:normal}
+/* desktop: hover and pointer effects, the page-to-page animations and the page-by-page snap. Loaded on wide screens and wherever there is a mouse. */
+html{scroll-snap-type:y mandatory}
+.slide{scroll-snap-stop:always}
 @media (hover:hover) and (pointer:fine){.chip:hover{background:var(--surface-2)}}
 @media (hover:hover) and (pointer:fine){.btn:hover{background:var(--ink);color:var(--bg)}.btn.primary:hover{background:var(--n950);border-color:var(--n950);color:#fff}[data-theme=dark] .btn.primary:hover{background:#fff;border-color:#fff;color:var(--n950)}}
 @media (hover:hover) and (pointer:fine){
@@ -75,5 +75,5 @@ html{scroll-snap-type:y proximity}
   .slide.contact.entering .chead{animation:pgIn .8s var(--ease-out) both}
 }
 /* paging: a page taller than the screen scrolls freely to its bottom. Snapping is only a gentle pull at page edges on desktop and is off on touch screens. */
-html{scroll-snap-type:y proximity}
-.slide{scroll-snap-stop:normal}
+html{scroll-snap-type:y mandatory}
+.slide{scroll-snap-stop:always}

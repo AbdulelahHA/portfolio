@@ -253,6 +253,7 @@ function renderCerts(){
   const items=groups.flatMap(x=>x.items);
   certNav=items.map(o=>o.i);
   if(PH()){renderCertsPhone(rail,bar,groups);return}
+  rail.style.minHeight="";
   const phone=innerWidth<700,W=(rail.clientWidth||Math.min(innerWidth-40,1240))-(phone?24:60),H=(rail.clientHeight||Math.min(460,innerHeight*.5))-10;
   /* every shelf is the same size and holds 4 frames (2 on a phone); a field with more than that gets another shelf directly under the full one.
      Fields sit side by side in columns; we pick the number of columns that lets the frames be as big as possible while the whole wall still fits. */
@@ -269,7 +270,9 @@ function renderCerts(){
       if(phone||Math.max(...cs.map(col=>colH(col,fw)))<=H){if(!best||fw>best.fw)best={fw,cs};break}
     }
   }
-  if(!best){const cs=assign(3),n=cs.length;best={fw:Math.max(56,Math.min(84,Math.floor(((W-(n-1)*cg)/n-12-(per-1)*gap)/per))),cs}}
+  if(!best){const cs=assign(3),n=cs.length;best={fw:Math.max(64,Math.min(104,Math.floor(((W-(n-1)*cg)/n-12-(per-1)*gap)/per))),cs};
+    /* too little height for these shelves: let the page grow and scroll, instead of scrolling inside the wall */
+    rail.style.minHeight=Math.ceil(Math.max(...cs.map(col=>colH(col,best.fw)))+36)+"px"}
   const L=best,shelfW=per*L.fw+(per-1)*gap+12,visual=[];let k=0;
   const html=`<div class="row" style="--gap:${cg}px">${L.cs.map(col=>`<div class="col" style="--fg:${fg}px">${col.f.map(f=>{
     const nm=f.g[lang]||f.g.en;
@@ -549,7 +552,7 @@ const refresh=()=>{SLIDES=$$(".slide:not([hidden])");
   $("#dots").innerHTML=SLIDES.map((s,i)=>`<button type="button" data-i="${i}"></button>`).join("");
   $$("#dots button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
   labelDots();$$("#dots button").forEach((b,i)=>b.setAttribute("aria-current",i===cur))};
-const PH = () => matchMedia("(max-width:900px),(pointer:coarse)").matches;   /* phone and touch: used by the phone-only parts */
+const PH = () => matchMedia("(max-width:900px),(hover:none) and (pointer:coarse)").matches;   /* phone and touch: used by the phone-only parts */
 const SNAPSEL="#about,#contact,#more,.cpanel,.dkcard,.slide.proj>.info,.slide.proj .panel:not([id$='-views']),.slide.proj .v";
 function fitPhone(){
   if(!PH())return;
