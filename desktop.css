@@ -47,6 +47,7 @@ html{scroll-snap-type:y proximity}
   /* projects: the cards are dealt onto the table from below, the one at the back first */
   .slide.work.entering>.dk,.slide.work.leaving>.dk{animation:none}
   .slide.work.entering .dkcard{animation:dealIn .9s var(--ease-out) both}
+  .slide.work.entering .dkcard[data-d="3"]{animation-delay:0s}
   .slide.work.entering .dkcard[data-d="2"]{animation-delay:.05s}
   .slide.work.entering .dkcard[data-d="1"]{animation-delay:.17s}
   .slide.work.entering .dkcard[data-d="0"]{animation-delay:.29s}

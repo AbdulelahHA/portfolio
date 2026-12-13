@@ -495,7 +495,7 @@ function layoutDeck(){
   $$(".dkcard").forEach((el,i)=>{
     const d=(i-fi+n)%n;el.dataset.d=d;
     el.setAttribute("aria-label",t(PROJECTS[i].id+"_t"));
-    const lst=PH();el.tabIndex=lst||d===0?0:(d>2?-1:0);el.setAttribute("aria-hidden",!lst&&d>2?"true":"false");
+    const lst=PH();el.tabIndex=lst||d===0?0:(d>3?-1:0);el.setAttribute("aria-hidden",!lst&&d>3?"true":"false");
     if(d!==0){const f=el.querySelector(".dkface");f.style.setProperty("--rx","0deg");f.style.setProperty("--ry","0deg")}
   });
 }
