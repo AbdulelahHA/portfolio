@@ -626,3 +626,107 @@ html[lang=ar] :is(.sign,.tag,.dkchip,.plaque span,.plaque b,.chips li,.dkroles l
 .cvl::after{content:" ↗";font-size:.8em;color:var(--violet)}
 .cvl:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:4px}
 @media (hover:hover) and (pointer:fine){.cvl:hover{background:color-mix(in srgb,var(--violet) 14%,transparent)}}
+
+/* ===== structure pass: the page reads top to bottom as hero, statement, tools, projects, study, contact, colophon ===== */
+
+/* how far down the page you are (top-right of the header, and a hairline under it) */
+.pct{align-self:center;font:500 .75rem var(--font-mono);color:var(--muted);min-width:3.2em;text-align:end;font-variant-numeric:tabular-nums}
+.progress{position:fixed;inset-inline:0;top:0;height:2px;z-index:31;pointer-events:none}
+.progress i{display:block;height:100%;width:var(--p,0%);background:var(--violet);transition:width .15s linear}
+
+/* hero: the roles the co-op line names, then how much there is to look at */
+.roles{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.roles .ilabel{color:var(--muted);font-size:.9375rem}
+.roles ul{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.roles .tag{font-size:.95rem;padding:7px 16px}
+.counts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-block-start:4px}
+.count{display:grid;gap:1px;padding:10px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;text-align:center;text-decoration:none;cursor:pointer;transition:border-color .2s ease,transform .2s var(--ease-out)}
+.count b{font:700 1.5rem/1 var(--font-display)}
+.count span{font-size:.8125rem;color:var(--muted)}
+.count.cv b{font-size:1.1rem;line-height:1.35}
+.count:active{transform:scale(.98)}
+
+/* the statement page: one line about the work, then where I study and the magnets */
+.intro{gap:clamp(18px,3vh,34px)}
+.statement{font:700 clamp(1.9rem,4.6vw,3.6rem)/1.16 var(--font-display);letter-spacing:-.02em;max-width:19ch;text-wrap:balance}
+[lang=ar] .statement{letter-spacing:0;line-height:1.4}
+
+/* what I build with: a field of tools, each tinted with the project it came from */
+.tools{gap:14px}
+.tools h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+.toolsub{color:var(--muted);max-width:52ch}
+.cloud{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;align-items:baseline;width:min(100%,1080px);margin-block-start:6px}
+.tl{--c:var(--n400);position:relative;font:500 calc(.82rem + var(--sz,1) * .34rem) var(--font-mono);line-height:1.1;padding:.5em .85em;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--ink);cursor:pointer;transition:background-color .2s ease,transform .2s var(--ease-out)}
+.tl.plain{cursor:default;border-style:dashed;background:none;color:var(--muted)}
+.tl i{font-style:normal;font-size:.7em;margin-inline-start:.45em;padding:.1em .45em;border-radius:999px;background:var(--c);color:var(--n950)}
+.tl.w i{color:#fff}
+.tl:active:not(.plain){transform:scale(.97)}
+
+/* the certificates page opens on where I study, with the count of certificates as the number beside it */
+.eduhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 28px;width:min(100%,1240px);padding-inline:clamp(12px,2vw,30px);text-align:start}
+.edul{display:grid;gap:2px;min-width:0}
+.edul h2{font-size:clamp(1.9rem,4vw,3rem)}
+.edul b{font-weight:700;font-size:1.0625rem}
+.edul span{color:var(--muted);font-size:.9375rem}
+.edun{display:flex;align-items:baseline;gap:8px;margin:0}
+.edun b{font:700 clamp(2rem,4.4vw,3.2rem)/1 var(--font-display);letter-spacing:-.02em}
+.edun span{color:var(--muted);font-size:.9375rem}
+
+/* the last page: how the site was made, and the way back up */
+.end{gap:20px}
+.endline{font:700 clamp(1.4rem,3.2vw,2.4rem)/1.25 var(--font-display);letter-spacing:-.015em;max-width:26ch;text-wrap:balance}
+[lang=ar] .endline{letter-spacing:0;line-height:1.45}
+.endmeta{display:grid;gap:12px;justify-items:center}
+.endtype{color:var(--muted);font-size:.9375rem}
+.endlinks{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}
+.endlinks a{font-weight:500;text-underline-offset:4px}
+.endyear{display:flex;align-items:center;gap:16px;color:var(--muted);font:500 .8125rem var(--font-mono)}
+.endup{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+
+/* ===== the CV on the contact page: a real sheet of paper, written in pen ===== */
+/* The sheet is the one loud thing on this page: warm stock, a soft tooth, a weighty shadow, and the whole
+   CV written out by hand. The page around it stays quiet. Links on the sheet are the bits written in a
+   second pen: tap one and the project page or the certificate opens. */
+.cvdoc{--paper:#fcfaf3;--tooth:#e9e3d4;--ink-pen:#1b3663;--pen-accent:#2f5fd0;--rest:rgba(28,24,16,.34)}
+[data-theme=dark] .cvdoc{--paper:#f3efe3;--tooth:#ddd5c2;--ink-pen:#15305c;--pen-accent:#2550b4;--rest:rgba(0,0,0,.66)}
+.sheet{position:relative;isolation:isolate;background:var(--paper);border-radius:2px;
+  background-image:
+    repeating-linear-gradient(104deg,transparent 0 3px,color-mix(in srgb,var(--tooth) 34%,transparent) 3px 4px),
+    repeating-linear-gradient(14deg,transparent 0 5px,color-mix(in srgb,var(--tooth) 26%,transparent) 5px 6px),
+    radial-gradient(120% 90% at 18% 0,color-mix(in srgb,#fff 70%,transparent),transparent 60%);
+  box-shadow:0 1px 1px color-mix(in srgb,var(--rest) 55%,transparent),
+             0 14px 26px -12px var(--rest),
+             0 36px 60px -34px var(--rest)}
+/* the page under it, and the edge of the stock */
+.sheet::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px color-mix(in srgb,var(--tooth) 70%,transparent)}
+.sheet-edge{position:absolute;inset-inline:7px;bottom:-5px;height:5px;border-radius:0 0 2px 2px;z-index:-1;
+  background:color-mix(in srgb,var(--paper) 82%,#000);opacity:.55}
+.sheet-in{position:relative;z-index:1;padding:clamp(20px,2.6vh,32px) clamp(22px,2.8vw,40px)}
+
+/* the handwriting */
+.cvbody{font:500 1.1875rem/1.5 "Caveat",var(--font-body);color:var(--ink-pen);gap:18px}
+.cvbody h4{font:700 1.35rem/1.25 "Caveat",var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink-pen);
+  border-bottom:1.5px solid color-mix(in srgb,var(--ink-pen) 40%,transparent);padding-bottom:1px;margin-bottom:5px;width:max-content;max-width:100%}
+.cvname{display:block;font:700 2.1rem/1.1 "Caveat",var(--font-body)}
+.cvtop{gap:1px}
+.cvtop i{font-style:italic;font-size:1.1rem;line-height:1.35}
+.cvmeta{font:500 1rem/1.4 "Caveat",var(--font-body);color:color-mix(in srgb,var(--ink-pen) 76%,transparent);gap:0 14px}
+.cvmeta a{color:inherit;text-decoration-color:color-mix(in srgb,var(--ink-pen) 35%,transparent);text-underline-offset:3px}
+.cvrow span{font:500 1rem/1.5 "Caveat",var(--font-body);color:color-mix(in srgb,var(--ink-pen) 70%,transparent)}
+.cvbody p,.cvitem p{margin:1px 0 0;font-size:1.125rem;line-height:1.5;color:color-mix(in srgb,var(--ink-pen) 90%,transparent)}
+.cvskills,.cvcerts{font-size:1.125rem;line-height:1.5}
+.cvlangs span{color:color-mix(in srgb,var(--ink-pen) 70%,transparent)}
+.cvbody b,.cvbody i{color:var(--ink-pen)}
+.cvitem{margin-bottom:7px}
+
+/* written in a second pen: these open something */
+.cvl{font:inherit;color:var(--pen-accent);text-decoration-color:color-mix(in srgb,var(--pen-accent) 55%,transparent);
+  text-decoration-thickness:1.5px;text-underline-offset:4px;border-radius:6px;padding-inline:2px}
+.cvl::after{content:" \2197";font-size:.85em;color:color-mix(in srgb,var(--pen-accent) 70%,transparent)}
+.cvl:focus-visible{outline:2.5px solid var(--pen-accent);outline-offset:2px}
+
+/* the heading above the sheet is the page speaking, not the paper */
+.cvbar{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.cvh{font-size:clamp(1.5rem,2.8vw,2rem)}
+.cvhint{color:var(--muted);font-size:.9375rem;margin:2px 0 0}

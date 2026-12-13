@@ -83,3 +83,67 @@ html{scroll-snap-type:y mandatory}
 .slide.contact{align-content:start;gap:48px;padding-bottom:64px}
 .slide.contact .cwrap{min-height:calc(100svh - 160px);align-content:center}
 .slide.contact .cvdoc{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:72px}
+
+/* ===== strict page-by-page: every page is exactly one screen, and its content is laid out to fit ===== */
+.slide{height:100svh;min-height:0}
+.slide>*{min-height:0}
+
+/* the two views sit side by side on a wide screen: business on the reading side, tech next to it */
+.views2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(20px,2.4vw,34px);align-items:start;min-height:0}
+.views2 .v+.v{border-top:0;padding-top:0;border-inline-start:2px dashed var(--line);padding-inline-start:clamp(20px,2.4vw,34px)}
+.views2 .brief{gap:16px}
+.views2 .brief dd{font-size:.9375rem;line-height:1.5}
+.views2 .v h3{margin-bottom:10px}
+
+/* a panel never pushes its page taller than the screen */
+.stage{min-height:0;align-content:start;overflow:hidden}
+.stage>.panel{min-height:0;max-height:100%;overflow-y:auto;scrollbar-width:thin;align-content:start;padding-inline-end:4px}
+.proj{align-content:center}
+.proj .stage{height:min(100%,calc(100svh - 150px))}
+
+/* the certificate wall gets the room that is left, and never scrolls inside */
+.slide.certs{padding-block:80px 54px;gap:2px}
+.certrail{min-height:0;height:100%;overflow:hidden;padding-block:10px 6px;align-items:center}
+.certrail.wall .rows{width:100%}
+
+/* projects: the stack fills the page */
+.work{grid-template-rows:auto auto minmax(0,1fr)}
+.work .dk{min-height:0;height:100%}
+
+/* contact: the CV sheet on top, the ways to reach me underneath */
+.slide.contact{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;justify-items:stretch;gap:clamp(16px,2.4vh,28px);padding-block:72px 26px}
+.slide.contact .cvdoc{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;min-height:0;width:min(100%,1180px);margin-inline:auto;background:none;border:0;border-radius:0;padding:0}
+.slide.contact .sheet{min-height:0;overflow:hidden}
+.slide.contact .sheet-in{height:100%;overflow-y:auto;scrollbar-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,3vw,46px);align-content:start}
+.slide.contact .sheet-in::-webkit-scrollbar{display:none}
+.slide.contact .sheet::after{box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),inset 0 -40px 34px -30px rgba(0,0,0,.3)}
+.slide.contact .cwrap{min-height:0;align-content:start;grid-template-columns:minmax(0,.62fr) minmax(0,1.9fr);gap:clamp(18px,3vw,44px);align-items:start;width:min(100%,1180px)}
+.slide.contact .chead{gap:8px}
+.slide.contact h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.slide.contact .csub{font-size:.9375rem}
+.slide.contact .coop{font-size:.875rem;padding:7px 11px}
+.slide.contact .clist{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(14px,2vw,30px)}
+.slide.contact .crow{padding:9px 10px;gap:0 10px}
+.slide.contact .crow .cl{font-size:clamp(1rem,1.5vw,1.3rem)}
+.slide.contact .crow .cv{font-size:.75rem}
+.slide.contact .crow .ca{width:32px;height:32px;border-width:1.5px}
+.slide.contact .crow .ca svg{width:15px;height:15px}
+.slide.contact .cvdoc{scroll-snap-align:none;scroll-margin-top:0}
+
+/* the statement, the tools and the colophon */
+.intro{align-content:center}
+.tools{align-content:center;padding-block:76px 30px;gap:12px}
+.tools .cloud{overflow:hidden;min-height:0;margin-block-start:14px}
+.end{align-content:center}
+
+/* the sheet is a window onto a longer page: the paper fades out at the foot, and it slides under the pointer */
+.slide.contact .sheet-edge{position:absolute;inset:auto 1px 1px 1px;height:56px;border-radius:0 0 2px 2px;z-index:3;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--paper) 96%,transparent) 72%,var(--paper))}
+.slide.contact .sheet-in{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink-pen) 28%,transparent) transparent;padding-bottom:52px}
+.slide.contact .sheet-in::-webkit-scrollbar{display:block;width:7px}
+.slide.contact .sheet-in::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink-pen) 28%,transparent);border-radius:999px}
+.slide.contact .sheet-in::-webkit-scrollbar-track{background:transparent}
+
+/* the two views are the point of the page, so when they are open the stage takes the width */
+.slide.proj:has(.panel[id$="-views"]:not([hidden])){grid-template-columns:minmax(0,.52fr) minmax(0,1.48fr);gap:clamp(20px,3vw,44px)}
+.slide.proj:has(.panel[id$="-views"]:not([hidden])) h2{font-size:clamp(1.6rem,2.8vw,2.3rem)}

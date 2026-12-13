@@ -1,0 +1,7 @@
+# working files, not part of the published site
+.claude/
+examples/
+prototypes/
+preview-*.html
+media/certs/attendance-sec.png
+media/afc2027.png

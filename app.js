@@ -51,6 +51,12 @@ const T={
  en:{name:"Abdulelah Alsalamah",contactnav:"Contact",coop:"Looking for co-op opportunities in Business Analysis, Product Management and Project Management.",cooptop:"Open to co-op: Business Analysis · Product Management · Project Management",cvh:"CV",cvhint:"Tap a project or a certificate to open it.",cvdl:"Download PDF",nav_about:"About",nav_certs:"Certificates",nav_projects:"Projects",nav_contact:"Contact",ask:"Who is Abdulelah?",headline:"Senior Software Engineering Student Specializing in Digital transformation.",
   about:"I build software, and I work out what a business needs from it.",
   status:"Software Engineering at Prince Sultan University (PSU)",statuss:"Digital Transformation track, Riyadh",club:"Member, Software Engineering Club (PSU), Sep 2024 to Dec 2026",ilabel:"Fields I'm interested in",f1:"Business analysis",f2:"Product",f3:"Project management",swipe:"Scroll or swipe up",
+  nav_intro:"About",nav_tools:"About",nav_colophon:"Contact",nav_more:"Projects",
+  n_projects:"projects",n_certs:"certificates",cvtop:"My CV",
+  toolsh:"What I build with",toolsub:"Every tool here is one I used on a project or a course below. The colour says which project.",
+  eduh:"Education",eduwhere:"Prince Sultan University, Riyadh",edudeg:"Bachelor's, Software Engineering (Digital Transformation)",edudates:"Jan 2024 - expected July 2027",
+  endline:"Thanks for reading. Built by hand in plain HTML, CSS and JavaScript, no framework.",
+  endtype:"Type: Ubuntu, JetBrains Mono, Caveat and Readex Pro.",endtop:"Back to the top",
   bridgeh:"Where business meets tech",bsub:"Two views of every project.",bh_a:"Where",bh_biz:"business",bh_mid:"meets",bh_tech:"tech",bizl:"Business view",techl:"Tech · Coding view",magp:"Personality",magi:"Outside work",tr_curious:"Curious",tr_detail:"Detail-oriented",tr_team:"Team player",tr_calm:"Calm under pressure",trd_curious:"",trd_detail:"",trd_team:"",trd_calm:"",workh:"Projects I worked on",sp1:"Schedule",sp2:"Groups",sp3:"Knockout",sp4:"Stats",pl1:"Project",pl2:"For",pl3:"Sheet",builtwith:"Built with",worksub:"One card per project. Click a card behind, or swipe the front one away.",stackh:"Stack",seamlabel:"Drag to give a side more room",
   legb:"Business side: understanding the problem",legt:"Tech side: building the solution",hintcap:"Drag the line, or tap a project.",sideb:"Business side",sidet:"Tech side",open:"Open project",
   b_plm:"Transformation blueprint for Zamil's chillers",b_maal:"Anomaly and forecast lenses",t_maal:"Desktop and mobile UI",t_sites:"Built and shipped both sites",
@@ -98,6 +104,12 @@ const T={
  ar:{name:"عبدالإله السلامة",contactnav:"تواصل",coop:"أدوّر فرصة تدريب تعاوني (Co-op) في تحليل الأعمال وإدارة المنتجات وإدارة المشاريع.",cooptop:"أدوّر فرصة تدريب تعاوني: تحليل الأعمال · إدارة المنتجات · إدارة المشاريع",cvh:"السيرة الذاتية",cvhint:"اضغط على مشروع أو شهادة عشان تفتحها.",cvdl:"حمّل ملف PDF",nav_about:"نبذة",nav_certs:"الشهادات",nav_projects:"المشاريع",nav_contact:"تواصل",ask:"منهو عبدالإله؟",headline:"طالب هندسة برمجيات في سنته الأخيرة، متخصص في التحول الرقمي.",
   about:"أبني البرامج، وأعرف وش تحتاج الأعمال منها.",
   status:"أدرس هندسة البرمجيات في جامعة الأمير سلطان (PSU)",statuss:"مسار التحول الرقمي · الرياض",club:"عضو في نادي هندسة البرمجيات بالجامعة، من سبتمبر 2024 إلى ديسمبر 2026",ilabel:"المجالات اللي تهمني",f1:"تحليل الأعمال",f2:"المنتجات",f3:"إدارة المشاريع",swipe:"مرّر أو اسحب لفوق",
+  nav_intro:"نبذة",nav_tools:"نبذة",nav_colophon:"تواصل",nav_more:"المشاريع",
+  n_projects:"مشاريع",n_certs:"شهادة",cvtop:"سيرتي الذاتية",
+  toolsh:"وش أبني فيه",toolsub:"كل أداة هنا استخدمتها في مشروع أو دورة تحت. واللون يقول في أي مشروع.",
+  eduh:"الدراسة",eduwhere:"جامعة الأمير سلطان، الرياض",edudeg:"بكالوريوس هندسة البرمجيات، مسار التحول الرقمي",edudates:"يناير 2024 - التخرج المتوقع يوليو 2027",
+  endline:"شكراً لقراءتك. الموقع مكتوب بيدي بـ HTML وCSS وJavaScript عادية، بدون أي إطار عمل.",
+  endtype:"الخطوط: Ubuntu وJetBrains Mono وCaveat وReadex Pro.",endtop:"ارجع لفوق",
   bridgeh:"حيث يلتقي الأعمال بالتقنية",bsub:"منظوران لكل مشروع.",bh_a:"حيث يلتقي",bh_biz:"الأعمال",bh_mid:"مع",bh_tech:"التقنية",bizl:"منظور الأعمال",techl:"المنظور التقني · البرمجة",magp:"شخصيتي",magi:"خارج العمل",tr_curious:"فضولي",tr_detail:"أهتم بالتفاصيل",tr_team:"أشتغل بروح الفريق",tr_calm:"هادي تحت الضغط",trd_curious:"",trd_detail:"",trd_team:"",trd_calm:"",workh:"مشاريع اشتغلت عليها",sp1:"المباريات",sp2:"المجموعات",sp3:"الإقصائيات",sp4:"الإحصاءات",pl1:"المشروع",pl2:"لصالح",pl3:"اللوحة",builtwith:"التقنيات المستخدمة",worksub:"لكل مشروع بطاقة. اضغط على اللي ورا، أو اسحب اللي قدّام.",stackh:"الأدوات",seamlabel:"اسحب لتمنح أحد الجانبين مساحة أكبر",
   legb:"جانب الأعمال: فهم المشكلة",legt:"جانب التقنية: بناء الحل",hintcap:"اسحب الخط، أو اضغط على مشروع.",sideb:"جانب الأعمال",sidet:"جانب التقنية",open:"افتح المشروع",
   b_plm:"مخطط التحول لمبردات زامل",b_maal:"عدسات كشف الشذوذ والتنبؤ",t_maal:"واجهات سطح المكتب والجوال",t_sites:"بنيت الموقعين وأطلقتهما",
@@ -175,10 +187,48 @@ function renderMag(){
   });
 }
 function renderWho(){
-  const f=[["var(--violet)","f1","w"],["var(--mango)","f2",""],["var(--mint)","f3",""]];
   $("#who").innerHTML=`<p class="status">${t("status")} <small>· ${t("statuss")}</small></p>
-    <p class="club">${t("club")}</p>
-    <div class="interests"><span class="ilabel">${t("ilabel")}</span><ul>${f.map(x=>`<li class="tag ${x[2]}" style="--c:${x[0]}">${t(x[1])}</li>`).join("")}</ul></div>`;
+    <p class="club">${t("club")}</p>`;
+}
+/* hero: the three roles the co-op line names, and how much there is to look at */
+const ROLES=[["violet","f1","w"],["mango","f2",""],["mint","f3",""]];
+function renderRoles(){
+  $("#roles").innerHTML=`<span class="ilabel">${t("ilabel")}</span><ul>${ROLES.map(x=>`<li class="tag ${x[2]}" style="--c:var(--${x[0]})">${t(x[1])}</li>`).join("")}</ul>`;
+}
+function renderCounts(){
+  const one=(n,k,go)=>`<button type="button" class="count" data-go="${go}"><b>${n}</b><span>${t(k)}</span></button>`;
+  $("#counts").innerHTML=one(PROJECTS.length,"n_projects","projects")+one(CERTS.length,"n_certs","certs")
+    +`<a class="count cv" href="${CONTACT.cv}" download><b>${t("cvh")}</b><span>${t("cvdl")}</span></a>`;
+}
+/* the statement page: the one line about the work, then where I study and the magnets */
+function renderIntro(){$("#intro-h").textContent=t("about")}
+/* what I build with: every tool from the projects below, tinted with the project it belongs to */
+function renderCloud(){
+  const box=$("#cloud");if(!box)return;
+  const seen=new Map();
+  PROJECTS.forEach(p=>p.stack.forEach(s=>{const k=s.trim();if(!seen.has(k))seen.set(k,[]);seen.get(k).push(p)}));
+  CVDOC.skills.filter(s=>/^(SQL|Java|JavaScript|Python|Git and GitHub|UML Modeling)$/.test(s))
+    .forEach(s=>{if(!seen.has(s))seen.set(s,[])});
+  const items=[...seen.entries()];
+  box.innerHTML=items.map(([name,ps],i)=>{
+    const p=ps[0],c=p?`--c:var(--${p.color})`:"--c:var(--n400)";
+    const w=p&&p.white?" w":"",sz=[1,.86,1.12,.94,1.04,.9][i%6];
+    return `<button type="button" class="tl${w}${p?"":" plain"}" style="${c};--sz:${sz}"${p?` data-deep="${p.id}" title="${ptag(p)}"`:" disabled"}>${name}${ps.length>1?`<i aria-hidden="true">${ps.length}</i>`:""}</button>`;
+  }).join("");
+  box.onclick=e=>{const b=e.target.closest("[data-deep]");if(b)openDeep(b.dataset.deep)};
+}
+/* certificates page: it opens on where I study, and the count of certificates is the number beside it */
+function renderEdu(){
+  const b=$("#edu");if(!b)return;
+  b.innerHTML=`<div class="edul"><h2 id="certs-h">${t("eduh")}</h2><b>${t("edudeg")}</b><span>${t("eduwhere")} · ${t("edudates")}</span></div>
+    <p class="edun"><b>${CERTS.length}</b><span>${t("n_certs")}</span></p>`;
+}
+/* the last page: how the site was made, and the way back up */
+function renderEnd(){
+  const b=$("#endmeta");if(!b)return;
+  b.innerHTML=`<p class="endtype">${t("endtype")}</p>
+    <p class="endlinks"><a href="${CONTACT.github}" target="_blank" rel="noopener">GitHub</a><a href="${CONTACT.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:${CONTACT.email}">${t("c_email")}</a></p>
+    <p class="endyear"><button type="button" class="endup" data-go="about">${t("endtop")}</button><span>2026</span></p>`;
 }
 
 /* ---------- contact cards ---------- */
@@ -289,7 +339,8 @@ $("#certrail").addEventListener("click",e=>{if(!PH())return;const fr=e.target.cl
 /* phone: the certificates become a few screen-sized panels; small fields share a panel and a big field is split, so nothing scrolls inside a panel */
 function renderCertsPhone(rail,bar,groups){
   const avail=Math.max(280,innerHeight-56-64-16)-52,rowH=92,headH=44,gapH=14;
-  const panels=[];let cur={h:0,parts:[]};
+  const leadH=innerHeight<780?72:86;   /* the first panel also carries the title and where I study */
+  const panels=[];let cur={h:leadH,parts:[]};
   const push=()=>{if(cur.parts.length)panels.push(cur);cur={h:0,parts:[]}};
   groups.forEach(g=>{
     let items=g.items.slice(),first=true;
@@ -305,7 +356,8 @@ function renderCertsPhone(rail,bar,groups){
   });
   push();
   const visual=[];let k=0;
-  rail.innerHTML=panels.map((p,n)=>`<section class="cpanel" data-ptop="${t("nav_certs")} · ${n+1}/${panels.length}">${p.parts.map(pt=>{
+  const lead=`<div class="certlead"><h3>${t("certh")}</h3><p>${t("edudeg")} · ${t("eduwhere")} · ${t("edudates")}</p></div>`;
+  rail.innerHTML=panels.map((p,n)=>`<section class="cpanel" data-ptop="${t("nav_certs")} · ${n+1}/${panels.length}">${n?"":lead}${p.parts.map(pt=>{
     const nm=pt.g.g[lang]||pt.g.g.en;
     return `<div class="grp" style="--gc:var(--${pt.g.g.color})"><h3 class="sign"><i aria-hidden="true"></i>${nm}<em>${pt.total}</em></h3><div class="shelves"><div class="grow">${pt.items.map(o=>{visual.push(o.i);return frameHTML(o,k++,92)}).join("")}</div></div></div>`}).join("")}</section>`).join("");
   certNav=visual;
@@ -416,21 +468,35 @@ function renderCV(){
   const crt=`<section>${hd("Certificates")}<ul class="cvcerts">${certs.map(c=>`<li>${c}</li>`).join("")}</ul></section>`;
   const prj=`<section>${hd("Projects")}${D.projects.map(proj).join("")}</section>`;
   const wrap=h=>`<div class="cvbody" dir="ltr" lang="en">${h}</div>`;
-  const short=PH()&&innerHeight<780;   /* on a short phone the CV is four screens, on a taller one three */
-  const parts=short
-    ?[bar+wrap(top+sum+edu),wrap(sk+exp),wrap(lng+crt),wrap(prj)]
-    :[bar+wrap(top+sum+edu+sk),wrap(exp+lng+crt),wrap(prj)];
-  const _old=[
-    bar+`<div class="cvbody" dir="ltr" lang="en"><header class="cvtop"><b class="cvname">${D.name}</b><i>${D.title}</i><span class="cvmeta"><a href="mailto:${C.email}">${C.email.replace("outlook","Outlook")}</a><a href="tel:${C.phone.replace(/\s/g,"")}">+966505567821</a><span>Riyadh, Saudi Arabia</span><a href="${C.github}" target="_blank" rel="noopener">github.com/AbdulelahHA</a><a href="${C.linkedin}" target="_blank" rel="noopener">linkedin.com/in/abdulelah-alsalamah-463622360</a></span></header>
-      <section>${hd("Summary")}<p>${D.summary}</p></section>
-      <section>${hd("Education")}<div class="cvrow"><b>${D.edu.degree}</b><span>${D.edu.dates}</span></div><div class="cvrow"><i>${D.edu.school}</i><span>${D.edu.place}</span></div></section>
-      <section>${hd("Skills")}<ul class="cvskills">${D.skills.map(s=>`<li>${s}</li>`).join("")}</ul></section></div>`,
-    `<div class="cvbody" dir="ltr" lang="en"><section>${hd("Professional Experience")}<div class="cvrow"><b>${D.job.role}</b><span>${D.job.dates}</span></div><div class="cvrow"><i>${D.job.org}</i><span>${D.job.place}</span></div><p>${D.job.text}</p></section>
-      <section>${hd("Languages")}<div class="cvlangs">${D.langs.map(l=>`<div><b>${l[0]}</b><span>${l[1]}</span></div>`).join("")}</div></section>
-      <section>${hd("Certificates")}<ul class="cvcerts">${certs.map(c=>`<li>${c}</li>`).join("")}</ul></section></div>`,
-    `<div class="cvbody" dir="ltr" lang="en"><section>${hd("Projects")}${D.projects.map(proj).join("")}</section></div>`];
-  void _old;
-  box.innerHTML=parts.map((p,i)=>`<div class="cvp" data-ptop="${t("cvh")} · ${i+1}/${parts.length}">${p}</div>`).join("");
+  const sheet=h=>`<div class="sheet"><div class="sheet-in">${h}</div><span class="sheet-edge" aria-hidden="true"></span></div>`;
+  if(!PH()){
+    /* desktop: one sheet of paper at the top of the contact page, written across two columns */
+    box.innerHTML=bar+sheet(wrap(top+sum+edu+sk)+wrap(exp+lng+crt+prj));
+  }else{
+    /* phone: the same sheet, torn into pages. The tear points are measured, not guessed, so no page
+       is ever cut off: the sections are laid out once, then packed into as many sheets as they need. */
+    /* the projects list is the one block too tall for a page, so each project is its own block */
+    const prjs=D.projects.map((p,i)=>`<section>${i?"":hd("Projects")}${proj(p)}</section>`);
+    const secs=[top,sum,edu,sk,exp,lng,crt,...prjs];
+    box.innerHTML=`<div class="cvp cvmeasure">${bar}${sheet(wrap(secs.join("")))}</div>`;
+    const px=(el,p)=>parseFloat(getComputedStyle(el)[p])||0;
+    const inOne=box.querySelector(".sheet-in"),bodyEl=box.querySelector(".cvbody");
+    const gap=px(bodyEl,"rowGap")||14;
+    const hs=[...bodyEl.children].map(k=>k.getBoundingClientRect().height);
+    const cvp=box.querySelector(".cvp");
+    const chrome=px(inOne,"paddingTop")+px(inOne,"paddingBottom")+px(cvp,"paddingTop")+px(cvp,"paddingBottom")+34;
+    const full=($("#about")||{getBoundingClientRect:()=>({height:innerHeight-120})}).getBoundingClientRect().height;
+    const barH=box.querySelector(".cvbar").getBoundingClientRect().height+12;
+    const room=Math.max(200,full-chrome);
+    const parts=[];let cur=[],h=0,cap=room-barH;      /* the first page also carries the heading */
+    hs.forEach((sh,i)=>{
+      const need=sh+(cur.length?gap:0);
+      if(cur.length&&h+need>cap){parts.push(cur);cur=[];h=0;cap=room}
+      cur.push(secs[i]);h+=cur.length>1?need:sh;
+    });
+    if(cur.length)parts.push(cur);
+    box.innerHTML=parts.map((p,i)=>`<div class="cvp" data-ptop="${t("cvh")} · ${i+1}/${parts.length}">${i?"":bar}${sheet(wrap(p.join("")))}</div>`).join("");
+  }
   box.onclick=e=>{
     const b=e.target.closest("[data-cert]");if(b){openCert(+b.dataset.cert,b);return}
     const p=e.target.closest("[data-open]");if(p)openDeep(p.dataset.open);
@@ -479,8 +545,9 @@ function renderProjects(){
     const video=p.video?`<div class="frame"><video controls playsinline preload="metadata" src="${p.video}"></video></div>`
       :`<div class="frame"><div><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>${t("soon")}</div></div>`;
     /* order is the story: the project first, then what I did, then the extras */
+    const stackRow=p.stack&&p.stack.length?`<div><dt>${t("builtwith")}</dt><dd><ul class="chips">${p.stack.map(x=>`<li>${x}</li>`).join("")}</ul></dd></div>`:"";
     const parts=[{k:"brief",label:t("tab_brief"),html:`<dl class="brief">${rows.map(r=>`<div><dt>${t(r[0])}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`}];
-    if(mine)parts.push({k:"mine",label:t("tab_mine"),html:`<ul class="mine">${mine.map(m=>`<li>${m}</li>`).join("")}</ul>`});
+    if(mine)parts.push({k:"mine",label:t("tab_mine"),html:`<ul class="mine">${mine.map(m=>`<li>${m}</li>`).join("")}</ul>`+(PH()&&p.stack&&p.stack.length?`<div class="builtwith"><h4>${t("builtwith")}</h4><ul class="chips">${p.stack.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"")});
     const dl=list=>`<dl class="brief">${list.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`;
     if(L["bv_"+p.id]&&L["tv_"+p.id]){
       /* on a short phone screen each view is cut into panels of two points, so every panel fits one screen */
@@ -611,7 +678,7 @@ const refresh=()=>{SLIDES=$$(".slide:not([hidden])");
   $$("#dots button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
   labelDots();$$("#dots button").forEach((b,i)=>b.setAttribute("aria-current",i===cur))};
 const PH = () => matchMedia("(max-width:900px),(hover:none) and (pointer:coarse)").matches;   /* phone and touch: used by the phone-only parts */
-const SNAPSEL="#about,#contact .cwrap,.cvp,#more,.cpanel,.dkcard,.slide.proj>.info,.slide.proj .panel:not([id$='-views']),.slide.proj .v";
+const SNAPSEL="#about,#intro,#tools,#contact .cwrap,#colophon,.cvp,#more,.cpanel,.dkcard,.slide.proj>.info,.slide.proj .panel:not([id$='-views']),.slide.proj .v";
 function fitPhone(){
   if(!PH())return;
   $$(SNAPSEL).forEach(card=>{
@@ -627,7 +694,8 @@ let fitT=0;const fitSoon=()=>{clearTimeout(fitT);fitT=setTimeout(fitPhone,120)};
 let tier=PH()&&innerHeight<780;addEventListener("resize",()=>{const t2=PH()&&innerHeight<780;if(t2!==tier){tier=t2;if(typeof apply==="function")apply(lang)}fitSoon()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSoon);
 /* phone feed: a deliberate swipe (a flick, or a drag of about 40px) moves exactly one panel, up or down; a tiny touch does nothing */
 {
-  const panels=()=>$$(SNAPSEL).filter(e=>e.offsetHeight&&getComputedStyle(e).display!=="contents");
+  const PAGESEL=SNAPSEL.replace(".dkcard,",".slide.work .dk,");
+  const panels=()=>$$(PAGESEL).filter(e=>e.offsetHeight&&getComputedStyle(e).display!=="contents");
   const here=list=>{let best=0,d=1e9;list.forEach((p,i)=>{const x=Math.abs(p.getBoundingClientRect().top-56);if(x<d){d=x;best=i}});return best};
   let st=null;
   addEventListener("touchstart",e=>{
@@ -645,8 +713,36 @@ let tier=PH()&&innerHeight<780;addEventListener("resize",()=>{const t2=PH()&&inn
     },70);
   },{passive:true});
 }
-function markHere(){$$("#dots button").forEach((b,i)=>{const on=i===cur||(SLIDES[cur]&&SLIDES[cur].matches(".proj,.more")&&SLIDES[i]&&SLIDES[i].id==="projects");b.dataset.here=String(!!on)})}
-function labelDots(){$$("#dots button").forEach((b,i)=>{const h=SLIDES[i].querySelector("h1,h2");const txt=h?h.textContent:SLIDES[i].dataset.title;b.setAttribute("aria-label",txt);b.title=txt;const k=SLIDES[i].dataset.title;b.dataset.nav=T[lang]["nav_"+k]||"";b.dataset.grp=SLIDES[i].matches(".proj,.more")?"proj":""});markHere()}
+/* every page belongs to one of the four stops in the bottom bar; the dots on a desktop show every page */
+const grpOf=s=>s.dataset.grp||(s.matches(".proj")?"proj":"about");
+const GRPS=["about","proj","certs","contact"];
+function markHere(){
+  const g=SLIDES[cur]?grpOf(SLIDES[cur]):"about";
+  $$("#dots button").forEach((b,i)=>{
+    b.dataset.here=String(i===cur||(b.dataset.lead==="true"&&b.dataset.g===g));
+  });
+}
+function labelDots(){
+  $$("#dots button").forEach((b,i)=>{
+    const s=SLIDES[i],h=s.querySelector("h1,h2");const txt=h?h.textContent.trim():s.dataset.title;
+    b.setAttribute("aria-label",txt);b.title=txt;
+    const g=grpOf(s);b.dataset.g=g;
+    b.dataset.nav=T[lang]["nav_"+g]||T[lang]["nav_"+s.dataset.title]||"";
+    /* the bottom bar shows one button per stop: the first page of that stop */
+    b.dataset.lead=String(SLIDES.findIndex(x=>grpOf(x)===g)===i&&GRPS.includes(g));
+  });
+  markHere();
+}
+/* how far through the page you are, the way the reference site shows it */
+let pctT=0;
+function tickProgress(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  const p=h>0?Math.round(Math.min(1,Math.max(0,scrollY/h))*100):0;
+  const el=$("#pct");if(el)el.textContent=p+"%";
+  const bar=$("#progress");if(bar)bar.style.setProperty("--p",p+"%");
+}
+addEventListener("scroll",()=>{if(pctT)return;pctT=requestAnimationFrame(()=>{pctT=0;tickProgress()})},{passive:true});
+addEventListener("resize",tickProgress);
 function go(i){i=Math.max(0,Math.min(SLIDES.length-1,i));SLIDES[i].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
 function goId(id){const i=SLIDES.findIndex(s=>s.id===id);if(i>=0)go(i)}
 function openDeep(id){
@@ -693,9 +789,10 @@ function apply(l){
   lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
   $$("[data-i18n]").forEach(el=>{const v=T[l][el.dataset.i18n];if(v)el.textContent=v});
   $("#lang").textContent=T[l].other;$("#theme").textContent=T[l][root.dataset.theme==="dark"?"light":"dark"];
-  renderAsk();renderWho();renderMag();renderProjects();renderDeck();renderCerts();renderContacts();renderCV();if(openId)renderMore();
+  renderAsk();renderRoles();renderCounts();renderIntro();renderWho();renderMag();renderCloud();
+  renderProjects();renderDeck();renderEdu();renderCerts();renderContacts();renderCV();renderEnd();if(openId)renderMore();
   if(!SLIDES.length)refresh();else labelDots();
-  fitSoon();
+  fitSoon();tickProgress();
   SLIDES.forEach((s,i)=>s.classList.toggle("is-active",i===cur));
 }
 $("#lang").onclick=()=>{const next=lang==="en"?"ar":"en";

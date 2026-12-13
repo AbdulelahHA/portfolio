@@ -22,14 +22,15 @@ body{padding-top:var(--hdr);padding-bottom:calc(var(--nav) + env(safe-area-inset
 .dots button::before{content:attr(data-nav)}
 .dots button[aria-current=true]{height:52px;background:none}
 .dots button[data-here=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--violet)}
-.dots button[data-grp=proj]{display:none}
+.dots button{display:none}
+.dots button[data-lead=true]{display:grid}
 
 /* ---- pages are stacks of one-screen panels ---- */
 .slide{min-height:0;display:block;padding:0;gap:0;overflow:visible;scroll-snap-align:none;text-align:start}
 .slide h2{font-size:clamp(1.7rem,8vw,2.2rem);text-align:start}
 
 /* a panel: exactly one screen between the header and the bottom bar, snapping one swipe at a time */
-#about,#contact .cwrap,.cvp,#more,.cpanel,.dkcard,.slide.proj>.info,.slide.proj .panel:not([id$="-views"]),.slide.proj .v{scroll-snap-align:start;scroll-snap-stop:always;height:var(--ph);overflow:hidden;box-sizing:border-box}
+#about,#intro,#tools,#colophon,#contact .cwrap,.cvp,#more,.cpanel,.slide.work .dk,.slide.proj>.info,.slide.proj .panel:not([id$="-views"]),.slide.proj .v{scroll-snap-align:start;scroll-snap-stop:always;height:var(--ph);overflow:hidden;box-sizing:border-box}
 .scrolls{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
 /* a small label at the top of a panel: where you are */
 :is(.cpanel,.cvp,.dkcard,.slide.proj .panel,.slide.proj .v)::before{content:attr(data-ptop);display:block;font:500 .75rem var(--font-mono);letter-spacing:.04em;color:var(--muted);margin-bottom:10px}
@@ -69,18 +70,19 @@ body{padding-top:var(--hdr);padding-bottom:calc(var(--nav) + env(safe-area-inset
 .fr .plaque span{white-space:normal;font-size:.8125rem;line-height:1.4}
 
 /* projects: one project per screen */
-.slide.work .dk{display:block;padding:0;margin:0;width:100%;touch-action:auto}
-.dkcard{position:relative;display:flex;flex-direction:column;min-height:0!important;padding:12px 14px 10px}
+.slide.work .dk{display:flex;gap:10px;padding:0 4%;margin:0;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:4%;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
+.slide.work .dk::-webkit-scrollbar{display:none}
+.dkcard{flex:0 0 92%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;min-height:0!important;padding:12px 6px 10px;overflow:hidden}
 .dkcard[data-d]{transform:none!important;opacity:1!important;pointer-events:auto!important;z-index:auto;cursor:default}
 .dkcard[data-d] .dkmain,.dkcard[data-d] .dkcorner{visibility:visible!important}
 .dkcard .dkmain>*{animation:none!important}
 .dkface{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:20px;padding:4px 0 0;overflow:hidden}
-.dkface::before,.dkface::after,.dkcorner,.dkviews{display:none}
+.dkface::before,.dkface::after,.dkcorner,.dklabels,.dkseam{display:none}
 .dkhead{gap:10px;padding:12px 14px 2px}
 .dkhead h3,.dkcard:not([data-d="0"]) .dkhead h3{font-size:1.3rem;white-space:normal;overflow:visible;text-overflow:clip}
-.dkmain{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:0 10px 10px}
-.dkpanel{flex:1;min-height:0;display:flex;flex-direction:column}
-.dkcols{grid-template-columns:1fr;gap:12px;flex:1}
+.dkmain{flex:1 0 auto;display:flex;flex-direction:column;gap:10px;padding:0 10px 10px}
+.dkpanel{flex:1 0 auto;display:flex;flex-direction:column}
+.dkcols{grid-template-columns:1fr;gap:12px;flex:1 0 auto}
 .dkwhat{max-width:none;font-size:1.0625rem;line-height:1.55}
 .dkrow{display:grid;gap:6px}
 .dkroles li{font-size:.9375rem;padding:5px 12px}
@@ -163,7 +165,7 @@ body{padding-top:var(--hdr);padding-bottom:calc(var(--nav) + env(safe-area-inset
 }
 
 /* the page-level wrappers carry no padding of their own: the panels inside do */
-.slide.certs,.slide.work,.slide.proj,.slide.more,.slide.contact,.slide.hero{padding:0;gap:0}
+.slide.certs,.slide.work,.slide.proj,.slide.more,.slide.contact,.slide.hero,.slide.intro,.slide.tools,.slide.end{padding:0;gap:0}
 .slide.hero{display:block}
 .slide.certs{display:block}
 .dkcols{align-content:center}
@@ -219,3 +221,131 @@ body{padding-top:var(--hdr);padding-bottom:calc(var(--nav) + env(safe-area-inset
   .cvmeta{font-size:.75rem}
   .cvhint{font-size:.8125rem}
 }
+
+/* project cards: title, the two views, a short description, one button */
+.dkviews{display:block}
+.dksplit{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:8px;height:auto!important;border:0;border-radius:0;overflow:visible}
+.dkpane{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.dkpane::before{content:attr(data-label);display:block;width:max-content;max-width:calc(100% - 20px);margin:8px 10px 0;padding:3px 10px;border-radius:999px;font:500 .75rem var(--font-mono);background:var(--c);color:var(--n950)}
+.dkpane.tech::before{background:var(--n50);color:var(--n950)}
+.dkcard[style*="violet"] .dkpane.biz::before{color:#fff}
+.dkbiz{height:auto;padding:6px 12px 10px;gap:4px;font-size:.875rem;line-height:1.35}
+.dkbiz li{padding-inline-start:16px}
+.dkbiz li::before{width:8px;height:8px;top:.4em}
+.dkpane.tech .vs{min-height:0}
+.dkpane.tech .vs-tabs{display:none}
+.dkpane.tech .vs-bar{padding:5px 10px}
+.dkpane.tech .vs-code{font-size:12px;line-height:1.5;padding:4px 0}
+.dkpane.tech .vs-code b{width:30px;padding-inline-end:8px}
+.dkpane.tech .vs-status{padding:3px 10px}
+.dkmeta{display:none}
+.dkwhat{font-size:.9375rem;line-height:1.5}
+.dkgo{min-height:52px;font-size:1.0625rem}
+.dkcols{padding:8px 14px}
+
+/* "explore the rest": the other projects, in a row you swipe sideways */
+.ovmini{display:flex;gap:10px;width:auto;margin-inline:calc(var(--m-pad) * -1);padding-inline:var(--m-pad);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--m-pad);scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.ovmini::-webkit-scrollbar{display:none}
+.ovmini .m{flex:0 0 82%;scroll-snap-align:start;scroll-snap-stop:always;width:auto}
+.builtwith{margin-top:16px}.builtwith h4{font:700 1rem var(--font-body);margin-bottom:8px}.builtwith .chips{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-height:780px){
+  .dkcard{padding-block:8px 6px}
+  .dkhead{padding:6px 12px 0;gap:8px}
+  .dkhead h3,.dkcard:not([data-d="0"]) .dkhead h3{font-size:1.1rem;line-height:1.2}
+  .dkface{padding-top:0}
+  .dkmain{gap:6px;padding:0 8px 8px}
+  .dksplit{gap:6px}
+  .dkbiz{padding:4px 10px 8px;font-size:.8125rem;gap:2px}
+  .dkpane::before{margin:6px 8px 0;padding:2px 8px;font-size:.6875rem}
+  .dkpane.tech .vs-bar,.dkpane.tech .vs-status{display:none}
+  .dkpane.tech .vs-code{font-size:11.5px;line-height:1.45}
+  .dkwhat{font-size:.875rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .dkcols{padding:6px 12px}
+  .dkgo{min-height:46px;font-size:1rem}
+}
+
+/* ===== the new pages on a phone: each one screen, in the same order as the desktop ===== */
+.pct{display:none}
+.progress{top:var(--hdr)}
+
+/* hero */
+.roles{justify-content:flex-start;gap:8px}
+.roles ul{justify-content:flex-start}
+.counts{justify-content:flex-start;gap:8px;width:100%}
+.count{flex:1;min-width:0;padding:9px 10px;border-radius:14px}
+.count b{font-size:1.25rem}
+.count span{font-size:.75rem}
+.count.cv b{font-size:1rem}
+
+/* the statement page */
+#intro{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:12px var(--m-pad)}
+.statement{font-size:clamp(1.6rem,7.5vw,2.2rem);max-width:none;text-align:start}
+#intro .who{justify-items:start;gap:6px}
+#intro .mag{width:100%}
+
+/* what I build with */
+#tools{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px var(--m-pad)}
+.tools h2{font-size:clamp(1.7rem,8vw,2.2rem)}
+.toolsub{font-size:.9375rem;max-width:none}
+.cloud{justify-content:flex-start;gap:6px 7px;width:100%;margin:0}
+.tl{font-size:calc(.72rem + var(--sz,1) * .22rem);padding:.45em .7em;border-radius:10px}
+
+
+
+/* the colophon */
+#colophon{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:12px var(--m-pad)}
+.endline{font-size:clamp(1.25rem,6vw,1.7rem);max-width:none;text-align:start}
+.endmeta{justify-items:start;width:100%}
+.endlinks{justify-content:flex-start}
+.endlinks a{min-height:44px;display:inline-flex;align-items:center}
+.endyear{width:100%;justify-content:space-between}
+.endup{min-height:44px}
+
+/* ===== the CV: one sheet of paper per screen ===== */
+.slide.contact .cvdoc{display:block;width:100%;padding:0;border:0;border-radius:0;background:none}
+.cvp{display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding:12px var(--m-pad) 16px;border-top:0}
+.cvp>.sheet{flex:1;min-height:0;display:flex;flex-direction:column}
+.cvp>.sheet .sheet-in{flex:1;min-height:0;overflow:hidden}
+.cvp .cvbar{margin-bottom:0}
+.cvbar .btn{padding:10px 16px;min-height:44px}
+.cvh{font-size:1.25rem}
+.cvbody{font-size:1.1875rem;line-height:30px;gap:12px}
+.cvbody h4{font-size:1.3rem;line-height:30px}
+.cvname{font-size:1.9rem;line-height:36px}
+.cvbody p,.cvitem p,.cvskills,.cvcerts{font-size:1.125rem;line-height:28px}
+.cvl{min-height:0;display:inline}
+.sheet{background-position:0 8px;background-image:repeating-linear-gradient(to bottom,transparent 0 29px,color-mix(in srgb,var(--rule) 70%,transparent) 29px 30px)}
+.sheet-in{padding:14px 16px 14px calc(clamp(20px,6vw,34px) + 14px)}
+[dir=rtl] .sheet-in{padding-inline:calc(clamp(20px,6vw,34px) + 14px) 16px}
+.sheet::before{inset-inline-start:clamp(20px,6vw,34px)}
+
+@media (max-height:780px){
+  #intro{gap:10px;padding-block:8px}
+  .statement{font-size:clamp(1.35rem,6.6vw,1.8rem)}
+  #tools{gap:8px;padding-block:8px}
+  .tools h2{font-size:1.5rem}
+  .toolsub{font-size:.875rem}
+  .tl{font-size:calc(.68rem + var(--sz,1) * .16rem);padding:.38em .6em}
+  #colophon{gap:12px}
+  .endline{font-size:1.2rem}
+  .counts .count{padding:7px 8px}
+  .counts .count b{font-size:1.1rem}
+  .cvbody{font-size:1.0625rem;line-height:27px;gap:9px}
+  .cvbody h4{font-size:1.2rem;line-height:27px}
+  .cvname{font-size:1.6rem;line-height:30px}
+  .cvbody p,.cvitem p,.cvskills,.cvcerts{font-size:1rem;line-height:25px}
+  .sheet{background-image:repeating-linear-gradient(to bottom,transparent 0 26px,color-mix(in srgb,var(--rule) 70%,transparent) 26px 27px)}
+  .cvp{gap:8px;padding-block:8px 12px}
+}
+
+/* the certificates page: the title and where I study ride on the first panel, not loose between panels */
+.slide.certs>.eduhead,.slide.certs>.certsub{display:none}
+.certlead{display:grid;gap:3px;margin-bottom:10px}
+.certlead h3{font:700 clamp(1.5rem,7vw,1.9rem)/1.15 var(--font-display);letter-spacing:-.015em}
+[lang=ar] .certlead h3{letter-spacing:0;line-height:1.35}
+.certlead p{font-size:.8125rem;color:var(--muted);line-height:1.4}
+@media (max-height:780px){.certlead h3{font-size:1.35rem}.certlead p{font-size:.75rem}.certlead{gap:2px;margin-bottom:8px}}
+
+/* the pass that measures the CV before tearing it into pages */
+.cvmeasure{height:auto!important;overflow:visible!important;position:absolute!important;visibility:hidden!important;pointer-events:none}
+.cvmeasure .sheet,.cvmeasure .sheet-in{height:auto!important;overflow:visible!important;flex:none!important}
