@@ -198,3 +198,60 @@ html{scroll-snap-type:y mandatory}
   .slide.proj h2{font-size:clamp(1.2rem,2.2vw,1.6rem)}
   .slide.proj .spages,.slide.proj .links{font-size:.8125rem}
 }
+
+/* ===== round three ===== */
+.hero{padding-block:72px 76px;align-content:center}
+.ascii{--asc:clamp(7px,0.78vw,11px)}
+.herogrid{grid-template-columns:auto minmax(0,1.15fr)}
+
+/* the tool marks fill the page behind the heading */
+.tools{align-content:center;padding-block:76px 34px;grid-template-rows:none}
+.tools .cloudwrap{width:min(100%,1240px);min-height:clamp(260px,40vh,420px)}
+.tools .cloud{inset:-10vh -3vw}
+
+/* project cards keep room for the marker row */
+.dkcard .dkmain{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+.dkcard .dkface{display:flex;flex-direction:column}
+
+/* contact: the clipboard on the reading side, the ways to reach me beside it */
+.slide.contact{grid-template-rows:minmax(0,1fr);align-content:stretch;justify-items:stretch;gap:0;padding-block:76px 34px}
+.slide.contact>.cvdoc,.slide.contact>.cwrap{min-height:0}
+.slide.contact{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);column-gap:clamp(26px,4.4vw,70px)}
+.slide.contact .cvdoc{display:grid;align-content:center;min-height:0;width:auto;margin:0;background:none;border:0;border-radius:0;padding:0}
+.slide.contact .cvbrief{display:grid;align-content:center;gap:14px;justify-items:stretch}
+.slide.contact .board{padding:26px 18px 22px;justify-items:center;width:min(100%,400px);margin-inline:auto}
+.slide.contact .board .sheet{width:100%}
+.slide.contact .cvbar{color:#f4f4f8;margin-bottom:0;align-items:center;gap:12px;width:min(100%,400px);margin-inline:auto}
+.slide.contact .cvbar .btn{font-size:.875rem;padding:9px 16px;white-space:nowrap}
+.slide.contact .cvh{font-size:1.5rem}
+.slide.contact .cvtoggle{margin:0}
+.slide.contact .cwrap{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:16px;width:auto}
+.slide.contact .chead{gap:8px}
+.slide.contact h2{font-size:clamp(2rem,4vw,3.2rem)}
+.slide.contact .clist{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(14px,2vw,28px)}
+.slide.contact .crow{padding:10px 10px}
+.slide.contact .crow .cl{font-size:clamp(1rem,1.5vw,1.3rem)}
+
+/* the whole CV, when it is asked for: it takes the page over */
+.slide.contact.cvopen{grid-template-columns:minmax(0,1fr)}
+.slide.contact.cvopen .cwrap{display:none}
+.slide.contact .cvfull{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;min-height:0;width:min(100%,1180px);margin-inline:auto}
+.slide.contact .cvfull[hidden]{display:none}
+.slide.contact .cvfull .sheet{min-height:0;overflow:hidden}
+.slide.contact .cvfull .sheet-in{height:100%;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,3vw,46px);align-content:start;
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink-pen) 28%,transparent) transparent}
+.slide.contact .cvbrief[hidden]{display:none}
+.slide.work.entering .dkcard[data-d="4"]{animation-delay:0s}
+/* the cover sits in the upper part of the card; the marker row holds the foot */
+.dkcard[data-d="0"] .dkmain{justify-content:center}
+.dkcard .dkwhat{font-size:1.0625rem;line-height:1.55}
+@media (hover:hover) and (pointer:fine){
+  .dxchip:hover{border-bottom-color:var(--violet)}
+  .dxchip:hover .dxcap{color:var(--ink)}
+  .tl:hover{opacity:1}
+  .tl:hover img{filter:none}
+  .dkmark button:hover:not([aria-current=true]){border-color:var(--ink);color:var(--ink)}
+}
+
+/* a hard ceiling on the stage: whatever the row works out to, it can never pass the screen */
+.proj .stage{max-height:min(100%,calc(100svh - 130px))}

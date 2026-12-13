@@ -704,15 +704,15 @@ html[lang=ar] :is(.sign,.tag,.dkchip,.plaque span,.plaque b,.chips li,.dkroles l
 .sheet-in{position:relative;z-index:1;padding:clamp(20px,2.6vh,32px) clamp(22px,2.8vw,40px)}
 
 /* the handwriting */
-.cvbody{font:500 1.1875rem/1.5 "Caveat",var(--font-body);color:var(--ink-pen);gap:18px}
-.cvbody h4{font:700 1.35rem/1.25 "Caveat",var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink-pen);
+.cvbody{font:500 1.1875rem/1.5 "Patrick Hand",var(--font-body);color:var(--ink-pen);gap:18px}
+.cvbody h4{font:700 1.35rem/1.25 "Patrick Hand",var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink-pen);
   border-bottom:1.5px solid color-mix(in srgb,var(--ink-pen) 40%,transparent);padding-bottom:1px;margin-bottom:5px;width:max-content;max-width:100%}
-.cvname{display:block;font:700 2.1rem/1.1 "Caveat",var(--font-body)}
+.cvname{display:block;font:700 2.1rem/1.1 "Patrick Hand",var(--font-body)}
 .cvtop{gap:1px}
 .cvtop i{font-style:italic;font-size:1.1rem;line-height:1.35}
-.cvmeta{font:500 1rem/1.4 "Caveat",var(--font-body);color:color-mix(in srgb,var(--ink-pen) 76%,transparent);gap:0 14px}
+.cvmeta{font:500 1rem/1.4 "Patrick Hand",var(--font-body);color:color-mix(in srgb,var(--ink-pen) 76%,transparent);gap:0 14px}
 .cvmeta a{color:inherit;text-decoration-color:color-mix(in srgb,var(--ink-pen) 35%,transparent);text-underline-offset:3px}
-.cvrow span{font:500 1rem/1.5 "Caveat",var(--font-body);color:color-mix(in srgb,var(--ink-pen) 70%,transparent)}
+.cvrow span{font:500 1rem/1.5 "Patrick Hand",var(--font-body);color:color-mix(in srgb,var(--ink-pen) 70%,transparent)}
 .cvbody p,.cvitem p{margin:1px 0 0;font-size:1.125rem;line-height:1.5;color:color-mix(in srgb,var(--ink-pen) 90%,transparent)}
 .cvskills,.cvcerts{font-size:1.125rem;line-height:1.5}
 .cvlangs span{color:color-mix(in srgb,var(--ink-pen) 70%,transparent)}
@@ -853,10 +853,88 @@ html[lang=ar] :is(.sign,.tag,.dkchip,.plaque span,.plaque b,.chips li,.dkroles l
 
 /* the folded brief: the ticked lines under the summary */
 .cvticks{display:grid;gap:5px;margin-block-start:10px}
-.cvticks li{position:relative;padding-inline-start:26px;font-size:1.125rem;line-height:1.45;color:color-mix(in srgb,var(--ink-pen) 90%,transparent)}
+.cvticks li{position:relative;padding-inline-start:24px;font-size:1.0625rem;line-height:1.4;color:color-mix(in srgb,var(--ink-pen) 90%,transparent)}
 .cvticks li::before{content:"";position:absolute;inset-inline-start:2px;top:.42em;width:13px;height:8px;border-inline-start:2.4px solid var(--pen-accent);border-block-end:2.4px solid var(--pen-accent);rotate:-45deg;border-radius:1px}
 [dir=rtl] .cvticks li::before{inset-inline-start:2px}
 .cvtoggle{display:flex;justify-content:center;margin-block-start:clamp(14px,2.4vh,24px)}
 .cvtoggle .btn{font-size:.9375rem;padding:11px 22px}
 /* the Arabic name rises as one word, since its letters join */
 .name .l.whole{display:inline-block;white-space:nowrap}
+
+/* ===== round three ===== */
+
+/* ---- the opening, drawn in characters ----
+   Black page, a grid of monospace glyphs for the portrait, the name set in type over it, and a thin
+   status strip along the foot. The character work follows the ASCII pieces of instagram.com/ansenjeo;
+   nothing of theirs is used, only the idea of drawing a picture out of letters. */
+.slide.hero{background:#07070a;color:#ececf2}
+.slide.hero .coop{border-color:color-mix(in srgb,var(--mint) 40%,#23232b);background:color-mix(in srgb,var(--mint) 13%,#121217);color:#ececf2}
+.slide.hero .count{background:#101016;border-color:#26262f;color:#ececf2}
+.slide.hero .count span{color:#8e8e9c}
+.slide.hero .role{color:#7f7f8e}
+.slide.hero .hint{color:#6f6f7e}
+.herogrid{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);width:min(100%,1180px);margin-inline:auto}
+.ascii{margin:0;font:400 var(--asc,9px)/0.98 var(--font-mono);letter-spacing:.055em;white-space:pre;color:#6ee7a5;
+  text-shadow:0 0 14px rgba(110,231,165,.22);opacity:0;transition:opacity .9s var(--ease-out);user-select:none}
+.ascii.lit{opacity:.92}
+.herotext{display:grid;gap:clamp(8px,1.5vh,18px);justify-items:start;text-align:start;min-width:0}
+.name{display:grid;justify-items:start;gap:0;margin:0}
+.n1,.n2{display:block;font:700 clamp(2.3rem,6.4vw,5.4rem)/.96 var(--font-display);letter-spacing:-.04em}
+[lang=ar] .n1,[lang=ar] .n2{font-weight:600;letter-spacing:0;line-height:1.14;font-size:clamp(2rem,5.6vw,4.4rem)}
+.n1{color:#f6f6fa}
+.n2{color:var(--violet)}
+.name .l{display:inline-block;animation:rise .72s var(--ease-out) both;animation-delay:calc(var(--i,0) * 40ms)}
+.name .l.whole{white-space:nowrap}
+.hero .roles .ilabel{color:#7f7f8e}
+.hero .roles,.hero .counts{justify-content:flex-start}
+/* the strip at the foot, in the same face as the picture */
+.term{position:absolute;inset-inline:clamp(16px,5vw,64px);bottom:52px;display:flex;justify-content:space-between;gap:16px;
+  font:500 .6875rem var(--font-mono);letter-spacing:.08em;color:#5a5a68;border-top:1px solid #1c1c23;padding-top:9px}
+.term-r{text-align:end}
+
+/* ---- what I build with: the marks, one section ---- */
+.tools{align-content:center;gap:clamp(12px,2vh,22px)}
+.cloudwrap{position:relative;display:grid;place-items:center;width:min(100%,1180px);isolation:isolate}
+.cloud{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:clamp(10px,1.6vw,22px);overflow:hidden;
+  -webkit-mask-image:radial-gradient(ellipse 66% 60% at 50% 50%,#000 30%,transparent 84%);
+  mask-image:radial-gradient(ellipse 66% 60% at 50% 50%,#000 30%,transparent 84%)}
+.cloud li{display:flex;flex:none}
+.tl{--c:var(--n400);display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;
+  opacity:var(--op,.5);rotate:var(--rot,0deg);transition:opacity .2s ease,transform .2s var(--ease-out)}
+.tl[disabled]{cursor:default}
+.tl img{width:calc(26px + var(--sz,1) * 34px);height:calc(26px + var(--sz,1) * 34px);display:block;object-fit:contain;filter:grayscale(1)}
+.tl .tn.only{font:500 calc(.56rem + var(--sz,1) * .16rem) var(--font-mono);line-height:1.15;text-align:center;color:var(--ink);
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;white-space:nowrap}
+.tl:active{transform:scale(.96)}
+.cloudh{position:relative;z-index:2;font:700 clamp(2.2rem,6.6vw,5rem)/.98 var(--font-display);letter-spacing:-.04em;color:var(--ink);text-align:center;text-wrap:balance;padding:.2em .5em}
+[lang=ar] .cloudh{font-weight:600;letter-spacing:0;line-height:1.2}
+.cloudh::before{content:"";position:absolute;inset:-26% -10%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,var(--bg) 40%,color-mix(in srgb,var(--bg) 78%,transparent) 68%,transparent 100%)}
+.toolsub{color:var(--muted);max-width:54ch;position:relative;z-index:3}
+
+/* ---- project cards: a cover, with the page marker on it ---- */
+.dkwhat{max-width:44ch}
+.dktwo{display:flex;flex-wrap:wrap;gap:8px}
+.dkmark{display:flex;gap:6px;margin-block-start:auto;padding-block-start:12px}
+.dkmark button{--c:var(--violet);width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:transparent;
+  color:var(--muted);font:500 .8125rem var(--font-mono);display:grid;place-items:center;cursor:pointer;
+  transition:border-color .18s ease,color .18s ease,background-color .18s ease}
+.dkmark button b{font-weight:500}
+.dkmark button[aria-current=true]{background:var(--c);border-color:var(--c);color:var(--n950)}
+.dkcard[style*="violet"] .dkmark button[aria-current=true]{color:#fff}
+.dkcard:not([data-d="0"]) .dkmark{display:none}
+
+/* ---- the DX control: a quiet word, not a badge ---- */
+.edudx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-block-start:8px}
+.edudx span{color:var(--muted);font-size:.9375rem}
+.dxchip{display:inline-flex;align-items:center;gap:7px;font:500 .8125rem var(--font-mono);letter-spacing:.1em;
+  padding:0 0 2px;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--violet) 55%,transparent);
+  background:none;color:var(--ink);cursor:pointer;transition:border-color .2s ease,color .2s ease}
+.dxchip i{font-style:normal;font:500 .6875rem var(--font-mono);letter-spacing:.04em;color:var(--muted);text-transform:none}
+.dxchip:active{opacity:.7}
+
+/* five projects now, so the pile is five deep: the fifth card gets its own place in the fan */
+.dkcard[data-d="4"]{transform:translate(-10px,calc(var(--peek) * -4)) rotate(-.7deg) scaleX(.9);opacity:1;pointer-events:auto;z-index:1;cursor:pointer}
+[dir=rtl] .dkcard[data-d="4"]{transform:translate(10px,calc(var(--peek) * -4)) rotate(.7deg) scaleX(.9)}
+.dkcard[data-d="5"],.dkcard[data-d="6"]{transform:translateY(calc(var(--peek) * -4)) scaleX(.88);opacity:0;pointer-events:none;z-index:0}
+.dkcard[data-d="4"] .dkmain,.dkcard[data-d="4"] .dkcorner{visibility:hidden}

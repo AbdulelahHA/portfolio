@@ -406,3 +406,40 @@ body{padding-top:var(--hdr);padding-bottom:calc(var(--nav) + env(safe-area-inset
   .cloudh{font-size:1.7rem}
   .cvticks li{font-size:.9375rem}
 }
+
+/* ===== round three ===== */
+/* the opening, drawn in characters */
+#about{justify-content:center;gap:14px;background:#07070a}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%}
+.ascii{--asc:clamp(4.2px,1.42vw,6px);justify-self:center;letter-spacing:.05em}
+.herotext{gap:9px;width:100%}
+.n1,.n2{font-size:clamp(2.1rem,11vw,3.1rem)}
+[lang=ar] .n1,[lang=ar] .n2{font-size:clamp(1.9rem,10vw,2.8rem)}
+.term{inset-inline:var(--m-pad);bottom:8px;font-size:.5625rem;padding-top:6px}
+.term-r{display:none}
+
+/* the tool marks */
+#tools{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px var(--m-pad)}
+.cloudwrap{width:100%;min-height:clamp(210px,34vh,320px)}
+.tools .cloud{inset:-3vh -6vw;gap:8px}
+.tl img{width:calc(18px + var(--sz,1) * 18px);height:calc(18px + var(--sz,1) * 18px)}
+.tl .tn.only{font-size:calc(.5rem + var(--sz,1) * .1rem);padding:3px 6px}
+.cloudh{font-size:clamp(1.9rem,10vw,2.7rem);text-align:center;padding:.2em .4em}
+.toolsub{font-size:.875rem;max-width:none}
+
+/* the page marker on a phone card */
+.dkmark{padding-block-start:10px;gap:5px}
+.dkmark button{width:32px;height:32px;border-radius:10px}
+.dkcard:not([data-d="0"]) .dkmark{display:flex}
+
+/* the DX control */
+.edudx{gap:6px 10px}
+.dxchip{font-size:.75rem}
+
+/* contact: clipboard first, then the ways to reach me */
+.slide.contact .cvdoc{display:block;width:100%;padding:0;border:0;border-radius:0;background:none}
+.cvbrief{display:flex;flex-direction:column;justify-content:center;gap:12px;height:var(--ph);padding:12px var(--m-pad);
+  scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;box-sizing:border-box}
+.cvbrief[hidden]{display:none}
+.cvbrief .board{flex:0 1 auto;width:min(100%,250px);margin-inline:auto;padding:22px 12px 16px}
+.cvbrief .cvtoggle{margin:0}

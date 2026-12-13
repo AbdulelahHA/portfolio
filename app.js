@@ -52,7 +52,7 @@ const T={
  en:{name:"Abdulelah Alsalamah",contactnav:"Contact",coop:"Looking for co-op opportunities in Business Analysis, Product Management and Project Management.",cooptop:"Open to co-op: Business Analysis · Product Management · Project Management",cvh:"CV",cvhint:"Tap a project or a certificate to open it.",cvdl:"Download PDF",nav_about:"About",nav_certs:"Certificates",nav_projects:"Projects",nav_contact:"Contact",ask:"Who is Abdulelah?",headline:"Senior Software Engineering Student Specializing in Digital transformation.",
   about:"I build software, and I work out what a business needs from it.",
   status:"Software Engineering at Prince Sultan University (PSU)",statuss:"Digital Transformation track, Riyadh",club:"Member, Software Engineering Club (PSU), Sep 2024 to Dec 2026",ilabel:"Fields I'm interested in",f1:"Business analysis",f2:"Product",f3:"Project management",swipe:"Scroll down",
-  nav_intro:"About",nav_tools:"About",nav_colophon:"Contact",nav_more:"Projects",
+  nav_intro:"About",nav_tools:"About",nav_more:"Projects",
   n_projects:"projects",n_certs:"certificates",cvtop:"My CV",
   fname:"Abdulelah",lname:"Alsalamah",photoalt:"Abdulelah Alsalamah",
   degh:"Degree",dxh:"Digital Transformation",dxab:"DX",dxmore:"What is DX?",
@@ -66,8 +66,8 @@ const T={
   cvtick:["Software Engineering at PSU, Digital Transformation track","Five projects, business side and tech side","15 certificates in AI, cloud, web and business","Looking for a co-op in BA, PM or project management"],
   toolsh:"What I build with",toolsub:"Every tool here is one I used on a project or a course below. The colour says which project.",
   eduh:"Education",eduwhere:"Prince Sultan University, Riyadh",edudeg:"Bachelor's, Software Engineering (Digital Transformation)",edudates:"Jan 2024 - expected July 2027",
-  endline:"Thanks for reading. Built by hand in plain HTML, CSS and JavaScript, no framework.",
-  endtype:"Type: Ubuntu, JetBrains Mono, Caveat and Readex Pro.",endtop:"Back to the top",
+  termleft:"abdulelah@portfolio",termright:"software engineering \u00b7 digital transformation",
+  markerlabel:"Projects",dxopen:"What this track is",
   bridgeh:"Where business meets tech",bsub:"Two views of every project.",bh_a:"Where",bh_biz:"business",bh_mid:"meets",bh_tech:"tech",bizl:"Business view",techl:"Tech · Coding view",magp:"Personality",magi:"Outside work",tr_curious:"Curious",tr_detail:"Detail-oriented",tr_team:"Team player",tr_calm:"Calm under pressure",trd_curious:"",trd_detail:"",trd_team:"",trd_calm:"",workh:"Projects I worked on",sp1:"Schedule",sp2:"Groups",sp3:"Knockout",sp4:"Stats",pl1:"Project",pl2:"For",pl3:"Sheet",builtwith:"Built with",worksub:"One card per project. Click a card behind, or swipe the front one away.",stackh:"Stack",seamlabel:"Drag to give a side more room",
   legb:"Business side: understanding the problem",legt:"Tech side: building the solution",hintcap:"Drag the line, or tap a project.",sideb:"Business side",sidet:"Tech side",open:"Open project",
   b_plm:"Transformation blueprint for Zamil's chillers",b_maal:"Anomaly and forecast lenses",t_maal:"Desktop and mobile UI",t_sites:"Built and shipped both sites",
@@ -124,7 +124,7 @@ const T={
  ar:{name:"عبدالإله السلامة",contactnav:"تواصل",coop:"أدوّر فرصة تدريب تعاوني (Co-op) في تحليل الأعمال وإدارة المنتجات وإدارة المشاريع.",cooptop:"أدوّر فرصة تدريب تعاوني: تحليل الأعمال · إدارة المنتجات · إدارة المشاريع",cvh:"السيرة الذاتية",cvhint:"اضغط على مشروع أو شهادة عشان تفتحها.",cvdl:"حمّل ملف PDF",nav_about:"نبذة",nav_certs:"الشهادات",nav_projects:"المشاريع",nav_contact:"تواصل",ask:"منهو عبدالإله؟",headline:"طالب هندسة برمجيات في سنته الأخيرة، متخصص في التحول الرقمي.",
   about:"أبني البرامج، وأعرف وش تحتاج الأعمال منها.",
   status:"أدرس هندسة البرمجيات في جامعة الأمير سلطان (PSU)",statuss:"مسار التحول الرقمي · الرياض",club:"عضو في نادي هندسة البرمجيات بالجامعة، من سبتمبر 2024 إلى ديسمبر 2026",ilabel:"المجالات اللي تهمني",f1:"تحليل الأعمال",f2:"المنتجات",f3:"إدارة المشاريع",swipe:"مرّر لتحت",
-  nav_intro:"نبذة",nav_tools:"نبذة",nav_colophon:"تواصل",nav_more:"المشاريع",
+  nav_intro:"نبذة",nav_tools:"نبذة",nav_more:"المشاريع",
   n_projects:"مشاريع",n_certs:"شهادة",cvtop:"سيرتي الذاتية",
   fname:"عبدالإله",lname:"السلامة",photoalt:"عبدالإله السلامة",
   degh:"الدرجة",dxh:"التحول الرقمي",dxab:"DX",dxmore:"وش يعني التحول الرقمي؟",
@@ -138,8 +138,8 @@ const T={
   cvtick:["هندسة برمجيات في جامعة الأمير سلطان، مسار التحول الرقمي","خمسة مشاريع، بمنظور الأعمال والمنظور التقني","15 شهادة في الذكاء الاصطناعي والسحابة والويب والأعمال","أدوّر تدريب تعاوني في تحليل الأعمال أو المنتجات أو المشاريع"],
   toolsh:"وش أبني فيه",toolsub:"كل أداة هنا استخدمتها في مشروع أو دورة تحت. واللون يقول في أي مشروع.",
   eduh:"الدراسة",eduwhere:"جامعة الأمير سلطان، الرياض",edudeg:"بكالوريوس هندسة البرمجيات، مسار التحول الرقمي",edudates:"يناير 2024 - التخرج المتوقع يوليو 2027",
-  endline:"شكراً لقراءتك. الموقع مكتوب بيدي بـ HTML وCSS وJavaScript عادية، بدون أي إطار عمل.",
-  endtype:"الخطوط: Ubuntu وJetBrains Mono وCaveat وReadex Pro.",endtop:"ارجع لفوق",
+  termleft:"abdulelah@portfolio",termright:"هندسة برمجيات · تحول رقمي",
+  markerlabel:"المشاريع",dxopen:"عن هذا المسار",
   bridgeh:"حيث يلتقي الأعمال بالتقنية",bsub:"منظوران لكل مشروع.",bh_a:"حيث يلتقي",bh_biz:"الأعمال",bh_mid:"مع",bh_tech:"التقنية",bizl:"منظور الأعمال",techl:"المنظور التقني · البرمجة",magp:"شخصيتي",magi:"خارج العمل",tr_curious:"فضولي",tr_detail:"أهتم بالتفاصيل",tr_team:"أشتغل بروح الفريق",tr_calm:"هادي تحت الضغط",trd_curious:"",trd_detail:"",trd_team:"",trd_calm:"",workh:"مشاريع اشتغلت عليها",sp1:"المباريات",sp2:"المجموعات",sp3:"الإقصائيات",sp4:"الإحصاءات",pl1:"المشروع",pl2:"لصالح",pl3:"اللوحة",builtwith:"التقنيات المستخدمة",worksub:"لكل مشروع بطاقة. اضغط على اللي ورا، أو اسحب اللي قدّام.",stackh:"الأدوات",seamlabel:"اسحب لتمنح أحد الجانبين مساحة أكبر",
   legb:"جانب الأعمال: فهم المشكلة",legt:"جانب التقنية: بناء الحل",hintcap:"اسحب الخط، أو اضغط على مشروع.",sideb:"جانب الأعمال",sidet:"جانب التقنية",open:"افتح المشروع",
   b_plm:"مخطط التحول لمبردات زامل",b_maal:"عدسات كشف الشذوذ والتنبؤ",t_maal:"واجهات سطح المكتب والجوال",t_sites:"بنيت الموقعين وأطلقتهما",
@@ -196,7 +196,6 @@ let lang="en";const t=k=>T[lang][k];
 /* ---------- hero: the name is the page's opening image. The portrait sits inside the lockup,
    the way a photograph is set into a masthead; drop a picture at media/me.jpg and it appears. ---------- */
 const PHOTO="media/me.jpg";
-const SPARK='<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.6 4.8 11 11.4 12-6.6.9-10.8 5.3-11.4 12-.6-6.7-4.8-11.1-11.4-12C7.2 11 11.4 6.6 12 0z"/></svg>';
 function renderAsk(){
   const h=$("#ask");
   /* Arabic letters join up, so splitting them into one span each would break the words:
@@ -206,14 +205,77 @@ function renderAsk(){
     : w=>{let i=0;return [...w].map(c=>`<span class="l" style="--i:${i++}">${c}</span>`).join("")};
   h.className="name";
   h.setAttribute("aria-label",t("fname")+" "+t("lname"));
-  h.innerHTML=
-    `<span class="nrow" aria-hidden="true"><span class="n1">${letters(t("fname"))}</span>`
-    +`<span class="portrait" id="portrait"><img src="${PHOTO}" alt="${t("photoalt")}" loading="eager" decoding="async"><span class="pslot" aria-hidden="true">A</span></span></span>`
-    +`<span class="nrow n2row" aria-hidden="true"><span class="n2">${letters(t("lname"))}</span>${SPARK}</span>`;
-  /* no picture dropped in yet: the frame keeps its shape and shows the initial */
-  const img=h.querySelector(".portrait img");
-  img.addEventListener("error",()=>h.querySelector(".portrait").classList.add("empty"),{once:true});
-  if(img.complete&&img.naturalWidth===0)h.querySelector(".portrait").classList.add("empty");
+  h.innerHTML=`<span class="n1" aria-hidden="true">${letters(t("fname"))}</span><span class="n2" aria-hidden="true">${letters(t("lname"))}</span>`;
+}
+
+/* ---------- the opening, drawn in characters ----------
+   The portrait is a grid of monospace glyphs: each cell takes the brightness of the picture under it
+   and picks a character from a ramp, dark to light. Drop a photograph at media/me.jpg and it is read
+   from that; until one is there the same renderer draws a stand-in bust, so the page never looks broken.
+   Inspired by the ASCII work of instagram.com/ansenjeo; none of its code or images are used. */
+const RAMP=" .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+const ASCII_W=74,ASCII_H=42;
+function asciiFromLuma(get){
+  const rows=[];
+  for(let y=0;y<ASCII_H;y++){
+    let row="";
+    for(let x=0;x<ASCII_W;x++){
+      const v=Math.max(0,Math.min(1,get(x/(ASCII_W-1),y/(ASCII_H-1),x,y)));
+      row+=RAMP[Math.min(RAMP.length-1,Math.round(v*(RAMP.length-1)))];
+    }
+    rows.push(row);
+  }
+  return rows.join("\n");
+}
+/* the stand-in: a head and shoulders built from two shapes, with a little grain so it reads as a render */
+function asciiBust(){
+  return asciiFromLuma((u,v,x,y)=>{
+    const grain=(rnd(x*31+y*17)-.5)*.14;
+    const hx=(u-.5)/.23,hy=(v-.34)/.3,head=1-Math.hypot(hx,hy);
+    const sy=(v-.78)/.3,sx=(u-.5)/(.46+sy*.12),sh=v>.66?1-Math.hypot(sx*.8,sy*.5):-1;
+    const body=Math.max(head,sh);
+    /* off the figure the grid goes almost empty, so the shape reads instead of a field of noise */
+    if(body<0)return Math.max(0,.012+grain*.12);
+    const light=.3+.66*Math.max(0,1-Math.hypot((u-.38)/.5,(v-.24)/.5));
+    const edge=Math.min(1,body*7);                     /* a soft rim rather than a hard cut */
+    return Math.max(0,(.24+body*light)*edge+grain*edge);
+  });
+}
+/* the real thing: the photograph, read cell by cell */
+function asciiFromImage(img){
+  const c=document.createElement("canvas");c.width=ASCII_W;c.height=ASCII_H;
+  const g=c.getContext("2d",{willReadFrequently:true});
+  const s=Math.max(ASCII_W/img.naturalWidth,ASCII_H/img.naturalHeight);
+  const w=img.naturalWidth*s,hgt=img.naturalHeight*s;
+  g.drawImage(img,(ASCII_W-w)/2,(ASCII_H-hgt)/2*.6,w,hgt);
+  const d=g.getImageData(0,0,ASCII_W,ASCII_H).data;
+  let lo=1,hi=0;const L=[];
+  for(let i=0;i<ASCII_W*ASCII_H;i++){
+    const l=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/255;L.push(l);
+    if(l<lo)lo=l;if(l>hi)hi=l;
+  }
+  const span=Math.max(.001,hi-lo);
+  return asciiFromLuma((u,v,x,y)=>(L[y*ASCII_W+x]-lo)/span);
+}
+function paintAscii(text){
+  const pre=$("#ascii");if(!pre)return;
+  pre.textContent=text;
+  pre.classList.add("lit");
+}
+function renderAscii(){
+  const pre=$("#ascii");if(!pre)return;
+  paintAscii(asciiBust());
+  const img=new Image();
+  img.decoding="async";
+  img.onload=()=>{if(img.naturalWidth)paintAscii(asciiFromImage(img))};
+  img.onerror=()=>{};
+  img.src=PHOTO;
+}
+/* the strip along the foot of the opening, in the same monospace as the picture */
+function renderTerm(){
+  const l=$("#terml"),r=$("#termr");if(!l||!r)return;
+  l.textContent=t("termleft");
+  r.textContent=t("termright");
 }
 function renderMag(){
   const box=$("#mag"),L=T[lang];
@@ -265,21 +327,34 @@ function toolList(){
     .forEach(s=>{if(!seen.has(s))seen.set(s,[])});
   return [...seen.entries()];
 }
+/* every tool that has a mark gets it; the rest stand as their own name, set in the mono face.
+   The marks are Simple Icons (CC0), stored in media/logos and drawn in the page's own ink. */
+const LOGO={"Python":"python","pandas":"pandas","scikit-learn":"scikitlearn","DuckDB":"duckdb","FastAPI":"fastapi",
+ "Next.js":"nextdotjs","React":"react","TypeScript":"typescript","Tailwind CSS":"tailwindcss",
+ "JavaScript (ES modules)":"javascript","JavaScript":"javascript","CSS":"css3","HTML":"html5",
+ "GitHub Pages":"githubpages","GitHub Actions":"githubactions","Node test runner":"nodedotjs","Node.js":"nodedotjs",
+ "Cloudflare Workers":"cloudflare","Express 5":"express","Supabase (PostgreSQL)":"supabase","SQL":"postgresql",
+ "Git and GitHub":"git","Java":"openjdk"};
 function renderCloud(){
-  const box=$("#cloud"),list=$("#cloudlist");if(!box||!list)return;
+  const box=$("#cloud");if(!box)return;
   const items=toolList();
-  /* the field: three passes over the tools so it reads as a crowd, not a list */
-  const field=[];
-  for(let pass=0;pass<3;pass++)items.forEach(([name],i)=>field.push([name,i+pass*items.length]));
-  box.innerHTML=field.map(([name,k])=>{
-    const sz=(.62+rnd(k*7+3)*1.5).toFixed(2),rot=((rnd(k*11+5)-.5)*9).toFixed(1),op=(.22+rnd(k*5+9)*.5).toFixed(2);
-    return `<span class="tw" style="--sz:${sz};--rot:${rot}deg;--op:${op}">${name}</span>`;
+  /* a wall, not a list: the set is laid down several times at different sizes so it fills the page.
+     The marks carry the name in their label and tooltip; only the few things with no mark are set as words. */
+  const wall=[];
+  for(let pass=0;pass<4;pass++)items.forEach((it,i)=>wall.push([it,i+pass*items.length,pass]));
+  box.innerHTML=wall.map(([[name,ps],k,pass])=>{
+    const p=ps[0],c=p?`--c:var(--${p.color})`:"--c:var(--n400)";
+    const mark=LOGO[name];
+    const sz=(.55+rnd(k*13+7)*1.35).toFixed(2),rot=((rnd(k*9+2)-.5)*8).toFixed(1);
+    const op=(.3+rnd(k*5+11)*.55).toFixed(2);
+    const face=mark
+      ? `<img src="media/logos/${mark}.svg" alt="" loading="lazy" decoding="async">`
+      : `<span class="tn only">${name}</span>`;
+    const dup=pass>0?' tabindex="-1" aria-hidden="true"':"";
+    return `<li style="${c};--sz:${sz};--rot:${rot}deg;--op:${op}">`
+      +`<button type="button" class="tl${mark?"":" word"}"${dup}${p?` data-deep="${p.id}" title="${name}" aria-label="${name}"`:` disabled title="${name}"`}>${face}</button></li>`;
   }).join("");
-  list.innerHTML=items.map(([name,ps])=>{
-    const p=ps[0],c=p?`--c:var(--${p.color})`:"--c:var(--n400)",w=p&&p.white?" w":"";
-    return `<li><button type="button" class="tl${w}${p?"":" plain"}" style="${c}"${p?` data-deep="${p.id}" title="${ptag(p)}"`:" disabled"}>${name}${ps.length>1?`<i aria-hidden="true">${ps.length}</i>`:""}</button></li>`;
-  }).join("");
-  list.onclick=e=>{const b=e.target.closest("[data-deep]");if(b)openDeep(b.dataset.deep)};
+  box.onclick=e=>{const b=e.target.closest("[data-deep]");if(b)openDeep(b.dataset.deep)};
 }
 /* certificates page: the degree leads, the certificates follow. DX under the degree opens the card
    that says what the track is and why it is the one I picked. */
@@ -288,7 +363,7 @@ function renderEdu(){
   b.innerHTML=`<div class="edul">
       <span class="eduk">${t("degh")}</span>
       <h2 id="certs-h">${t("edudeg")}</h2>
-      <p class="edudx"><button type="button" class="dxchip" id="dxopen" aria-haspopup="dialog">${t("dxab")}<i aria-hidden="true">?</i></button><span>${t("eduwhere")} · ${t("edudates")}</span></p>
+      <p class="edudx"><button type="button" class="dxchip" id="dxopen" aria-haspopup="dialog"><span class="dxab">${t("dxab")}</span><span class="dxcap">${t("dxopen")}</span></button><span class="eduw">${t("eduwhere")} · ${t("edudates")}</span></p>
     </div>
     <p class="edun"><b>${CERTS.length}</b><span>${t("n_certs")}</span></p>`;
   $("#dxopen").onclick=openDX;
@@ -312,13 +387,6 @@ function openDX(){renderDX();dxdlg.showModal()}
 function closeDX(){if(dxdlg.open)dxdlg.close()}
 $("#dxclose").onclick=closeDX;
 dxdlg.addEventListener("click",e=>{if(e.target===dxdlg)closeDX()});
-/* the last page: how the site was made, and the way back up */
-function renderEnd(){
-  const b=$("#endmeta");if(!b)return;
-  b.innerHTML=`<p class="endtype">${t("endtype")}</p>
-    <p class="endlinks"><a href="${CONTACT.github}" target="_blank" rel="noopener">GitHub</a><a href="${CONTACT.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:${CONTACT.email}">${t("c_email")}</a></p>
-    <p class="endyear"><button type="button" class="endup" data-go="about">${t("endtop")}</button><span>2026</span></p>`;
-}
 
 /* ---------- contact cards ---------- */
 const ICON={
@@ -571,21 +639,22 @@ function renderCV(){
     </g></svg>`;
   const board=(inner,open)=>`<div class="board${open?" open":""}">${CLIP}${inner}${PEN}</div>`;
   if(!PH()){
-    /* desktop: the CV sits on a clipboard. Folded it is a short brief; opened it is the whole page. */
+    /* desktop: a small clipboard on the reading side holding the short brief, and the ways to reach
+       me beside it. The whole CV unfolds over the page when it is asked for. */
     const ticks=`<ul class="cvticks">${t("cvtick").map(x=>`<li>${x}</li>`).join("")}</ul>`;
-    const briefSheet=sheet(wrap(top+`<section>${hd("Summary")}<p>${D.summary}</p></section>`+ticks));
+    const briefSheet=sheet(wrap(`<header class="cvtop"><b class="cvname">${D.name}</b><i>${D.title}</i></header>`+ticks));
     const fullSheet=sheet(wrap(top+sum+edu+sk)+wrap(exp+lng+crt+prj));
-    box.innerHTML=bar
-      +board(`<div class="cvfold" data-state="brief">${briefSheet}</div><div class="cvfull" hidden>${fullSheet}</div>`)
-      +`<p class="cvtoggle"><button type="button" class="btn" id="cvmore">${t("cvexpand")}</button></p>`;
-    const fold=box.querySelector(".cvfold"),full=box.querySelector(".cvfull"),bd=box.querySelector(".board"),btn=$("#cvmore");
-    btn.onclick=()=>{
-      const open=full.hidden;
-      full.hidden=!open;fold.hidden=open;
-      bd.classList.toggle("open",open);
-      btn.textContent=open?t("cvcollapse"):t("cvexpand");
-      if(open)bd.classList.remove("ticked"),requestAnimationFrame(()=>bd.classList.add("ticked"));
-    };
+    box.innerHTML=`<div class="cvbrief">${bar}${board(briefSheet)}
+        <p class="cvtoggle"><button type="button" class="btn" id="cvmore">${t("cvexpand")}</button></p>
+      </div>
+      <div class="cvfull" hidden>${fullSheet}
+        <p class="cvtoggle"><button type="button" class="btn" id="cvless">${t("cvcollapse")}</button></p>
+      </div>`;
+    const brief=box.querySelector(".cvbrief"),full=box.querySelector(".cvfull"),bd=box.querySelector(".board");
+    const set=open=>{full.hidden=!open;brief.hidden=open;box.classList.toggle("open",open);
+      $("#contact").classList.toggle("cvopen",open)};
+    $("#cvmore").onclick=()=>set(true);
+    $("#cvless").onclick=()=>set(false);
     requestAnimationFrame(()=>bd.classList.add("ticked"));
   }else{
     /* phone: the same sheet, torn into pages. The tear points are measured, not guessed, so no page
@@ -720,41 +789,36 @@ function renderProjects(){
 }
 
 /* ---------- projects: a pile of cards, the front one is the project ---------- */
-const LINES=["if the idea is clear","    print the plan","else","    ask more questions","","print the result"];
 const esc=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 let fi=0;
-const bizHTML=p=>{const l=T[lang]["bvs_"+p.id];return l?`<ul class="dkbiz">${l.map(x=>`<li>${x}</li>`).join("")}</ul>`:""};
-const vsHTML=p=>{const LN=T.en["tvs_"+p.id]||LINES;return `<div class="vs"><div class="vs-bar"><i></i><i></i><i></i><span>${ptag(p)}  -  Visual Studio Code</span></div>
-  <div class="vs-tabs"><span class="on">notes.txt</span><span>README</span></div>
-  <div class="vs-code" aria-hidden="true">${LN.map((l,i)=>`<div><b>${i+1}</b><code>${esc(l)}</code></div>`).join("")}</div>
-  <div class="vs-status ${p.white?"w":""}"><span>Plain Text</span><span>UTF-8</span></div></div>`};
 const ARROW='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
 function cardHTML(p,i){
-  const L=T[lang],roles=L[p.id+"_mine"],w=p.white?"w":"";
-  const rolesRow=roles?`<div class="dkrow"><span class="dkk">${t("myrole")}</span><ul class="dkroles">${roles.map(r=>`<li>${r}</li>`).join("")}</ul></div>`:"";
-  const stackRow=p.stack&&p.stack.length?`<div class="dkrow"><span class="dkk">${t("builtwith")}</span><ul class="chips">${p.stack.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
+  const w=p.white?"w":"";
+  /* the card is the cover, not the project: the tag, the title, one line, the two views named,
+     and the way in. Everything else waits on the project page. */
   return `<article class="dkcard" data-i="${i}" style="--c:var(--${p.color})" tabindex="0"><div class="dkface">
     <div class="dkhead">${tagHTML(p)}<h3>${hl(t(p.id+"_t"))}</h3></div>
     <div class="dkmain">
-      <div class="dkviews">
-        <div class="dklabels"><span class="dkchip ${w}">${t("bizl")}</span><span class="dkchip t">${t("techl")}</span></div>
-        <div class="dksplit"><div class="dkpane biz" data-label="${t("bizl")}">${bizHTML(p)}</div><div class="dkpane tech" data-label="${t("techl")}">${vsHTML(p)}</div>
-          <div class="dkseam" role="slider" tabindex="0" aria-label="${t("seamlabel")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="dkknob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div></div>
-      </div>
-      <div class="dkpanel">
-        <div class="dkcols"><p class="dkwhat">${t(p.id+"_w")}</p><div class="dkmeta">${rolesRow}${stackRow}</div></div>
-        <button class="dkgo ${w}" type="button" data-open="${p.id}"><span class="dklabel">${ctaFor(p)}</span><span class="dkarrow">${ARROW}</span></button>
-      </div>
+      <p class="dkwhat">${t(p.id+"_w")}</p>
+      <p class="dktwo"><span class="dkchip ${w}">${t("bizl")}</span><span class="dkchip t">${t("techl")}</span></p>
+      <button class="dkgo ${w}" type="button" data-open="${p.id}"><span class="dklabel">${ctaFor(p)}</span><span class="dkarrow">${ARROW}</span></button>
     </div>
+    ${markerHTML(i)}
     <span class="dkcorner" aria-hidden="true">${ptag(p)}</span>
   </div></article>`;
+}
+/* the page marker on every card: tap a number to bring that project to the front */
+function markerHTML(i){
+  return `<nav class="dkmark" aria-label="${t("markerlabel")}">${PROJECTS.map((q,j)=>
+    `<button type="button" data-pick="${j}" style="--c:var(--${q.color})" aria-current="${j===i}" aria-label="${j+1}. ${t(q.id+"_t")}"><b>${j+1}</b></button>`).join("")}</nav>`;
 }
 function layoutDeck(){
   const n=PROJECTS.length;
   $$(".dkcard").forEach((el,i)=>{
     const d=(i-fi+n)%n;el.dataset.d=d;
-    el.setAttribute("aria-label",t(PROJECTS[i].id+"_t"));
-    const lst=PH();el.tabIndex=lst||d===0?0:(d>3?-1:0);el.setAttribute("aria-hidden",!lst&&d>3?"true":"false");
+    el.setAttribute("aria-label",(i+1)+"/"+n+" "+t(PROJECTS[i].id+"_t"));
+    el.tabIndex=0;el.setAttribute("aria-hidden","false");            /* every card stays reachable */
+    el.querySelectorAll("[data-pick]").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.pick===fi)));
     if(d!==0){const f=el.querySelector(".dkface");f.style.setProperty("--rx","0deg");f.style.setProperty("--ry","0deg")}
   });
 }
@@ -763,25 +827,19 @@ const fine=matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduce;
 function renderDeck(){
   $("#work-h").textContent=t("workh");
   const deck=$("#deck");deck.innerHTML=PROJECTS.map(cardHTML).join("");
-  $$(".dkcard").forEach((c,i,all)=>c.dataset.ptop=t("nav_projects")+" · "+(i+1)+"/"+all.length);
+  $$(".dkcard").forEach((c,i,all)=>c.dataset.ptop=t("nav_projects")+" \u00b7 "+(i+1)+"/"+all.length);
   $$(".dkcard").forEach(card=>{
     const i=+card.dataset.i,face=card.querySelector(".dkface");let sx=0,id=null,dx=0,busy=false;
     card.addEventListener("click",e=>{if(+card.dataset.d>0&&!e.target.closest("button"))selectProject(i)});
     card.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&+card.dataset.d>0&&e.target===card){e.preventDefault();selectProject(i)}});
-    const go=card.querySelector("[data-open]");go.onclick=()=>openDeep(go.dataset.open);
-    /* the line between the two views */
-    const views=card.querySelector(".dkviews"),sp=card.querySelector(".dksplit"),sm=card.querySelector(".dkseam");let dr=false,pos=50;
-    const setPos=v=>{pos=Math.max(28,Math.min(72,v));views.style.setProperty("--l",pos+"%");sm.setAttribute("aria-valuenow",Math.round(pos))};
-    const mv=e=>{const r=sp.getBoundingClientRect();let v=(e.clientX-r.left)/r.width*100;if(root.dir==="rtl")v=100-v;setPos(v)};
-    sm.addEventListener("pointerdown",e=>{dr=true;busy=true;sm.classList.add("drag");sm.setPointerCapture(e.pointerId);e.preventDefault();e.stopPropagation()});
-    sm.addEventListener("pointermove",e=>{if(dr)mv(e)});
-    const en=()=>{dr=false;busy=false;sm.classList.remove("drag")};sm.addEventListener("pointerup",en);sm.addEventListener("pointercancel",en);
-    sm.addEventListener("keydown",e=>{const dir=root.dir==="rtl"?-1:1;if(e.key==="ArrowRight")setPos(pos+4*dir);else if(e.key==="ArrowLeft")setPos(pos-4*dir);else return;e.preventDefault();e.stopPropagation()});
-    /* swipe the front card away (from its header or text, not from the views) */
-    card.addEventListener("pointerdown",e=>{if(PH()||+card.dataset.d!==0||e.target.closest("button,.dksplit"))return;sx=e.clientX;id=e.pointerId;dx=0;busy=true;card.setPointerCapture(id);card.classList.add("drag")});
-    card.addEventListener("pointermove",e=>{if(id===null)return;dx=e.clientX-sx;card.style.transform=`translateX(${dx}px) rotate(${dx/60}deg)`});
+    const go=card.querySelector("[data-open]");go.onclick=e=>{e.stopPropagation();openDeep(go.dataset.open)};
+    /* the page marker: jump straight to any project in the pile */
+    card.querySelectorAll("[data-pick]").forEach(b=>b.onclick=e=>{e.stopPropagation();selectProject(+b.dataset.pick)});
+    /* swipe the front card away */
+    card.addEventListener("pointerdown",e=>{if(PH()||+card.dataset.d!==0||e.target.closest("button"))return;sx=e.clientX;id=e.pointerId;dx=0;busy=true;card.setPointerCapture(id);card.classList.add("drag")});
+    card.addEventListener("pointermove",e=>{if(id===null)return;dx=e.clientX-sx;card.style.transform="translateX("+dx+"px) rotate("+(dx/60)+"deg)"});
     const end=()=>{if(id===null)return;id=null;busy=false;card.classList.remove("drag");
-      if(Math.abs(dx)>90){card.classList.add("fly");card.style.transform=`translateX(${dx>0?130:-130}%) rotate(${dx>0?8:-8}deg)`;card.style.opacity=0;
+      if(Math.abs(dx)>90){card.classList.add("fly");card.style.transform="translateX("+(dx>0?130:-130)+"%) rotate("+(dx>0?8:-8)+"deg)";card.style.opacity=0;
         setTimeout(()=>{card.classList.remove("fly");card.style.transform="";card.style.opacity="";selectProject(fi+(dx<0?1:-1))},240)}
       else card.style.transform=""};
     card.addEventListener("pointerup",end);card.addEventListener("pointercancel",end);
@@ -791,9 +849,7 @@ function renderDeck(){
         face.style.setProperty("--ry",((nx-.5)*3.2).toFixed(2)+"deg");face.style.setProperty("--rx",((.5-ny)*2.4).toFixed(2)+"deg");
         face.style.setProperty("--gx",(nx*100).toFixed(1)+"%");face.style.setProperty("--gy",(ny*100).toFixed(1)+"%")});
       face.addEventListener("pointerleave",()=>{face.style.setProperty("--rx","0deg");face.style.setProperty("--ry","0deg")});
-      /* the brief panel lights up where the pointer is; the arrow leans toward it */
-      const panel=card.querySelector(".dkpanel"),arrow=card.querySelector(".dkarrow");
-      panel.addEventListener("pointermove",e=>{const r=panel.getBoundingClientRect();panel.style.setProperty("--mx",(e.clientX-r.left)+"px");panel.style.setProperty("--my",(e.clientY-r.top)+"px")});
+      const arrow=card.querySelector(".dkarrow");
       go.addEventListener("pointermove",e=>{const r=arrow.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
         const lim=v=>Math.max(-9,Math.min(9,v));arrow.style.setProperty("--ax",lim((e.clientX-cx)*.18)+"px");arrow.style.setProperty("--ay",lim((e.clientY-cy)*.18)+"px")});
       go.addEventListener("pointerleave",()=>{arrow.style.setProperty("--ax","0px");arrow.style.setProperty("--ay","0px")});
@@ -809,7 +865,7 @@ const refresh=()=>{SLIDES=$$(".slide:not([hidden])");
   $$("#dots button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
   labelDots();$$("#dots button").forEach((b,i)=>b.setAttribute("aria-current",i===cur))};
 const PH = () => matchMedia("(max-width:900px),(hover:none) and (pointer:coarse)").matches;   /* phone and touch: used by the phone-only parts */
-const SNAPSEL="#about,#intro,#tools,#contact .cwrap,#colophon,.cvp,#more,.cpanel,.dkcard,.slide.proj>.info,.slide.proj .panel:not([id$='-views']),.slide.proj .v";
+const SNAPSEL="#about,#intro,#tools,#contact .cwrap,.cvp,#more,.cpanel,.dkcard,.slide.proj>.info,.slide.proj .panel:not([id$='-views']),.slide.proj .v";
 function fitPhone(){
   if(!PH())return;
   $$(SNAPSEL).forEach(card=>{
@@ -920,8 +976,8 @@ function apply(l){
   lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
   $$("[data-i18n]").forEach(el=>{const v=T[l][el.dataset.i18n];if(v)el.textContent=v});
   $("#lang").textContent=T[l].other;$("#theme").textContent=T[l][root.dataset.theme==="dark"?"light":"dark"];
-  renderAsk();renderRoles();renderCounts();renderIntro();renderWho();renderMag();renderCloud();
-  renderProjects();renderDeck();renderEdu();renderCerts();renderContacts();renderCV();renderEnd();if(openId)renderMore();
+  renderAsk();renderAscii();renderTerm();renderRoles();renderCounts();renderIntro();renderWho();renderMag();renderCloud();
+  renderProjects();renderDeck();renderEdu();renderCerts();renderContacts();renderCV();if(openId)renderMore();
   if(!SLIDES.length)refresh();else labelDots();
   fitSoon();tickProgress();
   SLIDES.forEach((s,i)=>s.classList.toggle("is-active",i===cur));
