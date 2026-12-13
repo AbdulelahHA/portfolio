@@ -348,4 +348,61 @@ body{padding-top:var(--hdr);padding-bottom:calc(var(--nav) + env(safe-area-inset
 
 /* the pass that measures the CV before tearing it into pages */
 .cvmeasure{height:auto!important;overflow:visible!important;position:absolute!important;visibility:hidden!important;pointer-events:none}
-.cvmeasure .sheet,.cvmeasure .sheet-in{height:auto!important;overflow:visible!important;flex:none!important}
+.cvmeasure .board,.cvmeasure .sheet,.cvmeasure .sheet-in{height:auto!important;overflow:visible!important;flex:none!important}
+
+/* ===== second pass ===== */
+/* header: plain word controls, the progress figure stays off the phone */
+.pct{display:none}
+.tlink{min-height:44px;display:inline-flex;align-items:center;font-size:.9375rem}
+.ctl{gap:14px}
+.ctl .tlink[data-go=contact]{display:none}   /* Contact lives in the bottom bar */
+
+/* the opening */
+#about{justify-content:center;gap:10px}
+.role{font-size:.75rem;letter-spacing:.05em;max-width:none}
+.name{justify-items:start;width:100%}
+.nrow{justify-content:flex-start;gap:12px}
+.n1,.n2{font-size:clamp(2.3rem,13vw,3.6rem);letter-spacing:-.035em}
+[lang=ar] .n1,[lang=ar] .n2{font-size:clamp(2.1rem,11.5vw,3.2rem)}
+.portrait{width:clamp(62px,19vw,86px);height:clamp(84px,26vw,118px)}
+.spark{width:16px;height:16px}
+
+/* the tool field */
+#tools{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px var(--m-pad)}
+.cloudwrap{width:100%;min-height:clamp(140px,22vh,210px)}
+.tools .cloud{inset:-6vh -12vw}
+.cloudh{font-size:clamp(1.9rem,10vw,2.8rem);text-align:start;padding:0}
+.toolsub{font-size:.875rem;max-width:none}
+.cloudlist{justify-content:flex-start;gap:6px 7px;width:100%}
+.tl{font-size:.75rem;padding:.42em .72em}
+
+/* the degree */
+.certlead .certdx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:4px}
+
+/* the clipboard */
+.slide.contact .board{padding:24px 10px 16px;border-radius:14px}
+.cvp>.board{flex:1;min-height:0;display:flex;flex-direction:column}
+.cvp>.board .sheet{flex:1;min-height:0;display:flex;flex-direction:column}
+.cvp>.board .sheet .sheet-in{flex:1;min-height:0;overflow:hidden}
+.cvlead{justify-content:flex-start}
+.cvlead .board{flex:0 1 auto}
+.cvlead .sheet .sheet-in{overflow:visible}
+.pen{width:clamp(118px,38vw,160px);inset-block-end:-13px;inset-inline-end:10px}
+.clip{width:92px;height:26px}
+.clip-jaw{inset-block-start:18px}
+.cvticks li{font-size:1rem;padding-inline-start:23px}
+.cvtoggle{margin-block-start:12px}
+.cvtoggle .btn{width:100%;min-height:48px;justify-content:center;text-align:center}
+
+/* the DX card */
+.dxview{max-width:94vw}
+.dxcard{border-radius:20px;padding:20px 18px;max-height:82vh}
+.dx-close{inset-block-start:-12px;inset-inline-end:-6px;width:42px;height:42px}
+
+@media (max-height:780px){
+  .n1,.n2{font-size:clamp(2rem,11vw,2.9rem)}
+  .portrait{width:clamp(54px,16vw,72px);height:clamp(72px,22vw,98px)}
+  .cloudwrap{min-height:120px}
+  .cloudh{font-size:1.7rem}
+  .cvticks li{font-size:.9375rem}
+}

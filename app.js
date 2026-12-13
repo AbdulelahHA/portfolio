@@ -44,15 +44,26 @@ const PROJECTS=[
   {"id":"maal","color":"violet","white":true,"tag":"Ma'al","tagAr":"مآل","stack":["Python","pandas","scikit-learn","Isolation Forest","DuckDB","FastAPI","Next.js","React","TypeScript","Tailwind CSS"],"demo":true,"thumb":"","date":"","video":"","links":[]},
   {"id":"plm","color":"coral","tag":"IS454","tagAr":"IS454","stack":[],"thumb":"","date":"","video":"","links":[]},
   {"id":"afc","color":"mint","tag":"AFC2027","tagAr":"AFC2027","stack":["JavaScript (ES modules)","CSS","GitHub Pages","GitHub Actions","Node test runner","Cloudflare Workers","Web Push","VAPID"],"thumb":"media/afc2027.png","date":"","video":"","links":[{"label":"Live site","ar":"الموقع المباشر","href":"https://abdulelahha.github.io/AFC2027"}]},
-  {"id":"wc","color":"sky","tag":"WC26","tagAr":"WC26","stack":["JavaScript (ES modules)","CSS","GitHub Pages","GitHub Actions","Node test runner","Cloudflare Workers"],"thumb":"","date":"","video":"","links":[{"label":"Live site","ar":"الموقع المباشر","href":"https://abdulelahha.github.io/WC26"}]}
+  {"id":"wc","color":"sky","tag":"WC26","tagAr":"WC26","stack":["JavaScript (ES modules)","CSS","GitHub Pages","GitHub Actions","Node test runner","Cloudflare Workers"],"thumb":"","date":"","video":"","links":[{"label":"Live site","ar":"الموقع المباشر","href":"https://abdulelahha.github.io/WC26"}]},
+  {"id":"cem","color":"mango","tag":"Campus Events","tagAr":"فعاليات الجامعة","stack":["Node.js","Express 5","Supabase (PostgreSQL)","SQL","HTML","CSS","JavaScript"],"thumb":"","date":"","video":"","links":[]}
 ];
 
 const T={
  en:{name:"Abdulelah Alsalamah",contactnav:"Contact",coop:"Looking for co-op opportunities in Business Analysis, Product Management and Project Management.",cooptop:"Open to co-op: Business Analysis · Product Management · Project Management",cvh:"CV",cvhint:"Tap a project or a certificate to open it.",cvdl:"Download PDF",nav_about:"About",nav_certs:"Certificates",nav_projects:"Projects",nav_contact:"Contact",ask:"Who is Abdulelah?",headline:"Senior Software Engineering Student Specializing in Digital transformation.",
   about:"I build software, and I work out what a business needs from it.",
-  status:"Software Engineering at Prince Sultan University (PSU)",statuss:"Digital Transformation track, Riyadh",club:"Member, Software Engineering Club (PSU), Sep 2024 to Dec 2026",ilabel:"Fields I'm interested in",f1:"Business analysis",f2:"Product",f3:"Project management",swipe:"Scroll or swipe up",
+  status:"Software Engineering at Prince Sultan University (PSU)",statuss:"Digital Transformation track, Riyadh",club:"Member, Software Engineering Club (PSU), Sep 2024 to Dec 2026",ilabel:"Fields I'm interested in",f1:"Business analysis",f2:"Product",f3:"Project management",swipe:"Scroll down",
   nav_intro:"About",nav_tools:"About",nav_colophon:"Contact",nav_more:"Projects",
   n_projects:"projects",n_certs:"certificates",cvtop:"My CV",
+  fname:"Abdulelah",lname:"Alsalamah",photoalt:"Abdulelah Alsalamah",
+  degh:"Degree",dxh:"Digital Transformation",dxab:"DX",dxmore:"What is DX?",
+  dx1:"Digital transformation is the work of changing how an organisation runs, using technology as the means rather than the point. It starts with the business: what the work actually is, where it loses time or information, and which decisions are made without the evidence to make them well. The software comes after that.",
+  dx2:"Why I chose the track",
+  dx3:"Because the part I enjoy is the part before the code: sitting with the problem until the gap is clear, then building the smallest thing that closes it. The track puts process modelling, requirements and systems analysis next to the engineering, which is the pairing I want to work in.",
+  dx4:"Where it shows up here",
+  dx5:"Both of these came out of the track:",
+  dxclose:"Close",
+  cvbrief:"The short version",cvexpand:"Read the whole CV",cvcollapse:"Fold it back up",
+  cvtick:["Software Engineering at PSU, Digital Transformation track","Five projects, business side and tech side","15 certificates in AI, cloud, web and business","Looking for a co-op in BA, PM or project management"],
   toolsh:"What I build with",toolsub:"Every tool here is one I used on a project or a course below. The colour says which project.",
   eduh:"Education",eduwhere:"Prince Sultan University, Riyadh",edudeg:"Bachelor's, Software Engineering (Digital Transformation)",edudates:"Jan 2024 - expected July 2027",
   endline:"Thanks for reading. Built by hand in plain HTML, CSS and JavaScript, no framework.",
@@ -97,15 +108,34 @@ const T={
   tv_wc:[["Stack","The same as AFC2027: zero-dependency vanilla JavaScript (ES modules), plain CSS, GitHub Pages, no build step, and the Node test runner."],["Data","Two Cloudflare Workers act as an API-key proxy. The knockout bracket is computed and tested against FIFA's published Round of 32. It has its own match clock and a clean-sheets stat no source offered."]],
   bvs_wc:["The gap: a site that dies with its feed","Version 1 was 5,000 lines in one file","No source offered clean sheets","The idea: archive it, make the engine reusable"],
   tvs_wc:["5,000 lines -> 270 + 7 css files","~20 es modules, no build","2 workers = api-key proxy","bracket tested vs FIFA's R32","own match clock"],
+  cem_t:"Campus event management platform",
+  cem_w:"One record for a university event, from the moment it is announced to the feedback after it ends: who registered, who actually turned up, and what they thought.",
+  cem_who:"The staff and students who run events at the university, and the students who attend them.",
+  cem_more:"A university course project, Aug 2025 to Jun 2026. Designed, documented and deployed as a team, one person per feature. I designed the data model and wrote the API and the pages for my feature.",
+  cem_mine:["Designed the data model with the team","Wrote one feature end to end: database tables, API routes and pages","Documented the queries and deployed the app"],
+  bv_cem:[["The gap","A university runs events across clubs, colleges and departments, and each one is organised on its own: a form here, a chat group there, a sign-in sheet on the day. Nothing joins up, so nobody can say who registered, who turned up, and what they thought of it."],["Who feels it","The organiser, who chases attendance by hand and has no record once the term ends, and the student, who signs up in one place and checks in somewhere else."],["Why what exists falls short","General event tools are built for ticketed public events with a clear seller and buyer. On a campus the same person is a student at one event and the organiser of the next, the people are already in the university's own records, and the history has to outlast the semester."],["The idea","Treat an event as one record rather than three disconnected lists: registration, check-in and feedback hang off the same event and the same person. Then the questions worth asking answer themselves, and the record survives the term."]],
+  tv_cem:[["Stack","Node with Express 5, a Supabase PostgreSQL database, and plain HTML, CSS and JavaScript pages served as static files. No build step."],["Data model","Eight tables: User with student, faculty and admin as subtypes, then Event, registration, attendance and feedback. Roles are separate tables rather than a column, so each role carries only its own fields."],["The API","Five routers, one per feature, ten queries each: five plain reads and writes, and five that answer a real question — attendance rate per event, who registered but never came, most attended events, average rating per event, events running out of room."],["Decisions","The database's relationship cache was not set up, so joins are done in the API: fetch both sides, merge by id. Check-in refuses a second record for the same registration, and inserts work out the next event id instead of relying on the database."]],
+  bvs_cem:["The gap: every event organised on its own","No record of who actually turned up","The idea: one record, not three lists","Registration, check-in and feedback joined"],
+  tvs_cem:["express 5 + supabase (postgres)","8 tables, user -> student/faculty/admin","5 routers x 10 queries","joins merged in the api layer","no duplicate check-in"],
   tab_brief:"The project",tab_views:"Business and tech",tab_biz:"Business view",tab_tech:"Tech view",tab_mine:"What I did",tab_lens:"Try the lenses",tab_video:"Watch",nextbtn:"Next",
   what:"What it is",who:"Who it's for",more:"More",soon:"Video coming soon",
   lens_a:"Anomaly lens",lens_f:"Forecast lens",lens_ca:"Two months stand out from the usual pattern.",lens_cf:"The next six months, with the range widening further out.",sample:"Sample data for illustration, not real client numbers.",unusual:"Unusual",forecast:"Forecast",
-  certh:"Certificates",certsub:"Courses and learning paths I have completed. Click a frame to read the certificate.",certverify:"Verify",certfull:"Full size",certall:"All",certpg:"Page",certview:"View certificate",certclose:"Close",certprev:"Previous",certnext:"Next",certadd:"Add a certificate",contacth:"Contact",availline:"Available for co-op: [dates]",c_email:"Email",c_phone:"Phone",c_wa:"WhatsApp",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"CV",c_cvv:"Download my CV",unset:"Not added yet",dark:"Dark",light:"Light",other:"العربية"},
+  certh:"Certificates",certsub:"Courses and learning paths I have completed. Click a frame to read the certificate.",certverify:"Verify",certfull:"Full size",certall:"All",certpg:"Page",certview:"View certificate",certclose:"Close",certprev:"Previous",certnext:"Next",certadd:"Add a certificate",contacth:"Contact",availline:"Available for co-op: [dates]",c_email:"Email",c_phone:"Phone",c_wa:"WhatsApp",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"CV",c_cvv:"Download my CV",unset:"Not added yet",dark:"Dark",light:"Light",other:"عربي"},
  ar:{name:"عبدالإله السلامة",contactnav:"تواصل",coop:"أدوّر فرصة تدريب تعاوني (Co-op) في تحليل الأعمال وإدارة المنتجات وإدارة المشاريع.",cooptop:"أدوّر فرصة تدريب تعاوني: تحليل الأعمال · إدارة المنتجات · إدارة المشاريع",cvh:"السيرة الذاتية",cvhint:"اضغط على مشروع أو شهادة عشان تفتحها.",cvdl:"حمّل ملف PDF",nav_about:"نبذة",nav_certs:"الشهادات",nav_projects:"المشاريع",nav_contact:"تواصل",ask:"منهو عبدالإله؟",headline:"طالب هندسة برمجيات في سنته الأخيرة، متخصص في التحول الرقمي.",
   about:"أبني البرامج، وأعرف وش تحتاج الأعمال منها.",
-  status:"أدرس هندسة البرمجيات في جامعة الأمير سلطان (PSU)",statuss:"مسار التحول الرقمي · الرياض",club:"عضو في نادي هندسة البرمجيات بالجامعة، من سبتمبر 2024 إلى ديسمبر 2026",ilabel:"المجالات اللي تهمني",f1:"تحليل الأعمال",f2:"المنتجات",f3:"إدارة المشاريع",swipe:"مرّر أو اسحب لفوق",
+  status:"أدرس هندسة البرمجيات في جامعة الأمير سلطان (PSU)",statuss:"مسار التحول الرقمي · الرياض",club:"عضو في نادي هندسة البرمجيات بالجامعة، من سبتمبر 2024 إلى ديسمبر 2026",ilabel:"المجالات اللي تهمني",f1:"تحليل الأعمال",f2:"المنتجات",f3:"إدارة المشاريع",swipe:"مرّر لتحت",
   nav_intro:"نبذة",nav_tools:"نبذة",nav_colophon:"تواصل",nav_more:"المشاريع",
   n_projects:"مشاريع",n_certs:"شهادة",cvtop:"سيرتي الذاتية",
+  fname:"عبدالإله",lname:"السلامة",photoalt:"عبدالإله السلامة",
+  degh:"الدرجة",dxh:"التحول الرقمي",dxab:"DX",dxmore:"وش يعني التحول الرقمي؟",
+  dx1:"التحول الرقمي هو تغيير طريقة شغل المنشأة، والتقنية فيه وسيلة مو هدف. يبدأ من الأعمال نفسها: وش هو الشغل فعلاً، ووين يضيع الوقت أو المعلومة، وأي قرار ينتخذ بدون أدلة تكفي. والبرمجة تجي بعد هذا كله.",
+  dx2:"ليش اخترت هذا المسار",
+  dx3:"لأن الجزء اللي أستمتع فيه هو اللي قبل الكود: أقعد مع المشكلة إلى أن تتضح الفجوة، وبعدين أبني أصغر شي يسدها. والمسار يحط نمذجة العمليات وتحليل المتطلبات وتحليل الأنظمة جنب الهندسة، وهذا بالضبط الجمع اللي أبي أشتغل فيه.",
+  dx4:"وين يبان في الموقع",
+  dx5:"هذين المشروعين طلعوا من المسار:",
+  dxclose:"إغلاق",
+  cvbrief:"النسخة المختصرة",cvexpand:"اقرأ السيرة كاملة",cvcollapse:"اطوِها",
+  cvtick:["هندسة برمجيات في جامعة الأمير سلطان، مسار التحول الرقمي","خمسة مشاريع، بمنظور الأعمال والمنظور التقني","15 شهادة في الذكاء الاصطناعي والسحابة والويب والأعمال","أدوّر تدريب تعاوني في تحليل الأعمال أو المنتجات أو المشاريع"],
   toolsh:"وش أبني فيه",toolsub:"كل أداة هنا استخدمتها في مشروع أو دورة تحت. واللون يقول في أي مشروع.",
   eduh:"الدراسة",eduwhere:"جامعة الأمير سلطان، الرياض",edudeg:"بكالوريوس هندسة البرمجيات، مسار التحول الرقمي",edudates:"يناير 2024 - التخرج المتوقع يوليو 2027",
   endline:"شكراً لقراءتك. الموقع مكتوب بيدي بـ HTML وCSS وJavaScript عادية، بدون أي إطار عمل.",
@@ -146,6 +176,14 @@ const T={
   bv_wc:[["الفجوة","موقع النتائج المباشرة ما يفيد إلا طول ما مصدره شغّال. نسختي الأولى كانت ملف واحد بخمسة آلاف سطر كتبته على الهواء، يربط البيانات باسم الفريق، وكان مصدره بيختفي بعد البطولة."],["منهو المتأثر","مشجعو الكرة اللي يتابعون كأس العالم 2026، وجرّبته مع خبير كرة وواحد ما يتابع الكرة وواحد مو تقني."],["ليش الموجود ما يكفي","مصادر البيانات ما تعطي كل اللي يبيه المشجع، مثلاً ما فيه مصدر يوفر إحصائية «الشباك النظيفة»."],["الفكرة","أعيد بناءه كموقع موثّق، فيه ساعة مباراة خاصة فيه، وأؤرشف البطولة اللي انتهت عشان يظل الموقع شغّال، وأخلي المحرك قابل لإعادة الاستخدام. ومن هذا المحرك طلع AFC2027."]],
   tv_wc:[["الأدوات","نفس AFC2027: JavaScript خالصة بدون مكتبات (وحدات ES) وCSS عادية وGitHub Pages، بدون خطوة بناء، ومشغّل اختبار Node."],["البيانات","Cloudflare Workers اثنان يشتغلون وسيط بمفتاح API. جدول الأدوار الإقصائية نحسبه ونختبره مقابل دور الـ32 اللي نشره FIFA. وفيه ساعة مباراة خاصة وإحصائية الشباك النظيفة اللي ما يوفرها أي مصدر."]],
   bvs_wc:["الفجوة: موقع يموت مع مصدره","النسخة 1: خمسة آلاف سطر في ملف","ما فيه مصدر يوفر الشباك النظيفة","الفكرة: أرشفة البطولة ومحرك يعاد استخدامه"],
+  cem_t:"منصة إدارة فعاليات الجامعة",
+  cem_w:"سجل واحد لفعالية الجامعة، من لحظة الإعلان عنها إلى آراء الحاضرين بعد ما تخلص: منهو سجّل، ومنهو حضر فعلاً، ووش رأيهم فيها.",
+  cem_who:"الموظفين والطلاب اللي ينظمون فعاليات في الجامعة، والطلاب اللي يحضرونها.",
+  cem_more:"مشروع مادة جامعية، من أغسطس 2025 إلى يونيو 2026. صمّمناه ووثّقناه ونشرناه كفريق، كل واحد مسؤول عن ميزة. أنا صمّمت نموذج البيانات مع الفريق وكتبت الواجهة البرمجية والصفحات الخاصة بميزتي.",
+  cem_mine:["صمّمت نموذج البيانات مع الفريق","كتبت ميزة كاملة من البداية للنهاية: جداول وواجهة برمجية وصفحات","وثّقت الاستعلامات ونشرت التطبيق"],
+  bv_cem:[["الفجوة","الجامعة تسوي فعاليات في الأندية والكليات والأقسام، وكل وحدة تتنظم لحالها: نموذج تسجيل هنا، وقروب هناك، وكشف حضور ورقي يوم الفعالية. ما فيه شي يربطهم، فما أحد يقدر يقول منهو سجّل، ومنهو حضر، ووش كان رأيهم."],["منهو المتأثر","المنظّم، اللي يلاحق الحضور بيده وما يبقى عنده سجل بعد ما ينتهي الفصل، والطالب، اللي يسجّل في مكان ويسجّل حضوره في مكان ثاني."],["ليش الموجود ما يكفي","أدوات الفعاليات الجاهزة مبنية للفعاليات المدفوعة اللي فيها بائع ومشتري. في الجامعة نفس الشخص طالب في فعالية ومنظّم في الثانية، والناس أصلاً مسجلين في أنظمة الجامعة، والسجل لازم يعيش أطول من الفصل الدراسي."],["الفكرة","نتعامل مع الفعالية كسجل واحد بدل ثلاث قوائم متفرقة: التسجيل والحضور والتقييم كلها معلّقة على نفس الفعالية ونفس الشخص. وبكذا الأسئلة اللي تستاهل تنسأل تجاوب نفسها، والسجل يبقى بعد الفصل."]],
+  tv_cem:[["الأدوات","Node مع Express 5، وقاعدة بيانات Supabase PostgreSQL، وصفحات HTML وCSS وJavaScript عادية تُقدَّم كملفات ثابتة. بدون خطوة بناء."],["نموذج البيانات","ثمانية جداول: User وتحته student وfaculty وadmin، وبعدها Event وregistration وattendance وfeedback. خلّينا الأدوار جداول مستقلة بدل عمود واحد، عشان كل دور يحمل حقوله هو بس."],["الواجهة البرمجية","خمسة راوترات، واحد لكل ميزة، وعشرة استعلامات لكل واحد: خمسة قراءة وكتابة عادية، وخمسة تجاوب على سؤال حقيقي — نسبة الحضور لكل فعالية، ومنهو سجّل وما حضر، وأكثر الفعاليات حضوراً، ومتوسط التقييم، والفعاليات اللي قربت تمتلئ."],["القرارات","ذاكرة العلاقات في قاعدة البيانات ما كانت مهيأة، فسوّينا الربط في الواجهة البرمجية: نجيب الطرفين وندمجهم بالمعرّف. وتسجيل الحضور يرفض سجل ثاني لنفس التسجيل، والإضافة تحسب رقم الفعالية الجديد بنفسها بدل ما تعتمد على قاعدة البيانات."]],
+  bvs_cem:["الفجوة: كل فعالية تتنظم لحالها","ما فيه سجل لمنهو حضر فعلاً","الفكرة: سجل واحد بدل ثلاث قوائم","التسجيل والحضور والتقييم مربوطين"],
   tab_brief:"عن المشروع",tab_views:"الأعمال والتقنية",tab_biz:"منظور الأعمال",tab_tech:"المنظور التقني",tab_mine:"وش سويت",tab_lens:"جرّب العدسات",tab_video:"شاهد",nextbtn:"التالي",
   what:"وش هو",who:"لمن هو",more:"تفاصيل أكثر",soon:"الفيديو قريباً",
   lens_a:"عدسة الشذوذ",lens_f:"عدسة التنبؤ",lens_ca:"شهران طلعوا عن النمط المعتاد.",lens_cf:"توقعات الأشهر الستة الجاية، وكل ما بعدنا اتسع النطاق.",sample:"بيانات تجريبية للتوضيح، مو أرقام عملاء حقيقيين.",unusual:"غير معتاد",forecast:"توقّع",
@@ -155,12 +193,27 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],roo
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let lang="en";const t=k=>T[lang][k];
 
-/* ---------- hero question ---------- */
+/* ---------- hero: the name is the page's opening image. The portrait sits inside the lockup,
+   the way a photograph is set into a masthead; drop a picture at media/me.jpg and it appears. ---------- */
+const PHOTO="media/me.jpg";
+const SPARK='<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.6 4.8 11 11.4 12-6.6.9-10.8 5.3-11.4 12-.6-6.7-4.8-11.1-11.4-12C7.2 11 11.4 6.6 12 0z"/></svg>';
 function renderAsk(){
-  const n=t("ask"),h=$("#ask");
-  if(lang==="ar"){h.className="whole";h.textContent=n;h.removeAttribute("aria-label");return}
-  h.className="";h.setAttribute("aria-label",n);let i=0;
-  h.innerHTML=n.split(" ").map(w=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="l" style="--i:${i++}">${c}</span>`).join("")}</span>`).join(" ");
+  const h=$("#ask");
+  /* Arabic letters join up, so splitting them into one span each would break the words:
+     the Arabic name rises as a whole, the Latin one letter by letter. */
+  const letters=lang==="ar"
+    ? w=>`<span class="l whole" style="--i:0">${w}</span>`
+    : w=>{let i=0;return [...w].map(c=>`<span class="l" style="--i:${i++}">${c}</span>`).join("")};
+  h.className="name";
+  h.setAttribute("aria-label",t("fname")+" "+t("lname"));
+  h.innerHTML=
+    `<span class="nrow" aria-hidden="true"><span class="n1">${letters(t("fname"))}</span>`
+    +`<span class="portrait" id="portrait"><img src="${PHOTO}" alt="${t("photoalt")}" loading="eager" decoding="async"><span class="pslot" aria-hidden="true">A</span></span></span>`
+    +`<span class="nrow n2row" aria-hidden="true"><span class="n2">${letters(t("lname"))}</span>${SPARK}</span>`;
+  /* no picture dropped in yet: the frame keeps its shape and shows the initial */
+  const img=h.querySelector(".portrait img");
+  img.addEventListener("error",()=>h.querySelector(".portrait").classList.add("empty"),{once:true});
+  if(img.complete&&img.naturalWidth===0)h.querySelector(".portrait").classList.add("empty");
 }
 function renderMag(){
   const box=$("#mag"),L=T[lang];
@@ -202,27 +255,63 @@ function renderCounts(){
 }
 /* the statement page: the one line about the work, then where I study and the magnets */
 function renderIntro(){$("#intro-h").textContent=t("about")}
-/* what I build with: every tool from the projects below, tinted with the project it belongs to */
-function renderCloud(){
-  const box=$("#cloud");if(!box)return;
+/* what I build with: a dense field of tool names, set at many sizes and slight angles and faded out at the
+   edges, with the heading reading straight through the middle of it. The list under it is the usable copy:
+   every tool, tinted with the project it came from, and clicking one opens that project. */
+function toolList(){
   const seen=new Map();
   PROJECTS.forEach(p=>p.stack.forEach(s=>{const k=s.trim();if(!seen.has(k))seen.set(k,[]);seen.get(k).push(p)}));
   CVDOC.skills.filter(s=>/^(SQL|Java|JavaScript|Python|Git and GitHub|UML Modeling)$/.test(s))
     .forEach(s=>{if(!seen.has(s))seen.set(s,[])});
-  const items=[...seen.entries()];
-  box.innerHTML=items.map(([name,ps],i)=>{
-    const p=ps[0],c=p?`--c:var(--${p.color})`:"--c:var(--n400)";
-    const w=p&&p.white?" w":"",sz=[1,.86,1.12,.94,1.04,.9][i%6];
-    return `<button type="button" class="tl${w}${p?"":" plain"}" style="${c};--sz:${sz}"${p?` data-deep="${p.id}" title="${ptag(p)}"`:" disabled"}>${name}${ps.length>1?`<i aria-hidden="true">${ps.length}</i>`:""}</button>`;
-  }).join("");
-  box.onclick=e=>{const b=e.target.closest("[data-deep]");if(b)openDeep(b.dataset.deep)};
+  return [...seen.entries()];
 }
-/* certificates page: it opens on where I study, and the count of certificates is the number beside it */
+function renderCloud(){
+  const box=$("#cloud"),list=$("#cloudlist");if(!box||!list)return;
+  const items=toolList();
+  /* the field: three passes over the tools so it reads as a crowd, not a list */
+  const field=[];
+  for(let pass=0;pass<3;pass++)items.forEach(([name],i)=>field.push([name,i+pass*items.length]));
+  box.innerHTML=field.map(([name,k])=>{
+    const sz=(.62+rnd(k*7+3)*1.5).toFixed(2),rot=((rnd(k*11+5)-.5)*9).toFixed(1),op=(.22+rnd(k*5+9)*.5).toFixed(2);
+    return `<span class="tw" style="--sz:${sz};--rot:${rot}deg;--op:${op}">${name}</span>`;
+  }).join("");
+  list.innerHTML=items.map(([name,ps])=>{
+    const p=ps[0],c=p?`--c:var(--${p.color})`:"--c:var(--n400)",w=p&&p.white?" w":"";
+    return `<li><button type="button" class="tl${w}${p?"":" plain"}" style="${c}"${p?` data-deep="${p.id}" title="${ptag(p)}"`:" disabled"}>${name}${ps.length>1?`<i aria-hidden="true">${ps.length}</i>`:""}</button></li>`;
+  }).join("");
+  list.onclick=e=>{const b=e.target.closest("[data-deep]");if(b)openDeep(b.dataset.deep)};
+}
+/* certificates page: the degree leads, the certificates follow. DX under the degree opens the card
+   that says what the track is and why it is the one I picked. */
 function renderEdu(){
   const b=$("#edu");if(!b)return;
-  b.innerHTML=`<div class="edul"><h2 id="certs-h">${t("eduh")}</h2><b>${t("edudeg")}</b><span>${t("eduwhere")} · ${t("edudates")}</span></div>
+  b.innerHTML=`<div class="edul">
+      <span class="eduk">${t("degh")}</span>
+      <h2 id="certs-h">${t("edudeg")}</h2>
+      <p class="edudx"><button type="button" class="dxchip" id="dxopen" aria-haspopup="dialog">${t("dxab")}<i aria-hidden="true">?</i></button><span>${t("eduwhere")} · ${t("edudates")}</span></p>
+    </div>
     <p class="edun"><b>${CERTS.length}</b><span>${t("n_certs")}</span></p>`;
+  $("#dxopen").onclick=openDX;
 }
+/* the DX card */
+const dxdlg=$("#dxview");
+function renderDX(){
+  const c=$("#dxcard");if(!c)return;
+  const mine=PROJECTS.filter(p=>p.id==="plm"||p.id==="cem");
+  c.innerHTML=`<p class="dxk">${t("dxab")}</p>
+    <h3 id="dx-h">${t("dxh")}</h3>
+    <p>${t("dx1")}</p>
+    <h4>${t("dx2")}</h4>
+    <p>${t("dx3")}</p>
+    <h4>${t("dx4")}</h4>
+    <p class="dxsub">${t("dx5")}</p>
+    <ul class="dxlinks">${mine.map(p=>`<li><button type="button" data-deep="${p.id}" style="--c:var(--${p.color})"><b>${t(p.id+"_t")}</b><span>${ptag(p)}</span></button></li>`).join("")}</ul>`;
+  c.querySelectorAll("[data-deep]").forEach(b=>b.onclick=()=>{closeDX();openDeep(b.dataset.deep)});
+}
+function openDX(){renderDX();dxdlg.showModal()}
+function closeDX(){if(dxdlg.open)dxdlg.close()}
+$("#dxclose").onclick=closeDX;
+dxdlg.addEventListener("click",e=>{if(e.target===dxdlg)closeDX()});
 /* the last page: how the site was made, and the way back up */
 function renderEnd(){
   const b=$("#endmeta");if(!b)return;
@@ -441,6 +530,7 @@ const CVDOC={name:"Abdulelah Alsalamah",title:"Senior Software Engineering Stude
  projects:[{t:"Ma'al – SME Financial Health Platform",open:"maal",dates:"09/2026 – Present",text:"Senior capstone. A Sharia-compliant platform that turns a Saudi SME's bank transactions into a credit decision, a cash-flow forecast, unusual-transaction flags, and a Zakat calculation."},
   {t:"Campus Event Management",dates:"08/2025 – 06/2026",text:"Designed, documented, and deployed a centralized platform and database for managing university events, covering event creation, registration, attendance tracking, and feedback collection."},
   {t:"Technology and Digital Transformation Assessment",dates:"08/2025 – 12/2025",text:"Assessed technology capabilities and the digital transformation readiness of market companies, identifying key gaps and improvement opportunities."}]};
+let cvOpen=false;   /* the CV starts folded: a short brief on the board, opened by the reader */
 function renderCV(){
   const box=$("#cv");if(!box)return;
   const D=CVDOC,C=CONTACT;
@@ -469,33 +559,74 @@ function renderCV(){
   const prj=`<section>${hd("Projects")}${D.projects.map(proj).join("")}</section>`;
   const wrap=h=>`<div class="cvbody" dir="ltr" lang="en">${h}</div>`;
   const sheet=h=>`<div class="sheet"><div class="sheet-in">${h}</div><span class="sheet-edge" aria-hidden="true"></span></div>`;
+  /* the board the paper is clipped to, and the pen lying across it */
+  const CLIP=`<span class="clip" aria-hidden="true"><i class="clip-arm"></i><i class="clip-jaw"></i></span>`;
+  const PEN=`<svg class="pen" viewBox="0 0 220 64" aria-hidden="true">
+    <path class="pen-tick" d="M34 36l16 15 34-37" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <g class="pen-body">
+      <rect x="96" y="22" width="104" height="15" rx="7.5"/>
+      <path d="M96 22l-19 7.5L96 37z" class="pen-nib"/>
+      <rect x="186" y="24.5" width="26" height="10" rx="5" class="pen-cap"/>
+      <rect x="120" y="26" width="48" height="3.4" rx="1.7" class="pen-line"/>
+    </g></svg>`;
+  const board=(inner,open)=>`<div class="board${open?" open":""}">${CLIP}${inner}${PEN}</div>`;
   if(!PH()){
-    /* desktop: one sheet of paper at the top of the contact page, written across two columns */
-    box.innerHTML=bar+sheet(wrap(top+sum+edu+sk)+wrap(exp+lng+crt+prj));
+    /* desktop: the CV sits on a clipboard. Folded it is a short brief; opened it is the whole page. */
+    const ticks=`<ul class="cvticks">${t("cvtick").map(x=>`<li>${x}</li>`).join("")}</ul>`;
+    const briefSheet=sheet(wrap(top+`<section>${hd("Summary")}<p>${D.summary}</p></section>`+ticks));
+    const fullSheet=sheet(wrap(top+sum+edu+sk)+wrap(exp+lng+crt+prj));
+    box.innerHTML=bar
+      +board(`<div class="cvfold" data-state="brief">${briefSheet}</div><div class="cvfull" hidden>${fullSheet}</div>`)
+      +`<p class="cvtoggle"><button type="button" class="btn" id="cvmore">${t("cvexpand")}</button></p>`;
+    const fold=box.querySelector(".cvfold"),full=box.querySelector(".cvfull"),bd=box.querySelector(".board"),btn=$("#cvmore");
+    btn.onclick=()=>{
+      const open=full.hidden;
+      full.hidden=!open;fold.hidden=open;
+      bd.classList.toggle("open",open);
+      btn.textContent=open?t("cvcollapse"):t("cvexpand");
+      if(open)bd.classList.remove("ticked"),requestAnimationFrame(()=>bd.classList.add("ticked"));
+    };
+    requestAnimationFrame(()=>bd.classList.add("ticked"));
   }else{
     /* phone: the same sheet, torn into pages. The tear points are measured, not guessed, so no page
        is ever cut off: the sections are laid out once, then packed into as many sheets as they need. */
     /* the projects list is the one block too tall for a page, so each project is its own block */
+    const ticks=`<ul class="cvticks">${t("cvtick").map(x=>`<li>${x}</li>`).join("")}</ul>`;
+    const briefPanel=`<div class="cvp cvlead" data-ptop="${t("cvh")} · ${t("cvbrief")}">${bar}`
+      +board(sheet(wrap(top+ticks)),true)
+      +`<p class="cvtoggle"><button type="button" class="btn" id="cvmore">${cvOpen?t("cvcollapse"):t("cvexpand")}</button></p></div>`;
+    if(!cvOpen){
+      box.innerHTML=briefPanel;
+      $("#cvmore").onclick=()=>{cvOpen=true;renderCV();fitSoon();
+        requestAnimationFrame(()=>{const p=box.querySelectorAll(".cvp")[1];if(p)p.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})})};
+      box.querySelectorAll(".board").forEach(b=>requestAnimationFrame(()=>b.classList.add("ticked")));
+      return;
+    }
     const prjs=D.projects.map((p,i)=>`<section>${i?"":hd("Projects")}${proj(p)}</section>`);
     const secs=[top,sum,edu,sk,exp,lng,crt,...prjs];
-    box.innerHTML=`<div class="cvp cvmeasure">${bar}${sheet(wrap(secs.join("")))}</div>`;
+    const page=h=>board(sheet(wrap(h)),true);
+    box.innerHTML=`<div class="cvp cvmeasure">${page(secs.join(""))}</div>`;
     const px=(el,p)=>parseFloat(getComputedStyle(el)[p])||0;
-    const inOne=box.querySelector(".sheet-in"),bodyEl=box.querySelector(".cvbody");
+    const inOne=box.querySelector(".sheet-in"),bodyEl=box.querySelector(".cvbody"),bdEl=box.querySelector(".board");
     const gap=px(bodyEl,"rowGap")||14;
     const hs=[...bodyEl.children].map(k=>k.getBoundingClientRect().height);
     const cvp=box.querySelector(".cvp");
-    const chrome=px(inOne,"paddingTop")+px(inOne,"paddingBottom")+px(cvp,"paddingTop")+px(cvp,"paddingBottom")+34;
+    const chrome=px(inOne,"paddingTop")+px(inOne,"paddingBottom")+px(cvp,"paddingTop")+px(cvp,"paddingBottom")
+      +px(bdEl,"paddingTop")+px(bdEl,"paddingBottom")+34;
     const full=($("#about")||{getBoundingClientRect:()=>({height:innerHeight-120})}).getBoundingClientRect().height;
-    const barH=box.querySelector(".cvbar").getBoundingClientRect().height+12;
-    const room=Math.max(200,full-chrome);
-    const parts=[];let cur=[],h=0,cap=room-barH;      /* the first page also carries the heading */
+    const room=Math.max(200,full-chrome);             /* the brief has its own panel, so every page here is all sheet */
+    const parts=[];let cur=[],h=0;const cap=room;
     hs.forEach((sh,i)=>{
       const need=sh+(cur.length?gap:0);
-      if(cur.length&&h+need>cap){parts.push(cur);cur=[];h=0;cap=room}
+      if(cur.length&&h+need>cap){parts.push(cur);cur=[];h=0}
       cur.push(secs[i]);h+=cur.length>1?need:sh;
     });
     if(cur.length)parts.push(cur);
-    box.innerHTML=parts.map((p,i)=>`<div class="cvp" data-ptop="${t("cvh")} · ${i+1}/${parts.length}">${i?"":bar}${sheet(wrap(p.join("")))}</div>`).join("");
+    box.innerHTML=briefPanel
+      +parts.map((p,i)=>`<div class="cvp" data-ptop="${t("cvh")} · ${i+1}/${parts.length}">${page(p.join(""))}</div>`).join("");
+    $("#cvmore").onclick=()=>{cvOpen=false;renderCV();fitSoon();
+      requestAnimationFrame(()=>{const p=box.querySelector(".cvp");if(p)p.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})})};
+    box.querySelectorAll(".board").forEach(b=>requestAnimationFrame(()=>b.classList.add("ticked")));
   }
   box.onclick=e=>{
     const b=e.target.closest("[data-cert]");if(b){openCert(+b.dataset.cert,b);return}

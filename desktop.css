@@ -147,3 +147,54 @@ html{scroll-snap-type:y mandatory}
 /* the two views are the point of the page, so when they are open the stage takes the width */
 .slide.proj:has(.panel[id$="-views"]:not([hidden])){grid-template-columns:minmax(0,.52fr) minmax(0,1.48fr);gap:clamp(20px,3vw,44px)}
 .slide.proj:has(.panel[id$="-views"]:not([hidden])) h2{font-size:clamp(1.6rem,2.8vw,2.3rem)}
+
+/* ===== second pass ===== */
+/* the opening */
+.hero{padding-block:76px 56px}
+.cloudwrap{min-height:clamp(220px,34vh,340px)}
+
+/* the tool field fills the page behind its heading */
+.tools{grid-template-rows:none;padding-block:76px 34px}
+.tools .cloudwrap{width:min(100%,1240px)}
+.tools .cloud{inset:-13vh -4vw}
+.tools .cloudwrap{min-height:clamp(230px,32vh,330px)}
+
+/* the degree block */
+.slide.certs{padding-block:80px 54px;gap:2px}
+.eduhead{align-items:flex-start}
+
+/* contact: the board carries the CV, the ways to reach me sit under it */
+.slide.contact .cvdoc{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;gap:0;min-height:0;width:min(100%,1180px);margin-inline:auto;background:none;border:0;border-radius:0;padding:0}
+.slide.contact .board{min-height:0;display:grid;padding:clamp(30px,4vh,46px) clamp(18px,2.4vw,30px) clamp(20px,2.6vh,30px)}
+.slide.contact .cvfold,.slide.contact .cvfull{min-height:0;display:grid}
+.slide.contact .cvfold[hidden],.slide.contact .cvfull[hidden]{display:none}
+.slide.contact .sheet{min-height:0;overflow:hidden}
+.slide.contact .cvfold .sheet-in{overflow:hidden;display:block;height:auto}
+.slide.contact .cvfold .sheet{height:auto;align-self:center;width:min(100%,780px);margin-inline:auto}
+.slide.contact .board{justify-items:center}
+.slide.contact .cvbar{color:#f4f4f8}
+.slide.contact .sheet-in{height:100%;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,3vw,46px);align-content:start}
+.slide.contact .cvfold .sheet-in{grid-template-columns:minmax(0,1fr)}
+.slide.contact .cvfold .sheet-edge,.slide.contact .cvlead .sheet-edge{display:none}
+
+/* ===== project pages: one row the height of the page, so neither column can run past it ===== */
+.slide.proj{display:grid;grid-template-rows:minmax(0,1fr);align-content:stretch;align-items:stretch;padding-block:74px 30px}
+.slide.proj>.info{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;align-content:center;padding-inline-end:4px}
+.slide.proj>.info::-webkit-scrollbar{width:6px}
+.proj .stage{height:100%;max-height:100%;min-height:0;align-content:start}
+.stage>.panel{min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;align-content:start;padding-inline-end:6px}
+.slide.proj .pl-title{position:absolute;inset-block-end:16px;inset-inline-start:clamp(16px,5vw,64px);z-index:4}
+/* a short screen: the title and the views give up some size rather than push anything off the page */
+@media (max-height:820px){
+  .slide.proj h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+  .slide.proj .info{gap:11px}
+  .slide.proj .tabs button{padding:7px 14px;font-size:.875rem}
+  .views2 .brief{gap:12px}
+  .views2 .brief dd{font-size:.9rem;line-height:1.45}
+  .stage{padding:clamp(14px,2vw,22px)}
+  .brief{gap:16px}
+}
+@media (max-height:700px){
+  .slide.proj h2{font-size:clamp(1.2rem,2.2vw,1.6rem)}
+  .slide.proj .spages,.slide.proj .links{font-size:.8125rem}
+}

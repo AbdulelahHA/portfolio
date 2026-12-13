@@ -5,7 +5,7 @@
   --violet:#6c4dff;--mango:#ffb020;--mint:#1fcb8f;--coral:#ff5a5f;--sky:#2fa8ff;--lime:#b6e83a;
   --font-body:"Ubuntu",system-ui,sans-serif;--font-display:"Ubuntu",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;
 }
-[lang=ar]{--font-body:"Ubuntu","Readex Pro",system-ui,sans-serif;--font-display:"Ubuntu","Readex Pro",system-ui,sans-serif}
+[lang=ar]{--font-body:"IBM Plex Sans Arabic","Ubuntu",system-ui,sans-serif;--font-display:"IBM Plex Sans Arabic","Ubuntu",system-ui,sans-serif}
 [lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] .brand{font-weight:600}
 [data-theme=light]{--bg:var(--n0);--surface:var(--n50);--surface-2:var(--n100);--line:var(--n200);--ink:var(--n950);--muted:var(--n600);color-scheme:light}
 [data-theme=dark]{--bg:var(--n950);--surface:var(--n900);--surface-2:var(--n800);--line:var(--n700);--ink:var(--n50);--muted:var(--n400);color-scheme:dark}
@@ -39,7 +39,7 @@ ul,ol{list-style:none;padding:0}
 .tag.w{color:#fff}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--mint);flex:none;animation:ping 2.4s var(--ease-out) infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mint) 60%,transparent)}70%,100%{box-shadow:0 0 0 12px transparent}}
-.btn{font:700 1rem var(--font-body);padding:14px 26px;border-radius:14px;border:2px solid var(--ink);text-decoration:none;display:inline-block;color:var(--ink);transition:background-color .15s ease,color .15s ease}
+.btn{font:700 1rem var(--font-body);padding:14px 26px;border-radius:14px;border:2px solid var(--ink);background:transparent;cursor:pointer;text-decoration:none;display:inline-block;color:var(--ink);transition:background-color .15s ease,color .15s ease}
 .btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -663,7 +663,7 @@ html[lang=ar] :is(.sign,.tag,.dkchip,.plaque span,.plaque b,.chips li,.dkroles l
 .tl:active:not(.plain){transform:scale(.97)}
 
 /* the certificates page opens on where I study, with the count of certificates as the number beside it */
-.eduhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 28px;width:min(100%,1240px);padding-inline:clamp(12px,2vw,30px);text-align:start}
+.eduhead{position:relative;z-index:6;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 28px;width:min(100%,1240px);padding-inline:clamp(12px,2vw,30px);text-align:start}
 .edul{display:grid;gap:2px;min-width:0}
 .edul h2{font-size:clamp(1.9rem,4vw,3rem)}
 .edul b{font-weight:700;font-size:1.0625rem}
@@ -687,8 +687,7 @@ html[lang=ar] :is(.sign,.tag,.dkchip,.plaque span,.plaque b,.chips li,.dkroles l
 /* The sheet is the one loud thing on this page: warm stock, a soft tooth, a weighty shadow, and the whole
    CV written out by hand. The page around it stays quiet. Links on the sheet are the bits written in a
    second pen: tap one and the project page or the certificate opens. */
-.cvdoc{--paper:#fcfaf3;--tooth:#e9e3d4;--ink-pen:#1b3663;--pen-accent:#2f5fd0;--rest:rgba(28,24,16,.34)}
-[data-theme=dark] .cvdoc{--paper:#f3efe3;--tooth:#ddd5c2;--ink-pen:#15305c;--pen-accent:#2550b4;--rest:rgba(0,0,0,.66)}
+.cvdoc{--paper:#f6f3ea;--tooth:#e2dcca;--ink-pen:#26262c;--pen-accent:#6c4dff;--rest:rgba(0,0,0,.72);--board:#141418;--boardline:#2a2a31}
 .sheet{position:relative;isolation:isolate;background:var(--paper);border-radius:2px;
   background-image:
     repeating-linear-gradient(104deg,transparent 0 3px,color-mix(in srgb,var(--tooth) 34%,transparent) 3px 4px),
@@ -730,3 +729,134 @@ html[lang=ar] :is(.sign,.tag,.dkchip,.plaque span,.plaque b,.chips li,.dkroles l
 .cvbar{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .cvh{font-size:clamp(1.5rem,2.8vw,2rem)}
 .cvhint{color:var(--muted);font-size:.9375rem;margin:2px 0 0}
+
+/* ===== second pass: the opening, the header controls, the tool field, the degree and the clipboard ===== */
+
+/* header controls: plain words, no chips. The language one carries the accent colour. */
+.tlink{font:500 .9375rem var(--font-body);background:none;border:0;padding:4px 2px;cursor:pointer;color:var(--muted);text-decoration:none;transition:color .18s ease}
+.tlink.alt{color:var(--violet);font-weight:700}
+.tlink:active{opacity:.7}
+[lang=ar] .tlink{font-size:.9375rem}
+.ctl{gap:18px;align-items:center}
+.pct{font:500 .75rem var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:999px;border:1px solid var(--line);min-width:3.6em;text-align:center}
+
+/* ===== the opening: the name is the picture ===== */
+.hero{gap:clamp(10px,1.6vh,20px);align-content:center}
+.role{font:500 clamp(.8rem,1.15vw,1rem)/1.4 var(--font-mono);letter-spacing:.06em;text-transform:none;color:var(--muted);max-width:52ch}
+[lang=ar] .role{font-family:var(--font-body);letter-spacing:0;font-size:clamp(.85rem,1.2vw,1.0625rem)}
+.name{display:grid;justify-items:center;gap:0;margin:0}
+.nrow{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.8vw,26px);line-height:.92}
+.n1,.n2{font:400 clamp(3rem,11.5vw,10rem)/.92 var(--font-display);letter-spacing:-.045em;display:inline-block}
+[lang=ar] .n1,[lang=ar] .n2{font-weight:600;letter-spacing:0;line-height:1.08;font-size:clamp(2.6rem,10vw,8.5rem)}
+.n1{color:var(--ink)}
+.n2{color:var(--violet)}
+.name .l{display:inline-block;animation:rise .72s var(--ease-out) both;animation-delay:calc(var(--i) * 38ms)}
+.n2row{margin-block-start:clamp(-14px,-1vw,-4px)}
+.spark{width:clamp(18px,2.4vw,34px);height:clamp(18px,2.4vw,34px);fill:var(--violet);flex:none;animation:twinkle 4s var(--ease-out) infinite}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.78) rotate(22deg);opacity:.7}}
+
+/* the portrait, set into the name the way a photograph is set into a masthead */
+.portrait{position:relative;display:block;flex:none;width:clamp(74px,11vw,150px);height:clamp(104px,15.5vw,212px);border-radius:999px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);box-shadow:0 18px 34px -20px rgba(0,0,0,.5)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.portrait .pslot{display:none}
+.portrait.empty{background:linear-gradient(160deg,color-mix(in srgb,var(--violet) 22%,var(--surface-2)),var(--surface-2));border-style:dashed}
+.portrait.empty img{display:none}
+.portrait.empty .pslot{display:grid;place-items:center;width:100%;height:100%;font:400 clamp(2rem,4.4vw,3.6rem) var(--font-display);color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.hero .coop{margin-block-start:clamp(4px,1.2vh,14px)}
+.hint{font-size:.8125rem;gap:4px}
+
+/* ===== what I build with: a crowd of names, the heading reading through it ===== */
+.tools{align-content:center;gap:clamp(10px,1.8vh,22px)}
+.cloudwrap{position:relative;display:grid;place-items:center;width:min(100%,1180px);isolation:isolate}
+.cloud{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:.28em .55em;overflow:hidden;
+  -webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 32%,transparent 82%);
+  mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 32%,transparent 82%);
+  user-select:none;pointer-events:none}
+.tw{font:500 calc(.55rem + var(--sz,1) * .72rem) var(--font-mono);line-height:1.15;color:var(--ink);opacity:var(--op,.3);transform:rotate(var(--rot,0deg));white-space:nowrap}
+[lang=ar] .tw{font-family:var(--font-mono)}
+.cloudh{position:relative;z-index:2;font:400 clamp(2.4rem,7.4vw,6rem)/.95 var(--font-display);letter-spacing:-.04em;color:var(--ink);text-align:center;text-wrap:balance;padding:.2em .45em}
+/* the crowd is pushed back behind the heading so the words stay readable */
+.cloudh::before{content:"";position:absolute;inset:-28% -12%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,var(--bg) 38%,color-mix(in srgb,var(--bg) 80%,transparent) 66%,transparent 100%)}
+[lang=ar] .cloudh{font-weight:600;letter-spacing:0;line-height:1.2}
+.toolsub{color:var(--muted);max-width:54ch;position:relative;z-index:3;margin-block-start:clamp(6px,1.4vh,16px)}
+.cloudlist{display:flex;flex-wrap:wrap;gap:7px 8px;justify-content:center;width:min(100%,1080px);position:relative;z-index:2}
+.tl{--c:var(--n400);position:relative;font:500 .8125rem var(--font-mono);line-height:1.1;padding:.46em .8em;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink);cursor:pointer;transition:background-color .2s ease,transform .2s var(--ease-out)}
+.tl.plain{cursor:default;border-style:dashed;background:none;color:var(--muted)}
+.tl i{font-style:normal;font-size:.72em;margin-inline-start:.4em;padding:.1em .42em;border-radius:999px;background:var(--c);color:var(--n950)}
+.tl.w i{color:#fff}
+.tl:active:not(.plain){transform:scale(.97)}
+
+/* ===== the degree leads the certificates page ===== */
+.edul .eduk{display:block;font:500 .75rem var(--font-mono);letter-spacing:.1em;color:var(--muted);margin-bottom:2px}
+.edul h2{font-size:clamp(1.5rem,3.1vw,2.4rem);letter-spacing:-.02em;max-width:22ch}
+[lang=ar] .edul h2{letter-spacing:0}
+.edudx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-block-start:6px}
+.edudx span{color:var(--muted);font-size:.9375rem}
+.dxchip{display:inline-flex;align-items:center;gap:5px;font:700 .8125rem var(--font-mono);letter-spacing:.06em;padding:5px 11px;border-radius:999px;border:1.5px solid var(--violet);background:color-mix(in srgb,var(--violet) 14%,transparent);color:var(--ink);cursor:pointer;transition:background-color .2s ease}
+.dxchip i{font-style:normal;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--violet);color:#fff;font-size:.6875rem;font-weight:700}
+.dxchip:active{transform:scale(.97)}
+
+/* the DX card */
+.dxview{border:0;padding:0;background:transparent;max-width:min(640px,94vw);width:100%;color:var(--ink);overflow:visible;inset:0;margin:auto;max-height:90vh}
+.dxview[open]{animation:dxIn .3s var(--ease-out) both}
+@keyframes dxIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dxview[open]{animation:none}}
+.dxview::backdrop{background:color-mix(in srgb,var(--n950) 72%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.dxcard{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.4vw,38px);text-align:start;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.6);max-height:min(84vh,760px);overflow-y:auto;scrollbar-width:thin}
+.dxcard::before{content:"";position:absolute;inset-inline:0;top:0;height:5px;border-radius:24px 24px 0 0;background:linear-gradient(90deg,var(--violet),var(--sky))}
+.dxk{font:700 .75rem var(--font-mono);letter-spacing:.14em;color:var(--violet);margin-bottom:4px}
+.dxcard h3{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:10px}
+.dxcard h4{font:700 1rem var(--font-body);margin:18px 0 5px}
+.dxcard p{color:var(--muted);line-height:1.6}
+.dxcard p.dxsub{margin-bottom:10px}
+.dxlinks{display:grid;gap:8px}
+.dxlinks button{--c:var(--violet);width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;
+  font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--c);border-radius:14px;padding:11px 14px;cursor:pointer;transition:border-color .2s ease}
+.dxlinks b{font-weight:700;font-size:.9375rem}
+.dxlinks span{font:500 .75rem var(--font-mono);color:var(--muted);white-space:nowrap}
+.dx-close{position:absolute;inset-block-start:-14px;inset-inline-end:-14px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+
+/* ===== the CV on a clipboard, on a black page ===== */
+/* The contact page goes dark in both themes: the paper is the only lit thing on it. */
+.slide.contact{background:#08080a;color:#f4f4f8}
+.slide.contact .csub,.slide.contact .crow .cv,.slide.contact .cvhint{color:#9a9aa6}
+.slide.contact h2,.slide.contact .crow,.slide.contact .cvh{color:#f4f4f8}
+.slide.contact .crow{border-block-end-color:#24242b}
+.slide.contact .coop{border-color:color-mix(in srgb,var(--mint) 42%,#2a2a33);background:color-mix(in srgb,var(--mint) 14%,#141418);color:#f4f4f8}
+.slide.contact .btn{border-color:#53535f;color:#f4f4f8}
+.slide.contact .btn:active{background:#f4f4f8;color:#08080a}
+
+/* the board */
+.board{position:relative;background:var(--board);border:1px solid var(--boardline);border-radius:16px;padding:clamp(26px,3.4vh,40px) clamp(12px,1.6vw,20px) clamp(14px,2vh,22px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 70px -40px #000}
+.board::before{content:"";position:absolute;inset-inline:10px;inset-block:10px;border-radius:10px;border:1px dashed #22222a;pointer-events:none}
+/* the clip at the head of the board */
+.clip{position:absolute;inset-block-start:-11px;inset-inline-start:50%;translate:-50% 0;z-index:4;width:116px;height:30px;pointer-events:none}
+.clip-arm{position:absolute;inset:0;border-radius:8px;background:linear-gradient(180deg,#9aa0ab,#5d626d 62%,#43474f);box-shadow:0 5px 12px -4px rgba(0,0,0,.8)}
+.clip-jaw{position:absolute;inset-block-start:21px;inset-inline:16px;height:13px;border-radius:0 0 7px 7px;background:linear-gradient(180deg,#7c828d,#4a4e57)}
+/* the pen lying across the foot of the board, ticking the page off */
+.pen{position:absolute;inset-block-end:-16px;inset-inline-end:clamp(14px,4vw,54px);z-index:4;width:clamp(150px,19vw,214px);height:auto;pointer-events:none;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
+[dir=rtl] .pen{scale:-1 1}
+.pen-body rect{fill:#3b3f48}
+.pen-cap{fill:var(--violet)}
+.pen-nib{fill:#8b909b}
+.pen-line{fill:#5a5f69}
+.pen-tick{stroke:var(--violet);stroke-dasharray:72;stroke-dashoffset:72}
+.board.ticked .pen-tick{animation:penTick .72s var(--ease-out) .35s forwards}
+@keyframes penTick{to{stroke-dashoffset:0}}
+.board.ticked .pen{animation:penSlide .72s var(--ease-out) .35s both}
+@keyframes penSlide{from{translate:14px 0;rotate:3deg}to{translate:0 0;rotate:0deg}}
+@media (prefers-reduced-motion:reduce){.board.ticked .pen-tick{animation:none;stroke-dashoffset:0}.board.ticked .pen{animation:none}}
+
+/* the folded brief: the ticked lines under the summary */
+.cvticks{display:grid;gap:5px;margin-block-start:10px}
+.cvticks li{position:relative;padding-inline-start:26px;font-size:1.125rem;line-height:1.45;color:color-mix(in srgb,var(--ink-pen) 90%,transparent)}
+.cvticks li::before{content:"";position:absolute;inset-inline-start:2px;top:.42em;width:13px;height:8px;border-inline-start:2.4px solid var(--pen-accent);border-block-end:2.4px solid var(--pen-accent);rotate:-45deg;border-radius:1px}
+[dir=rtl] .cvticks li::before{inset-inline-start:2px}
+.cvtoggle{display:flex;justify-content:center;margin-block-start:clamp(14px,2.4vh,24px)}
+.cvtoggle .btn{font-size:.9375rem;padding:11px 22px}
+/* the Arabic name rises as one word, since its letters join */
+.name .l.whole{display:inline-block;white-space:nowrap}
