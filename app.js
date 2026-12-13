@@ -564,6 +564,26 @@ function fitPhone(){
 }
 let fitT=0;const fitSoon=()=>{clearTimeout(fitT);fitT=setTimeout(fitPhone,120)};
 let tier=PH()&&innerHeight<780;addEventListener("resize",()=>{const t2=PH()&&innerHeight<780;if(t2!==tier){tier=t2;if(typeof apply==="function")apply(lang)}fitSoon()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSoon);
+/* phone feed: a deliberate swipe (a flick, or a drag of about 40px) moves exactly one panel, up or down; a tiny touch does nothing */
+{
+  const panels=()=>$$(SNAPSEL).filter(e=>e.offsetHeight&&getComputedStyle(e).display!=="contents");
+  const here=list=>{let best=0,d=1e9;list.forEach((p,i)=>{const x=Math.abs(p.getBoundingClientRect().top-56);if(x<d){d=x;best=i}});return best};
+  let st=null;
+  addEventListener("touchstart",e=>{
+    if(!PH()||e.touches.length!==1||dlg.open||e.target.closest("input,select,textarea,video,[role=slider],.scrolls"))return;
+    st={x:e.touches[0].clientX,y:e.touches[0].clientY,t:performance.now(),i:here(panels())};
+  },{passive:true});
+  addEventListener("touchend",e=>{
+    if(!st)return;const s=st;st=null;
+    const t0=e.changedTouches[0],dx=t0.clientX-s.x,dy=t0.clientY-s.y,dt=Math.max(1,performance.now()-s.t);
+    if(Math.abs(dy)<40||Math.abs(dy)<Math.abs(dx)*1.3)return;           /* not a vertical swipe */
+    if(Math.abs(dy)<140&&Math.abs(dy)/dt<.12)return;                    /* a slow short drag: let it settle back */
+    setTimeout(()=>{
+      const list=panels(),want=Math.max(0,Math.min(list.length-1,s.i+(dy<0?1:-1)));
+      if(here(list)!==want)list[want].scrollIntoView({behavior:"smooth",block:"start"});
+    },70);
+  },{passive:true});
+}
 function markHere(){$$("#dots button").forEach((b,i)=>{const on=i===cur||(SLIDES[cur]&&SLIDES[cur].matches(".proj,.more")&&SLIDES[i]&&SLIDES[i].id==="projects");b.dataset.here=String(!!on)})}
 function labelDots(){$$("#dots button").forEach((b,i)=>{const h=SLIDES[i].querySelector("h1,h2");const txt=h?h.textContent:SLIDES[i].dataset.title;b.setAttribute("aria-label",txt);b.title=txt;const k=SLIDES[i].dataset.title;b.dataset.nav=T[lang]["nav_"+k]||"";b.dataset.grp=SLIDES[i].matches(".proj,.more")?"proj":""});markHere()}
 function go(i){i=Math.max(0,Math.min(SLIDES.length-1,i));SLIDES[i].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
