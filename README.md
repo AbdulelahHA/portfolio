@@ -7,7 +7,7 @@ Plain HTML, CSS and JavaScript. No build step: open index.html, or serve the fol
 - `app.js`: the content (English and Arabic) and all behaviour, shared by phone and desktop.
 - `base.css`: design tokens, colours, fonts and every component. Edit this for anything that should look the same everywhere.
 - `desktop.css`: hover effects, the page-to-page animations and the gentle snap between pages. Loaded on screens wider than 900px and wherever there is a mouse.
-- `mobile.css`: the phone layout: 44px touch targets, free scrolling, fade-only entrances, stacked project cards, the certificate viewer for phones. Loaded on screens up to 900px wide and on touch devices.
+- `mobile.css`: the phone layout, made for a phone: one column, sections as tall as their content, 16px text, 44px touch targets, a bottom bar for the four pages, certificates as a compact list, projects as a plain list of cards, free scrolling. Loaded on screens up to 900px wide and on touch devices.
 - `media/certs/`: the certificate images.
 
 The three stylesheets are loaded in that order, so `mobile.css` can override `base.css` on small screens.

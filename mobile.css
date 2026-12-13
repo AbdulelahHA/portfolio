@@ -1,51 +1,141 @@
-/* phone and touch: layout for small screens, 44px touch targets, free scrolling, fade-only entrances. Loaded on screens up to 900px wide and on touch devices. */
-@media(max-width:860px){.dkcard{min-height:0}.dksplit{grid-template-columns:1fr;height:auto}.dksplit .dkpane.biz{min-height:120px}.dkseam{display:none}.dklabels{grid-template-columns:1fr}.dklabels .dkchip.t{display:none}.dkcols{grid-template-columns:1fr}.dkwhat{max-width:none}}
-@media(max-width:860px){.proj{grid-template-columns:1fr;align-content:start}.stage{min-height:0}}
-@media(max-width:820px){.cwrap{grid-template-columns:1fr}.chead{text-align:center;justify-items:center}}
-@media(max-width:860px){.dkcard{min-height:0}}
-@media(max-width:860px){.pl-title{display:none}}
-@media(max-width:620px){.magrow{grid-template-columns:1fr}.magk{min-width:0}}
+/* PHONE AND TOUCH: a layout made for a phone, not the desktop page shrunk down.
+   Loaded on screens up to 900px wide and on touch devices (see the link tags in index.html), after base.css and desktop.css.
+   One column, sections as tall as their content, 16px body text, 44px touch targets, a thumb-reach bottom bar, free scrolling. */
+
+:root{--m-pad:20px;--m-nav:64px}
+html{scroll-snap-type:none;scroll-behavior:smooth}
+body{padding-bottom:calc(var(--m-nav) + env(safe-area-inset-bottom));font-size:1rem;line-height:1.6;-webkit-text-size-adjust:100%}
+:where(a,button,summary,[role=tab],[role=slider]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* ---- header: brand and the two switches, one line ---- */
+.top{padding:6px var(--m-pad);gap:8px;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;min-height:44px;font-size:1.0625rem;white-space:nowrap}
+.ctl{gap:6px}
+.ctl .chip[data-go=contact]{display:none}   /* Contact lives in the bottom bar */
+.chip{min-height:44px;padding-inline:14px;font-size:.9375rem}
+
+/* ---- bottom bar: the four pages, within thumb reach ---- */
+.dots{inset:auto 0 0 0;top:auto;transform:none;display:flex;justify-content:space-around;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-radius:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);z-index:40}
+.dots button{flex:1;width:auto;height:52px;padding:0;border-radius:12px;background:none;display:grid;place-items:center;font:500 .875rem var(--font-body);color:var(--muted)}
+.dots button::before{content:attr(data-nav)}
+.dots button[aria-current=true]{height:52px;background:none}
+.dots button[data-here=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--violet)}
+.dots button[data-grp=proj]{display:none}
+
+/* ---- every page: as tall as its content, left-aligned, one column ---- */
+.slide{min-height:0;scroll-snap-align:none;scroll-margin-top:60px;padding:32px var(--m-pad) 40px;justify-items:stretch;align-content:start;text-align:start;gap:16px}
+.slide h2{font-size:clamp(1.9rem,8.5vw,2.4rem);text-align:start}
+
+/* about */
+.hero{scroll-margin-top:0;padding-top:88px;gap:14px;justify-items:start}
+.hero h1{font-size:clamp(2.5rem,12vw,3.4rem);max-width:none;text-align:start}
+.headline{max-width:none;font-size:1.25rem;line-height:1.45}
+.about{max-width:none;font-size:1.0625rem}
+.who{justify-items:start;gap:10px;margin:0}
+.status{font-size:1rem}
+.club{margin:0}
+.interests{justify-content:flex-start}
+.mag{width:100%}
+.hint{display:none}
+
+/* certificates: a compact list, one certificate per row, grouped by field */
+.slide.certs{padding-top:32px;gap:8px}
+.slide.certs::before,.slide.certs::after{display:none}
+.slide.certs h2{font-size:clamp(1.9rem,8.5vw,2.4rem)}
+.slide.certs .certsub{text-align:start;font-size:1rem}
+.slide.certs .certrail.wall{display:block;min-height:0;width:100%;max-height:none;overflow:visible;overscroll-behavior:auto;padding:0;margin:8px 0 0}
+.rows,.row,.col{display:block}
+.grp{display:block;margin-bottom:26px}
+.sign{margin:0 0 10px;font-size:.8125rem}
+.shelves{display:grid;gap:10px}
+.grow{display:grid;gap:10px;width:100%!important;padding:0}
+.grow::before,.grow::after{display:none}
+.fr{--fw:92px!important;position:relative;width:100%!important;display:grid;grid-template-columns:92px minmax(0,1fr);justify-items:stretch;gap:14px;align-items:center;padding:8px 12px 8px 8px;border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:14px;background:var(--surface);transform:none!important;animation:none!important}
+.fr .frame{position:static;width:92px;padding:4px;filter:none;box-shadow:0 4px 10px -4px var(--shade)}
+/* the whole row is the tap target: see the phone-only click handler in app.js */
+.fr .glass{display:none}
+.fr .paper b,.fr .paper .by{display:none}
+.fr .plaque{margin:0;padding:0;background:none;box-shadow:none;border-radius:0;max-width:none}
+.fr .plaque::before{display:none}
+.fr .plaque b{white-space:normal;font-size:1rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fr .plaque span{white-space:normal;font-size:.8125rem;line-height:1.4}
+
+/* projects: four cards, one under the other, each fully readable */
+.slide.work{padding-top:32px}
+.worksub{display:none}
+.dk{display:grid;gap:18px;padding:0;margin:8px 0 0;width:100%;touch-action:auto}
+.dkcard{position:static;grid-area:auto;min-height:0!important;align-self:auto}
+.dkcard[data-d]{transform:none!important;opacity:1!important;pointer-events:auto!important;z-index:auto;cursor:default}
+.dkcard[data-d] .dkmain,.dkcard[data-d] .dkcorner{visibility:visible!important}
+.dkcard .dkmain>*{animation:none!important}
+.dkface{border-radius:20px;padding:6px 0 0;min-height:0}
+.dkface::before,.dkface::after{display:none}
+.dkcorner,.dkviews{display:none}
+.dkhead{gap:10px;padding:16px 16px 4px}
+.dkhead h3,.dkcard:not([data-d="0"]) .dkhead h3{font-size:1.35rem;white-space:normal;overflow:visible;text-overflow:clip}
+.dkmain{display:grid;gap:12px;padding:0 12px 12px}
+.dkcols{grid-template-columns:1fr;gap:14px}
+.dkwhat{max-width:none;font-size:1.0625rem;line-height:1.6}
+.dkrow{display:grid;gap:8px}
+.dkroles li{font-size:.9375rem;padding:6px 12px}
+.dkrow .chips li{font-size:.8125rem}
+.dkgo{min-height:56px;font-size:1.125rem}
+
+/* a project's own page */
+.proj{display:block;padding:32px var(--m-pad) 44px}
+.info{display:grid;gap:14px}
+.info h2{font-size:clamp(1.9rem,8.5vw,2.4rem)}
+.back{display:inline-flex;align-items:center;min-height:44px}
+.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-inline:calc(var(--m-pad) * -1);padding-inline:var(--m-pad);scrollbar-width:none;scroll-snap-type:x proximity}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;white-space:nowrap;scroll-snap-align:start;min-height:44px;font-size:.9375rem}
+.stage{margin-top:18px;padding:20px 18px;border-radius:20px;min-height:0;display:block}
+.brief{gap:18px}
+.brief dt{font-size:1rem}
+.brief dd{font-size:1rem;line-height:1.65}
+.next,.seg button{min-height:44px}
+.links a,.olinks a{display:inline-flex;align-items:center;min-height:44px}
+.pl-title{display:none}
+
+/* the "explore the rest" page */
+.ovmini{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:14px}
+.ovmini .m{width:100%}
+.ovmini .m button{width:100%;min-height:48px;justify-content:center}
+.slide.more h2{font-size:clamp(1.6rem,7vw,2rem)}
+
+/* contact */
+.slide.contact{padding-top:32px}
+.cwrap{grid-template-columns:1fr;gap:10px}
+.chead{text-align:start;justify-items:start}
+.csub{font-size:1rem}
+.crow{padding:16px 4px}
+.crow .cl{font-size:1.5rem}
+.crow .cv{font-size:.9375rem;overflow-wrap:anywhere}
+
+/* small things: tap targets, readable type */
+.magnet{min-height:44px;padding-inline:18px}
+.plaque span,.chips li{font-size:.8125rem}
 @media (hover:none){.cert .cvhint{opacity:.8;translate:0 0}}
 @media (hover:none){.cover .cvhint{opacity:.9;translate:0 0}}
-@media(max-width:700px){.row{flex-wrap:wrap}.slide.certs{padding-top:84px}.slide.certs .certrail.wall{flex:none;align-content:start;max-height:calc(100svh - 250px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.grow{flex-wrap:wrap}}
-@media(max-width:860px){.dkcols{grid-template-columns:1fr;gap:14px}.dkrow{display:grid;gap:8px}.dkwhat{max-width:none}}
-@media(max-width:700px){.dots{display:none}.brand{font-size:1rem;line-height:1.15}.chip{padding:6px 11px;font-size:.8125rem}.top{gap:8px;padding-block:10px}.status{font-size:1rem}}
-@media (max-width:900px),(pointer:coarse){
-  html{scroll-snap-type:none}
-  .slide{scroll-snap-align:none}
-  .slide.certs .certrail.wall{max-height:none;overflow:visible;overscroll-behavior:auto}
-}
-@media(max-width:860px){.dklabels{grid-template-columns:1fr 1fr}.dklabels .dkchip.t{display:inline-block}}
-/* touch: every control is at least 44px, taps respond at once, no grey flash */
-@media (pointer:coarse),(max-width:700px){
-  :where(a,button,summary,[role=tab],[role=slider]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  .chip{min-height:44px;padding-inline:16px}
-  .brand{display:inline-flex;align-items:center;min-height:44px}
-  .magnet{min-height:44px;padding-inline:18px}
-  .tabs button,.seg button,.next,.ovmini .m button,.ovcard .ask{min-height:44px}
-  .back{display:inline-flex;align-items:center;min-height:44px}
-  .links a,.olinks a{display:inline-flex;align-items:center;min-height:44px}
-  .slide{padding-top:96px}
-  .top{padding-block:8px}
-}
-@media (pointer:coarse),(max-width:900px){
-  .rv{transform:none;transition:opacity .35s ease;transition-delay:0s}
-  .slide.entering>*:not(.spot),.slide.certs.entering .fr,.slide.work.entering .dkcard,.slide.contact.entering .clist li,.slide.contact.entering .chead{animation:pgFade .35s ease both!important;animation-delay:0s!important}
-  .slide.leaving>*:not(.spot),.slide.certs.leaving .fr,.slide.work.leaving .dkcard{animation:none!important}
-  .slide.proj.entering::after{animation:none!important}
-}
-/* phones: each pane carries its own label, and the cards behind show one tidy line of title */
-@media(max-width:860px){
-  .dklabels{display:none}
-  .dkpane::before{content:attr(data-label);display:block;width:max-content;max-width:calc(100% - 24px);margin:12px 12px 0;padding:5px 12px;border-radius:999px;font:500 .8125rem var(--font-mono);background:var(--c);color:var(--n950)}
-  .dkcard .dkface .dkhead{min-width:0}
-  .dkcard:not([data-d="0"]) .dkhead h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.05rem;min-width:0}
-}
-@media(max-width:860px){.dkpane.tech::before{background:var(--n50);color:var(--n950)}.dkpane.biz::before{color:var(--n950)}.dkcard[style*="violet"] .dkpane.biz::before{color:#fff}}
-@media(max-width:860px){.dksplit{height:auto!important;grid-template-columns:1fr!important}.dkpane.biz{min-height:0}.dkpane.tech .vs{min-height:230px}.dkbiz{height:auto;padding-block:14px 18px}}
-@media(max-width:700px){
-  .cv-fig{max-width:96vw}
-  .cv-prev,.cv-next{top:auto;bottom:max(18px,env(safe-area-inset-bottom));translate:none}
-  .cv-fig figcaption a{display:inline-flex;align-items:center;min-height:44px}
-}
-@media(max-width:700px){.ovmini{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:14px}.ovmini .m{width:100%}.ovmini .m button{width:100%;justify-content:center}}
+
+/* pages fade in without moving, so a button never slides away from a finger that is about to tap it */
+.rv{transform:none;transition:opacity .35s ease;transition-delay:0s}
+.slide.entering>*:not(.spot),.slide.certs.entering .fr,.slide.work.entering .dkcard,.slide.contact.entering .clist li,.slide.contact.entering .chead{animation:pgFade .35s ease both!important;animation-delay:0s!important}
+.slide.leaving>*:not(.spot),.slide.certs.leaving .fr,.slide.work.leaving .dkcard{animation:none!important}
+.slide.proj.entering::after{animation:none!important}
+
+/* the certificate viewer on a phone: fits the screen, arrows at the bottom, swipe and pinch */
+.cv-fig{max-width:96vw}
+.cv-prev,.cv-next{top:auto;bottom:max(18px,env(safe-area-inset-bottom));translate:none}
+.cv-fig figcaption a{display:inline-flex;align-items:center;min-height:44px}
+.magrow{grid-template-columns:1fr}
+.magk{min-width:0}
+.slide.certs{display:flex;flex-direction:column;overflow:visible}
+.slide.certs .certrail.wall{flex:none;height:auto}
+.interests ul,.magrow ul{justify-content:flex-start}
+.slide.certs{padding-inline:var(--m-pad);align-items:stretch}
+.slide.certs .certrail.wall{align-self:stretch;width:100%}
+.col,.grp{width:100%}
+.shelves{width:100%;grid-template-columns:minmax(0,1fr)}
+.grow{grid-template-columns:minmax(0,1fr)}
+.slide.contact{min-height:calc(100svh - 60px)}

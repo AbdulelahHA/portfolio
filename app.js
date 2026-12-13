@@ -48,7 +48,7 @@ const PROJECTS=[
 ];
 
 const T={
- en:{name:"Abdulelah Alsalamah",contactnav:"Contact",ask:"Who is Abdulelah?",headline:"Senior Software Engineering Student Specializing in Digital transformation.",
+ en:{name:"Abdulelah Alsalamah",contactnav:"Contact",nav_about:"About",nav_certs:"Certificates",nav_projects:"Projects",nav_contact:"Contact",ask:"Who is Abdulelah?",headline:"Senior Software Engineering Student Specializing in Digital transformation.",
   about:"I build software, and I work out what a business needs from it.",
   status:"Software Engineering at Prince Sultan University (PSU)",statuss:"Digital Transformation track, Riyadh",club:"Member, Software Engineering Club (PSU), Sep 2024 to Dec 2026",ilabel:"Fields I'm interested in",f1:"Business analysis",f2:"Product",f3:"Project management",swipe:"Scroll or swipe up",
   bridgeh:"Where business meets tech",bsub:"Two views of every project.",bh_a:"Where",bh_biz:"business",bh_mid:"meets",bh_tech:"tech",bizl:"Business view",techl:"Tech · Coding view",magp:"Personality",magi:"Outside work",tr_curious:"Curious",tr_detail:"Detail-oriented",tr_team:"Team player",tr_calm:"Calm under pressure",trd_curious:"",trd_detail:"",trd_team:"",trd_calm:"",workh:"Projects I worked on",sp1:"Schedule",sp2:"Groups",sp3:"Knockout",sp4:"Stats",pl1:"Project",pl2:"For",pl3:"Sheet",builtwith:"Built with",worksub:"One card per project. Click a card behind, or swipe the front one away.",stackh:"Stack",seamlabel:"Drag to give a side more room",
@@ -95,7 +95,7 @@ const T={
   what:"What it is",who:"Who it's for",more:"More",soon:"Video coming soon",
   lens_a:"Anomaly lens",lens_f:"Forecast lens",lens_ca:"Two months stand out from the usual pattern.",lens_cf:"The next six months, with the range widening further out.",sample:"Sample data for illustration, not real client numbers.",unusual:"Unusual",forecast:"Forecast",
   certh:"Certificates",certsub:"Courses and learning paths I have completed. Click a frame to read the certificate.",certverify:"Verify",certfull:"Full size",certall:"All",certpg:"Page",certview:"View certificate",certclose:"Close",certprev:"Previous",certnext:"Next",certadd:"Add a certificate",contacth:"Contact",availline:"Available for co-op: [dates]",c_email:"Email",c_phone:"Phone",c_wa:"WhatsApp",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"CV",c_cvv:"Download my CV",unset:"Not added yet",dark:"Dark",light:"Light",other:"العربية"},
- ar:{name:"عبدالإله السلامة",contactnav:"تواصل",ask:"منهو عبدالإله؟",headline:"طالب هندسة برمجيات في سنته الأخيرة، متخصص في التحول الرقمي.",
+ ar:{name:"عبدالإله السلامة",contactnav:"تواصل",nav_about:"نبذة",nav_certs:"الشهادات",nav_projects:"المشاريع",nav_contact:"تواصل",ask:"منهو عبدالإله؟",headline:"طالب هندسة برمجيات في سنته الأخيرة، متخصص في التحول الرقمي.",
   about:"أبني برامج، وأفهم وش تحتاجه الأعمال منها.",
   status:"هندسة البرمجيات في جامعة الأمير سلطان (PSU)",statuss:"مسار التحول الرقمي، الرياض",club:"عضو نادي هندسة البرمجيات (PSU)، من سبتمبر 2024 إلى ديسمبر 2026",ilabel:"المجالات اللي تهمني",f1:"تحليل الأعمال",f2:"المنتجات",f3:"إدارة المشاريع",swipe:"مرّر أو اسحب لفوق",
   bridgeh:"حيث يلتقي الأعمال بالتقنية",bsub:"منظوران لكل مشروع.",bh_a:"حيث يلتقي",bh_biz:"الأعمال",bh_mid:"مع",bh_tech:"التقنية",bizl:"منظور الأعمال",techl:"المنظور التقني · البرمجة",magp:"شخصيتي",magi:"خارج العمل",tr_curious:"فضولي",tr_detail:"دقيق في التفاصيل",tr_team:"أشتغل ضمن فريق",tr_calm:"هادي تحت الضغط",trd_curious:"",trd_detail:"",trd_team:"",trd_calm:"",workh:"مشاريع اشتغلت عليها",sp1:"المباريات",sp2:"المجموعات",sp3:"الإقصائيات",sp4:"الإحصاءات",pl1:"المشروع",pl2:"لصالح",pl3:"اللوحة",builtwith:"بُني بـ",worksub:"بطاقة لكل مشروع. اضغط على البطاقة اللي ورا، أو اسحب اللي قدّام لجنب.",stackh:"الأدوات",seamlabel:"اسحب لتمنح أحد الجانبين مساحة أكبر",
@@ -280,6 +280,8 @@ function renderCerts(){
   $$("#certrail .frame[data-i]").forEach(b=>b.onclick=()=>openCert(+b.dataset.i,b));
   bar.hidden=true;bar.innerHTML="";
 }
+/* phone only: tapping anywhere on a certificate row opens it, not just the small picture */
+$("#certrail").addEventListener("click",e=>{if(!PH())return;const fr=e.target.closest(".fr");if(!fr||e.target.closest(".frame"))return;const b=fr.querySelector("button.frame[data-i],a.frame");if(b)b.click()});
 let certResizeT=0;
 addEventListener("resize",()=>{clearTimeout(certResizeT);certResizeT=setTimeout(()=>{if(CERTS.length)renderCerts()},150)});
 const EXPAND='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
@@ -459,7 +461,7 @@ function layoutDeck(){
   $$(".dkcard").forEach((el,i)=>{
     const d=(i-fi+n)%n;el.dataset.d=d;
     el.setAttribute("aria-label",t(PROJECTS[i].id+"_t"));
-    el.tabIndex=d===0||d>2?-1:0;el.setAttribute("aria-hidden",d>2?"true":"false");
+    const lst=PH();el.tabIndex=lst||d===0?0:(d>2?-1:0);el.setAttribute("aria-hidden",!lst&&d>2?"true":"false");
     if(d!==0){const f=el.querySelector(".dkface");f.style.setProperty("--rx","0deg");f.style.setProperty("--ry","0deg")}
   });
 }
@@ -482,7 +484,7 @@ function renderDeck(){
     const en=()=>{dr=false;busy=false;sm.classList.remove("drag")};sm.addEventListener("pointerup",en);sm.addEventListener("pointercancel",en);
     sm.addEventListener("keydown",e=>{const dir=root.dir==="rtl"?-1:1;if(e.key==="ArrowRight")setPos(pos+4*dir);else if(e.key==="ArrowLeft")setPos(pos-4*dir);else return;e.preventDefault();e.stopPropagation()});
     /* swipe the front card away (from its header or text, not from the views) */
-    card.addEventListener("pointerdown",e=>{if(+card.dataset.d!==0||e.target.closest("button,.dksplit"))return;sx=e.clientX;id=e.pointerId;dx=0;busy=true;card.setPointerCapture(id);card.classList.add("drag")});
+    card.addEventListener("pointerdown",e=>{if(PH()||+card.dataset.d!==0||e.target.closest("button,.dksplit"))return;sx=e.clientX;id=e.pointerId;dx=0;busy=true;card.setPointerCapture(id);card.classList.add("drag")});
     card.addEventListener("pointermove",e=>{if(id===null)return;dx=e.clientX-sx;card.style.transform=`translateX(${dx}px) rotate(${dx/60}deg)`});
     const end=()=>{if(id===null)return;id=null;busy=false;card.classList.remove("drag");
       if(Math.abs(dx)>90){card.classList.add("fly");card.style.transform=`translateX(${dx>0?130:-130}%) rotate(${dx>0?8:-8}deg)`;card.style.opacity=0;
@@ -512,7 +514,9 @@ const refresh=()=>{SLIDES=$$(".slide:not([hidden])");
   $("#dots").innerHTML=SLIDES.map((s,i)=>`<button type="button" data-i="${i}"></button>`).join("");
   $$("#dots button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
   labelDots();$$("#dots button").forEach((b,i)=>b.setAttribute("aria-current",i===cur))};
-function labelDots(){$$("#dots button").forEach((b,i)=>{const h=SLIDES[i].querySelector("h1,h2");const txt=h?h.textContent:SLIDES[i].dataset.title;b.setAttribute("aria-label",txt);b.title=txt})}
+const PH = () => matchMedia("(max-width:900px),(pointer:coarse)").matches;   /* phone and touch: used by the phone-only parts */
+function markHere(){$$("#dots button").forEach((b,i)=>{const on=i===cur||(SLIDES[cur]&&SLIDES[cur].matches(".proj,.more")&&SLIDES[i]&&SLIDES[i].id==="projects");b.dataset.here=String(!!on)})}
+function labelDots(){$$("#dots button").forEach((b,i)=>{const h=SLIDES[i].querySelector("h1,h2");const txt=h?h.textContent:SLIDES[i].dataset.title;b.setAttribute("aria-label",txt);b.title=txt;const k=SLIDES[i].dataset.title;b.dataset.nav=T[lang]["nav_"+k]||"";b.dataset.grp=SLIDES[i].matches(".proj,.more")?"proj":""});markHere()}
 function go(i){i=Math.max(0,Math.min(SLIDES.length-1,i));SLIDES[i].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
 function goId(id){const i=SLIDES.findIndex(s=>s.id===id);if(i>=0)go(i)}
 function openDeep(id){
@@ -538,7 +542,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting===was)return;
   sl.classList.toggle("is-active",e.isIntersecting);
   if(e.isIntersecting){cur=SLIDES.indexOf(sl);
-    $$("#dots button").forEach((b,i)=>b.setAttribute("aria-current",i===cur));
+    $$("#dots button").forEach((b,i)=>b.setAttribute("aria-current",i===cur));markHere();
     if(cur>0)document.body.classList.add("moved");
     playPage(sl,"entering");
   }else playPage(sl,"leaving");
