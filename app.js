@@ -1,5 +1,5 @@
 /* ===== Fill these in before launch ===== */
-const CONTACT={email:"Abdulelah-Hamad@outlook.com",phone:"+966 505567821",whatsapp:"966505567821",github:"https://github.com/AbdulelahHA",linkedin:"https://linkedin.com/in/abdulelah-alsalamah-463622360",cv:""};
+const CONTACT={email:"Abdulelah-Hamad@outlook.com",phone:"+966 505567821",whatsapp:"966505567821",github:"https://github.com/AbdulelahHA",linkedin:"https://linkedin.com/in/abdulelah-alsalamah-463622360",cv:"media/cv.pdf"};
 /* email: "you@example.com"   phone: "+9665XXXXXXXX"   whatsapp: "9665XXXXXXXX" (digits only)
    github / linkedin: full URLs   cv: "media/cv.pdf" (put the file in media/) */
 const SHOW_UNSET=false;
@@ -48,7 +48,7 @@ const PROJECTS=[
 ];
 
 const T={
- en:{name:"Abdulelah Alsalamah",contactnav:"Contact",nav_about:"About",nav_certs:"Certificates",nav_projects:"Projects",nav_contact:"Contact",ask:"Who is Abdulelah?",headline:"Senior Software Engineering Student Specializing in Digital transformation.",
+ en:{name:"Abdulelah Alsalamah",contactnav:"Contact",coop:"Looking for co-op opportunities in Business Analysis, Product Management and Project Management.",cooptop:"Open to co-op: Business Analysis · Product Management · Project Management",cvh:"CV",cvhint:"Tap a project or a certificate to open it.",cvdl:"Download PDF",nav_about:"About",nav_certs:"Certificates",nav_projects:"Projects",nav_contact:"Contact",ask:"Who is Abdulelah?",headline:"Senior Software Engineering Student Specializing in Digital transformation.",
   about:"I build software, and I work out what a business needs from it.",
   status:"Software Engineering at Prince Sultan University (PSU)",statuss:"Digital Transformation track, Riyadh",club:"Member, Software Engineering Club (PSU), Sep 2024 to Dec 2026",ilabel:"Fields I'm interested in",f1:"Business analysis",f2:"Product",f3:"Project management",swipe:"Scroll or swipe up",
   bridgeh:"Where business meets tech",bsub:"Two views of every project.",bh_a:"Where",bh_biz:"business",bh_mid:"meets",bh_tech:"tech",bizl:"Business view",techl:"Tech · Coding view",magp:"Personality",magi:"Outside work",tr_curious:"Curious",tr_detail:"Detail-oriented",tr_team:"Team player",tr_calm:"Calm under pressure",trd_curious:"",trd_detail:"",trd_team:"",trd_calm:"",workh:"Projects I worked on",sp1:"Schedule",sp2:"Groups",sp3:"Knockout",sp4:"Stats",pl1:"Project",pl2:"For",pl3:"Sheet",builtwith:"Built with",worksub:"One card per project. Click a card behind, or swipe the front one away.",stackh:"Stack",seamlabel:"Drag to give a side more room",
@@ -95,7 +95,7 @@ const T={
   what:"What it is",who:"Who it's for",more:"More",soon:"Video coming soon",
   lens_a:"Anomaly lens",lens_f:"Forecast lens",lens_ca:"Two months stand out from the usual pattern.",lens_cf:"The next six months, with the range widening further out.",sample:"Sample data for illustration, not real client numbers.",unusual:"Unusual",forecast:"Forecast",
   certh:"Certificates",certsub:"Courses and learning paths I have completed. Click a frame to read the certificate.",certverify:"Verify",certfull:"Full size",certall:"All",certpg:"Page",certview:"View certificate",certclose:"Close",certprev:"Previous",certnext:"Next",certadd:"Add a certificate",contacth:"Contact",availline:"Available for co-op: [dates]",c_email:"Email",c_phone:"Phone",c_wa:"WhatsApp",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"CV",c_cvv:"Download my CV",unset:"Not added yet",dark:"Dark",light:"Light",other:"العربية"},
- ar:{name:"عبدالإله السلامة",contactnav:"تواصل",nav_about:"نبذة",nav_certs:"الشهادات",nav_projects:"المشاريع",nav_contact:"تواصل",ask:"منهو عبدالإله؟",headline:"طالب هندسة برمجيات في سنته الأخيرة، متخصص في التحول الرقمي.",
+ ar:{name:"عبدالإله السلامة",contactnav:"تواصل",coop:"أدوّر فرصة تدريب تعاوني (Co-op) في تحليل الأعمال وإدارة المنتجات وإدارة المشاريع.",cooptop:"أدوّر فرصة تدريب تعاوني: تحليل الأعمال · إدارة المنتجات · إدارة المشاريع",cvh:"السيرة الذاتية",cvhint:"اضغط على مشروع أو شهادة عشان تفتحها.",cvdl:"حمّل ملف PDF",nav_about:"نبذة",nav_certs:"الشهادات",nav_projects:"المشاريع",nav_contact:"تواصل",ask:"منهو عبدالإله؟",headline:"طالب هندسة برمجيات في سنته الأخيرة، متخصص في التحول الرقمي.",
   about:"أبني البرامج، وأعرف وش تحتاج الأعمال منها.",
   status:"أدرس هندسة البرمجيات في جامعة الأمير سلطان (PSU)",statuss:"مسار التحول الرقمي · الرياض",club:"عضو في نادي هندسة البرمجيات بالجامعة، من سبتمبر 2024 إلى ديسمبر 2026",ilabel:"المجالات اللي تهمني",f1:"تحليل الأعمال",f2:"المنتجات",f3:"إدارة المشاريع",swipe:"مرّر أو اسحب لفوق",
   bridgeh:"حيث يلتقي الأعمال بالتقنية",bsub:"منظوران لكل مشروع.",bh_a:"حيث يلتقي",bh_biz:"الأعمال",bh_mid:"مع",bh_tech:"التقنية",bizl:"منظور الأعمال",techl:"المنظور التقني · البرمجة",magp:"شخصيتي",magi:"خارج العمل",tr_curious:"فضولي",tr_detail:"أهتم بالتفاصيل",tr_team:"أشتغل بروح الفريق",tr_calm:"هادي تحت الضغط",trd_curious:"",trd_detail:"",trd_team:"",trd_calm:"",workh:"مشاريع اشتغلت عليها",sp1:"المباريات",sp2:"المجموعات",sp3:"الإقصائيات",sp4:"الإحصاءات",pl1:"المشروع",pl2:"لصالح",pl3:"اللوحة",builtwith:"التقنيات المستخدمة",worksub:"لكل مشروع بطاقة. اضغط على اللي ورا، أو اسحب اللي قدّام.",stackh:"الأدوات",seamlabel:"اسحب لتمنح أحد الجانبين مساحة أكبر",
@@ -378,6 +378,64 @@ function renderContacts(){
   }).join("");
 }
 
+
+/* ---------- the CV, on the contact page: the wording is the CV's own; a project opens its page and a certificate opens in the viewer ---------- */
+const CVDOC={name:"Abdulelah Alsalamah",title:"Senior Software Engineering Student",
+ summary:"Senior Software engineering student at Prince Sultan University with a strong ambition and a keen interest in the project and product management field. Possesses diverse experiences and excels in problem-solving, communication, and teamwork.",
+ edu:{degree:"Bachelor's, Software Engineering (Digital Transformation)",school:"Prince Sultan University",dates:"01/2024, expected to graduate 07/2027",place:"Riyadh, Saudi Arabia"},
+ skills:["Critical Thinking","Project Planning","Analytical Skills","Problem solving","Communication","Microsoft Office","UML Modeling","Git and GitHub","SQL","Java","JavaScript","Python"],
+ job:{role:"Data Entry Operator",org:"Ministry of Hajj",dates:"07/2019 – 09/2019",place:"Makkah",text:"Organizing, Managing, And entering data of pilgrims, up to 300 entries a day, with accuracy and efficiency during the hajj season, Ensuing a proper record and smooth processing and order."},
+ langs:[["Arabic","Native language"],["English","Fluent"]],
+ projects:[{t:"Ma'al – SME Financial Health Platform",open:"maal",dates:"09/2026 – Present",text:"Senior capstone. A Sharia-compliant platform that turns a Saudi SME's bank transactions into a credit decision, a cash-flow forecast, unusual-transaction flags, and a Zakat calculation."},
+  {t:"Campus Event Management",dates:"08/2025 – 06/2026",text:"Designed, documented, and deployed a centralized platform and database for managing university events, covering event creation, registration, attendance tracking, and feedback collection."},
+  {t:"Technology and Digital Transformation Assessment",dates:"08/2025 – 12/2025",text:"Assessed technology capabilities and the digital transformation readiness of market companies, identifying key gaps and improvement opportunities."}]};
+function renderCV(){
+  const box=$("#cv");if(!box)return;
+  const D=CVDOC,C=CONTACT;
+  const certLink=(label,test)=>{const i=CERTS.findIndex(test),c=CERTS[i];
+    if(!c)return label;
+    return c.img?`<button type="button" class="cvl" data-cert="${i}">${label}</button>`:`<a class="cvl" href="${c.href}" target="_blank" rel="noopener">${label}</a>`};
+  const img=f=>c=>c.img&&c.img.endsWith(f);
+  const certs=[
+    certLink("Artificial Intelligence Fundamentals",c=>c.en.by==="IBM")+" - IBM",
+    certLink("Unix System Basics",img("coursera-unix.png"))+" - Codio",
+    certLink("Generative AI",img("databricks.png"))+" -DataBricks Academy",
+    certLink("HTML",img("html.png"))+", "+certLink("CSS",img("css.png"))+", "+certLink("JS",img("js101.png"))+" - Tuwaiq",
+    certLink("AWS AI Practitioner",img("aws-ai.png"))+" - MCIT",
+    certLink("AWS Cloud Practitioner",img("aws-learning-path.png"))+" - MCIT"];
+  const row=(l,r)=>`<div class="cvrow"><b>${l}</b><span>${r}</span></div>`;
+  const proj=p=>`<div class="cvitem"><div class="cvrow"><b>${p.open?`<button type="button" class="cvl" data-open="${p.open}">${p.t}</button>`:p.t}</b><span>${p.dates}</span></div><p>${p.text}</p></div>`;
+  const hd=(txt)=>`<h4>${txt}</h4>`;
+  const bar=`<div class="cvbar"><div><h3 class="cvh">${t("cvh")}</h3><p class="cvhint">${t("cvhint")}</p></div><a class="btn" href="${C.cv}" download>${t("cvdl")}</a></div>`;
+  const sk=`<section>${hd("Skills")}<ul class="cvskills">${D.skills.map(s=>`<li>${s}</li>`).join("")}</ul></section>`;
+  const top=`<header class="cvtop"><b class="cvname">${D.name}</b><i>${D.title}</i><span class="cvmeta"><a href="mailto:${C.email}">${C.email.replace("outlook","Outlook")}</a><a href="tel:${C.phone.replace(/\s/g,"")}">+966505567821</a><span>Riyadh, Saudi Arabia</span><a href="${C.github}" target="_blank" rel="noopener">github.com/AbdulelahHA</a><a href="${C.linkedin}" target="_blank" rel="noopener">linkedin.com/in/abdulelah-alsalamah-463622360</a></span></header>`;
+  const sum=`<section>${hd("Summary")}<p>${D.summary}</p></section>`;
+  const edu=`<section>${hd("Education")}<div class="cvrow"><b>${D.edu.degree}</b><span>${D.edu.dates}</span></div><div class="cvrow"><i>${D.edu.school}</i><span>${D.edu.place}</span></div></section>`;
+  const exp=`<section>${hd("Professional Experience")}<div class="cvrow"><b>${D.job.role}</b><span>${D.job.dates}</span></div><div class="cvrow"><i>${D.job.org}</i><span>${D.job.place}</span></div><p>${D.job.text}</p></section>`;
+  const lng=`<section>${hd("Languages")}<div class="cvlangs">${D.langs.map(l=>`<div><b>${l[0]}</b><span>${l[1]}</span></div>`).join("")}</div></section>`;
+  const crt=`<section>${hd("Certificates")}<ul class="cvcerts">${certs.map(c=>`<li>${c}</li>`).join("")}</ul></section>`;
+  const prj=`<section>${hd("Projects")}${D.projects.map(proj).join("")}</section>`;
+  const wrap=h=>`<div class="cvbody" dir="ltr" lang="en">${h}</div>`;
+  const short=PH()&&innerHeight<780;   /* on a short phone the CV is four screens, on a taller one three */
+  const parts=short
+    ?[bar+wrap(top+sum+edu),wrap(sk+exp),wrap(lng+crt),wrap(prj)]
+    :[bar+wrap(top+sum+edu+sk),wrap(exp+lng+crt),wrap(prj)];
+  const _old=[
+    bar+`<div class="cvbody" dir="ltr" lang="en"><header class="cvtop"><b class="cvname">${D.name}</b><i>${D.title}</i><span class="cvmeta"><a href="mailto:${C.email}">${C.email.replace("outlook","Outlook")}</a><a href="tel:${C.phone.replace(/\s/g,"")}">+966505567821</a><span>Riyadh, Saudi Arabia</span><a href="${C.github}" target="_blank" rel="noopener">github.com/AbdulelahHA</a><a href="${C.linkedin}" target="_blank" rel="noopener">linkedin.com/in/abdulelah-alsalamah-463622360</a></span></header>
+      <section>${hd("Summary")}<p>${D.summary}</p></section>
+      <section>${hd("Education")}<div class="cvrow"><b>${D.edu.degree}</b><span>${D.edu.dates}</span></div><div class="cvrow"><i>${D.edu.school}</i><span>${D.edu.place}</span></div></section>
+      <section>${hd("Skills")}<ul class="cvskills">${D.skills.map(s=>`<li>${s}</li>`).join("")}</ul></section></div>`,
+    `<div class="cvbody" dir="ltr" lang="en"><section>${hd("Professional Experience")}<div class="cvrow"><b>${D.job.role}</b><span>${D.job.dates}</span></div><div class="cvrow"><i>${D.job.org}</i><span>${D.job.place}</span></div><p>${D.job.text}</p></section>
+      <section>${hd("Languages")}<div class="cvlangs">${D.langs.map(l=>`<div><b>${l[0]}</b><span>${l[1]}</span></div>`).join("")}</div></section>
+      <section>${hd("Certificates")}<ul class="cvcerts">${certs.map(c=>`<li>${c}</li>`).join("")}</ul></section></div>`,
+    `<div class="cvbody" dir="ltr" lang="en"><section>${hd("Projects")}${D.projects.map(proj).join("")}</section></div>`];
+  void _old;
+  box.innerHTML=parts.map((p,i)=>`<div class="cvp" data-ptop="${t("cvh")} · ${i+1}/${parts.length}">${p}</div>`).join("");
+  box.onclick=e=>{
+    const b=e.target.closest("[data-cert]");if(b){openCert(+b.dataset.cert,b);return}
+    const p=e.target.closest("[data-open]");if(p)openDeep(p.dataset.open);
+  };
+}
 /* ---------- Ma'al lens demo (synthetic data, labelled as a sample) ---------- */
 function lensSVG(){
   const d=[42,44,43,46,48,47,50,52,51,54,53,56,58,57,60,38,61,63,62,65,88,66,68,67],f=[69,70,72,73,75,76],odd=[15,20];
@@ -553,7 +611,7 @@ const refresh=()=>{SLIDES=$$(".slide:not([hidden])");
   $$("#dots button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
   labelDots();$$("#dots button").forEach((b,i)=>b.setAttribute("aria-current",i===cur))};
 const PH = () => matchMedia("(max-width:900px),(hover:none) and (pointer:coarse)").matches;   /* phone and touch: used by the phone-only parts */
-const SNAPSEL="#about,#contact,#more,.cpanel,.dkcard,.slide.proj>.info,.slide.proj .panel:not([id$='-views']),.slide.proj .v";
+const SNAPSEL="#about,#contact .cwrap,.cvp,#more,.cpanel,.dkcard,.slide.proj>.info,.slide.proj .panel:not([id$='-views']),.slide.proj .v";
 function fitPhone(){
   if(!PH())return;
   $$(SNAPSEL).forEach(card=>{
@@ -635,7 +693,7 @@ function apply(l){
   lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
   $$("[data-i18n]").forEach(el=>{const v=T[l][el.dataset.i18n];if(v)el.textContent=v});
   $("#lang").textContent=T[l].other;$("#theme").textContent=T[l][root.dataset.theme==="dark"?"light":"dark"];
-  renderAsk();renderWho();renderMag();renderProjects();renderDeck();renderCerts();renderContacts();if(openId)renderMore();
+  renderAsk();renderWho();renderMag();renderProjects();renderDeck();renderCerts();renderContacts();renderCV();if(openId)renderMore();
   if(!SLIDES.length)refresh();else labelDots();
   fitSoon();
   SLIDES.forEach((s,i)=>s.classList.toggle("is-active",i===cur));

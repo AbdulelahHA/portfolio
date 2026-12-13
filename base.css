@@ -598,3 +598,31 @@ html[lang=ar] :is(.sign,.tag,.dkchip,.plaque span,.plaque b,.chips li,.dkroles l
 /* certificate viewer on phones: fits the real screen, arrows move to the bottom, pinch to zoom */
 .cview{height:100vh;height:100dvh;width:100vw;width:100dvw}
 .cv-fig img{touch-action:pinch-zoom}
+
+/* the standing line: looking for co-op opportunities */
+.coop{max-width:46ch;margin:0;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--mint) 60%,var(--line));background:color-mix(in srgb,var(--mint) 18%,var(--surface));color:var(--ink);font-weight:500;font-size:.9375rem;line-height:1.45;text-align:start}
+.coopbar{display:none}
+/* the CV on the contact page */
+.cvdoc{width:min(100%,1040px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 28px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 30px;text-align:start}
+.cvp{display:grid;align-content:start;gap:16px;min-width:0;padding-block:6px}
+.cvp:nth-child(1){grid-row:span 2}
+.cvbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.cvh{font-size:1.5rem}
+.cvhint{color:var(--muted);font-size:.9375rem;margin:2px 0 0}
+.cvbody{display:grid;gap:16px;font:400 .9375rem/1.55 var(--font-body)}
+.cvbody h4{font:700 .75rem var(--font-body);letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:8px}
+.cvname{display:block;font:700 1.5rem var(--font-display)}
+.cvtop{display:grid;gap:2px}
+.cvmeta{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--muted);font-size:.8125rem}
+.cvmeta a{color:inherit}
+.cvrow{display:flex;justify-content:space-between;gap:12px}
+.cvrow span{color:var(--muted);white-space:nowrap;font-size:.875rem}
+.cvbody p{margin:2px 0 0}
+.cvitem{margin-bottom:10px}.cvitem p{color:var(--muted);font-size:.875rem}
+.cvskills{display:flex;flex-wrap:wrap;gap:4px 16px}.cvskills li::before{content:"• "}
+.cvlangs{display:flex;gap:40px}.cvlangs div{display:grid}.cvlangs span{color:var(--muted)}
+.cvcerts{display:grid;gap:4px}.cvcerts li::before{content:"• "}
+.cvl{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:start;text-decoration:underline;text-decoration-color:var(--violet);text-decoration-thickness:2px;text-underline-offset:3px}
+.cvl::after{content:" ↗";font-size:.8em;color:var(--violet)}
+.cvl:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){.cvl:hover{background:color-mix(in srgb,var(--violet) 14%,transparent)}}

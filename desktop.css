@@ -77,3 +77,9 @@ html{scroll-snap-type:y mandatory}
 /* paging: a page taller than the screen scrolls freely to its bottom. Snapping is only a gentle pull at page edges on desktop and is off on touch screens. */
 html{scroll-snap-type:y mandatory}
 .slide{scroll-snap-stop:always}
+
+/* the line about co-op stays in the header on wide screens, and the contact page holds the CV as a second screen */
+@media (min-width:1100px){.coopbar{display:block;flex:1;margin-inline:24px;text-align:center;font-size:.8125rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.slide.contact{align-content:start;gap:48px;padding-bottom:64px}
+.slide.contact .cwrap{min-height:calc(100svh - 160px);align-content:center}
+.slide.contact .cvdoc{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:72px}

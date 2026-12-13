@@ -29,10 +29,10 @@ body{padding-top:var(--hdr);padding-bottom:calc(var(--nav) + env(safe-area-inset
 .slide h2{font-size:clamp(1.7rem,8vw,2.2rem);text-align:start}
 
 /* a panel: exactly one screen between the header and the bottom bar, snapping one swipe at a time */
-#about,#contact,#more,.cpanel,.dkcard,.slide.proj>.info,.slide.proj .panel:not([id$="-views"]),.slide.proj .v{scroll-snap-align:start;scroll-snap-stop:always;height:var(--ph);overflow:hidden;box-sizing:border-box}
+#about,#contact .cwrap,.cvp,#more,.cpanel,.dkcard,.slide.proj>.info,.slide.proj .panel:not([id$="-views"]),.slide.proj .v{scroll-snap-align:start;scroll-snap-stop:always;height:var(--ph);overflow:hidden;box-sizing:border-box}
 .scrolls{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
 /* a small label at the top of a panel: where you are */
-:is(.cpanel,.dkcard,.slide.proj .panel,.slide.proj .v)::before{content:attr(data-ptop);display:block;font:500 .75rem var(--font-mono);letter-spacing:.04em;color:var(--muted);margin-bottom:10px}
+:is(.cpanel,.cvp,.dkcard,.slide.proj .panel,.slide.proj .v)::before{content:attr(data-ptop);display:block;font:500 .75rem var(--font-mono);letter-spacing:.04em;color:var(--muted);margin-bottom:10px}
 
 /* about */
 #about{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:12px var(--m-pad)}
@@ -118,7 +118,8 @@ body{padding-top:var(--hdr);padding-bottom:calc(var(--nav) + env(safe-area-inset
 .ovmini .m button{width:100%;min-height:48px;justify-content:center}
 
 /* contact */
-#contact{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px var(--m-pad)}
+#contact{display:block}
+#contact .cwrap{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px var(--m-pad)}
 .cwrap{grid-template-columns:1fr;gap:6px}
 .chead{text-align:start;justify-items:start}
 .csub{font-size:1rem}
@@ -144,7 +145,7 @@ body{padding-top:var(--hdr);padding-bottom:calc(var(--nav) + env(safe-area-inset
 .cv-fig figcaption a{display:inline-flex;align-items:center;min-height:44px}
 
 /* short phones (about 640px tall or less): tighter spacing so each screen still fits */
-@media (max-height:700px){
+@media (max-height:780px){
   #about{gap:8px;padding-block:8px}
   .hero h1{font-size:clamp(1.8rem,9vw,2.3rem)}
   .headline{font-size:1.0625rem}
@@ -173,3 +174,48 @@ body{padding-top:var(--hdr);padding-bottom:calc(var(--nav) + env(safe-area-inset
 .cpanel>.grp:last-of-type{margin-bottom:auto}
 .cpanel::before,.dkcard::before,.slide.proj .panel::before,.slide.proj .v::before{text-align:start}
 .slide.proj>.info::after{content:"↓";align-self:center;margin-top:auto;font-size:1.5rem;color:var(--muted);opacity:.7}
+
+/* the co-op line and the CV on a phone: the CV is three screens */
+.coopbar{display:none!important}
+.coop{font-size:.9375rem;padding:9px 12px}
+.slide.contact .cvdoc{display:block;width:100%;padding:0;border:0;border-radius:0;background:none}
+.cvp{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px var(--m-pad);border-top:1px solid var(--line)}
+.cvbar .btn{padding:10px 16px;min-height:44px}
+.cvh{font-size:1.25rem}
+.cvbody{font-size:.9375rem;gap:12px}
+.cvrow{flex-wrap:wrap}
+.cvrow span{white-space:normal}
+.cvskills{gap:2px 14px}
+.cvl{min-height:32px;display:inline-block}
+@media (max-height:780px){
+  .coop{font-size:.8125rem;padding:6px 10px;line-height:1.35}
+  .hero h1{font-size:clamp(1.7rem,8.5vw,2.1rem)}
+  .status{font-size:.9375rem}
+  #about{gap:6px}
+}
+@media (max-height:780px){
+  #about{padding-block:4px;gap:5px}
+  .who{gap:3px}
+  .headline{font-size:1rem;line-height:1.35}
+  .mag{padding:6px 8px;gap:4px}
+  .magnet{min-height:40px;padding:4px 12px}
+  .interests{gap:4px}
+}
+
+@media (max-height:780px){
+  #contact .cwrap{gap:4px;padding-block:6px}
+  #contact .chead{gap:6px}
+  #contact h2{font-size:1.5rem}
+  .csub{font-size:.875rem}
+  .crow{padding:8px 4px;gap:2px 12px}
+  .crow .cl{font-size:1.1rem}
+  .crow .cv{font-size:.8125rem}
+  .crow .ca svg{width:16px;height:16px}
+}
+@media (max-height:780px){
+  .cvp{gap:8px;padding-block:6px}
+  .cvbody{gap:8px;font-size:.875rem}
+  .cvbar .btn{min-height:40px;padding:6px 14px}
+  .cvmeta{font-size:.75rem}
+  .cvhint{font-size:.8125rem}
+}
