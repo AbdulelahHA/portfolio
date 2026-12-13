@@ -96,48 +96,48 @@ const T={
   lens_a:"Anomaly lens",lens_f:"Forecast lens",lens_ca:"Two months stand out from the usual pattern.",lens_cf:"The next six months, with the range widening further out.",sample:"Sample data for illustration, not real client numbers.",unusual:"Unusual",forecast:"Forecast",
   certh:"Certificates",certsub:"Courses and learning paths I have completed. Click a frame to read the certificate.",certverify:"Verify",certfull:"Full size",certall:"All",certpg:"Page",certview:"View certificate",certclose:"Close",certprev:"Previous",certnext:"Next",certadd:"Add a certificate",contacth:"Contact",availline:"Available for co-op: [dates]",c_email:"Email",c_phone:"Phone",c_wa:"WhatsApp",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"CV",c_cvv:"Download my CV",unset:"Not added yet",dark:"Dark",light:"Light",other:"العربية"},
  ar:{name:"عبدالإله السلامة",contactnav:"تواصل",nav_about:"نبذة",nav_certs:"الشهادات",nav_projects:"المشاريع",nav_contact:"تواصل",ask:"منهو عبدالإله؟",headline:"طالب هندسة برمجيات في سنته الأخيرة، متخصص في التحول الرقمي.",
-  about:"أبني برامج، وأفهم وش تحتاجه الأعمال منها.",
-  status:"هندسة البرمجيات في جامعة الأمير سلطان (PSU)",statuss:"مسار التحول الرقمي، الرياض",club:"عضو نادي هندسة البرمجيات (PSU)، من سبتمبر 2024 إلى ديسمبر 2026",ilabel:"المجالات اللي تهمني",f1:"تحليل الأعمال",f2:"المنتجات",f3:"إدارة المشاريع",swipe:"مرّر أو اسحب لفوق",
-  bridgeh:"حيث يلتقي الأعمال بالتقنية",bsub:"منظوران لكل مشروع.",bh_a:"حيث يلتقي",bh_biz:"الأعمال",bh_mid:"مع",bh_tech:"التقنية",bizl:"منظور الأعمال",techl:"المنظور التقني · البرمجة",magp:"شخصيتي",magi:"خارج العمل",tr_curious:"فضولي",tr_detail:"دقيق في التفاصيل",tr_team:"أشتغل ضمن فريق",tr_calm:"هادي تحت الضغط",trd_curious:"",trd_detail:"",trd_team:"",trd_calm:"",workh:"مشاريع اشتغلت عليها",sp1:"المباريات",sp2:"المجموعات",sp3:"الإقصائيات",sp4:"الإحصاءات",pl1:"المشروع",pl2:"لصالح",pl3:"اللوحة",builtwith:"بُني بـ",worksub:"بطاقة لكل مشروع. اضغط على البطاقة اللي ورا، أو اسحب اللي قدّام لجنب.",stackh:"الأدوات",seamlabel:"اسحب لتمنح أحد الجانبين مساحة أكبر",
+  about:"أبني البرامج، وأعرف وش تحتاج الأعمال منها.",
+  status:"أدرس هندسة البرمجيات في جامعة الأمير سلطان (PSU)",statuss:"مسار التحول الرقمي · الرياض",club:"عضو في نادي هندسة البرمجيات بالجامعة، من سبتمبر 2024 إلى ديسمبر 2026",ilabel:"المجالات اللي تهمني",f1:"تحليل الأعمال",f2:"المنتجات",f3:"إدارة المشاريع",swipe:"مرّر أو اسحب لفوق",
+  bridgeh:"حيث يلتقي الأعمال بالتقنية",bsub:"منظوران لكل مشروع.",bh_a:"حيث يلتقي",bh_biz:"الأعمال",bh_mid:"مع",bh_tech:"التقنية",bizl:"منظور الأعمال",techl:"المنظور التقني · البرمجة",magp:"شخصيتي",magi:"خارج العمل",tr_curious:"فضولي",tr_detail:"أهتم بالتفاصيل",tr_team:"أشتغل بروح الفريق",tr_calm:"هادي تحت الضغط",trd_curious:"",trd_detail:"",trd_team:"",trd_calm:"",workh:"مشاريع اشتغلت عليها",sp1:"المباريات",sp2:"المجموعات",sp3:"الإقصائيات",sp4:"الإحصاءات",pl1:"المشروع",pl2:"لصالح",pl3:"اللوحة",builtwith:"التقنيات المستخدمة",worksub:"لكل مشروع بطاقة. اضغط على اللي ورا، أو اسحب اللي قدّام.",stackh:"الأدوات",seamlabel:"اسحب لتمنح أحد الجانبين مساحة أكبر",
   legb:"جانب الأعمال: فهم المشكلة",legt:"جانب التقنية: بناء الحل",hintcap:"اسحب الخط، أو اضغط على مشروع.",sideb:"جانب الأعمال",sidet:"جانب التقنية",open:"افتح المشروع",
   b_plm:"مخطط التحول لمبردات زامل",b_maal:"عدسات كشف الشذوذ والتنبؤ",t_maal:"واجهات سطح المكتب والجوال",t_sites:"بنيت الموقعين وأطلقتهما",
-  ovh:"المشاريع",ovs:"النسخة المختصرة من كل مشروع. افتح ما يلفت انتباهك.",ctas:["تبي تستكشف هذا؟","تبي تتعمق فيه؟","فضولك وش وراه؟","تبي القصة كاملة؟","شدّ انتباهك؟"],csub:"اختر الطريقة اللي تناسبك.",myrole:"دوري",moreh:"مشاريع أخرى",view:"عرض",morep:"بما إن هذا شدّ انتباهك، شوف باقي المشاريع.",back:"رجوع للنظرة العامة",
+  ovh:"المشاريع",ovs:"النسخة المختصرة من كل مشروع. افتح ما يلفت انتباهك.",ctas:["تبي تعرف أكثر؟","تبي نتعمق فيه؟","وش وراه؟ تعال شوف","تبي القصة كاملة؟","شدّك المشروع؟"],csub:"تواصل معي بالطريقة اللي تريحك.",myrole:"دوري",moreh:"مشاريع أخرى",view:"عرض",morep:"إذا شدّك هذا المشروع، شوف باقي المشاريع.",back:"الرجوع للمشاريع",
   side:"مشروع جانبي منشور",
   maal_t:"منصة الصحة المالية للمنشآت الصغيرة والمتوسطة",
-  maal_w:"يساعد المنشأة الصغيرة في السعودية تحصل على التمويل: ملف واحد من معاملاتها البنكية، يُقرأ بعدسات الائتمان والتنبؤ وكشف الشذوذ، مع فحص الشريعة والزكاة، وكل قرار نقدر نشرحه.",
-  maal_who:"المنشآت الصغيرة والمتوسطة في السعودية اللي تدوّر تمويل، والجهات الممولة اللي تقيّمها.",
-  maal_more:"مشروع التخرج، فريق من خمسة. انعرض في معرض CCIS بجامعة الأمير سلطان. المشرف: د. سليمان محمد فاتي. الفريق: عبدالرحمن الحربي، أحمد التونسي، فارس الشريفي، محمد الشيباني وأنا.",
-  maal_mine:["مسؤول عن عدسة التنبؤ بالتدفق النقدي","مسؤول عن عدسة كشف الشذوذ","بنيت واجهة سطح المكتب والجوال"],
-  bv_maal:[["الفجوة","المنشأة الصغيرة في السعودية اللي تدوّر تمويل غالباً عندها حركة معاملات بنكية بس ما عندها تاريخ ائتماني، فما يلقى الممول شي يقدر يقيّمه. يعني ملفها رقيق."],["منهو المتأثر","صاحب المنشأة، اللي يحتاج يفهم أي قرار يخص منشأته، والممول، اللي يقرر وما عنده تقييم يعتمد عليه."],["ليش الموجود ما يكفي","التدفق النقدي وكشف الشذوذ والزكاة مشكلة بيانات وحدة، بس كل وحدة منها في أداة لحالها. وكل أداة ترى جزء من الصورة، وأي قرار لازم يكون متوافق مع الشريعة ونقدر نشرحه لصاحب المنشأة."],["الفكرة","نعتبر معاملات المنشأة نفسها هي تاريخها الائتماني: نبني منها ملف سلوكي واحد، ونقرأه للائتمان والتنبؤ والشذوذ، ومعه فحص الشريعة والزكاة. وإذا ما كفت البيانات نقول كذا بدل ما نخمّن."]],
-  tv_maal:[["النماذج","Python 3.13 مع pandas وscikit-learn. الائتمان: انحدار لوجستي بتنظيم L2 (جُرّب XGBoost وخسر). الشذوذ: Isolation Forest. التنبؤ: naive90 (جُرّب Prophet وARIMA وخسرا)."],["البيانات والواجهة البرمجية","مخزن DuckDB وواجهة FastAPI بعشرة مسارات، مع مصادقة بمفتاح API وتحديد للمعدل."],["الثقة","كل استجابة تحمل إيصال SHA-256، ويعيد المدقق تشغيل أي قرار محفوظ بايتاً ببايت. نحو 30 أداة تقييم، ويفشل البناء إذا انحرف أي رقم مذكور."],["الواجهة الأمامية","Next.js 16 وReact 19 وTypeScript وTailwind 4، بمسارات عربية وإنجليزية. اختبارات Vitest وPlaywright وفحوص الوصول axe."]],
-  bvs_maal:["الفجوة: منشآت صغيرة بدون تاريخ ائتماني","الممول ما عنده شي يقيّمه","أدوات منفصلة للتدفق والشذوذ والزكاة","الفكرة: معاملاتها هي تاريخها"],
-  plm_t:"مخطط التحول في إدارة دورة حياة المنتج لمبردات ASY من زامل",
-  plm_w:"خطة لدورة حياة مبردات ASY اللولبية المبردة بالهواء من زامل للمكيفات: سجل واحد مربوط بالرقم التسلسلي لكل وحدة من التصميم لين خدمة الميدان، ويتجرّب أول في تجربة صغيرة.",
-  plm_who:"زامل للمكيفات، لمبردات ASY اللولبية المبردة بالهواء (35 حجماً، من 50 إلى 590 طناً).",
-  plm_more:"مشروع مقرر IS454، فريق من ثلاثة: فيصل المنصور وحسين القريش وأنا. المدرس: د. سعيد أبو عليت. سلّمناه تقرير من 23 صفحة وعرض من 12 شريحة.",
-  bv_plm:[["الفجوة","مبردات ASY من زامل ما لها مرجع مضبوط للتهيئة وقائمة المواد لكل متغير، وبيانات الميدان توقف عند نظام إدارة المبنى وما ترجع لزامل، وما فيه شي يربط مراجعة التصميم وسجل التصنيع وتاريخ الخدمة بالرقم التسلسلي."],["منهو المتأثر","زامل، اللي تصنّع 35 حجم من 50 إلى 590 طن وما تقدر تتتبع الوحدة طول عمرها."],["ليش الموجود ما يكفي","زامل عندها أنظمة: PTC Creo وWindchill+ وOracle Fusion ERP وMES وIncorta وGenesys Cloud CX وتجربة مفهوم على ThingWorx. الأنظمة موجودة، واللي ناقص الخيط اللي يربط بينها."],["الفكرة","نعطي كل مبرّد سجل واحد لدورة حياته مربوط برقمه التسلسلي، يتغذى من التهيئة المعتمدة وبيانات المصنع والتشغيل والبيانات الميدانية الموثقة. وما يصير أي شي نتيجة هندسية قبل ما يشخّصه نموذج ويراجعه فني. ونجرّبه أول على 10 وحدات في موقعين، للقراءة فقط."]],
-  tv_plm:[["الأنظمة التي رُسمت","PTC Creo وWindchill+، وOracle Fusion Cloud ERP وMES، وIncorta للتحليلات، وGenesys Cloud CX، ووحدة تحكم ASY (BACnet وModbus وGSM)، وتجربة مفهوم على ThingWorx."],["الحالة المستهدفة","تعيد استخدام الأنظمة القائمة، ويكون الرقم التسلسلي مفتاح الربط بين مراحل دورة الحياة."],["القرار","قُيّمت خمسة مفاهيم في مصفوفة قرار موزونة، وفاز C5 بدرجة 3.80 من 5."]],
+  maal_w:"منصة تساعد المنشآت الصغيرة في السعودية تحصل على التمويل. نبني للمنشأة ملف واحد من معاملاتها البنكية نفسها، ونقرأه بثلاث عدسات: الائتمان والتنبؤ وكشف الشذوذ، مع فحص الشريعة وحساب الزكاة، وكل قرار نقدر نشرحه لصاحب المنشأة.",
+  maal_who:"المنشآت الصغيرة والمتوسطة في السعودية اللي تدوّر تمويل، والجهات اللي تمولها وتقيّم طلباتها.",
+  maal_more:"مشروع التخرج، اشتغلنا عليه خمسة. عرضناه في معرض CCIS بجامعة الأمير سلطان، بإشراف د. سليمان محمد فاتي. الفريق: عبدالرحمن الحربي، أحمد التونسي، فارس الشريفي، محمد الشيباني، وأنا.",
+  maal_mine:["مسؤول عن عدسة التنبؤ بالتدفق النقدي","مسؤول عن عدسة كشف الشذوذ","بنيت الواجهة لسطح المكتب والجوال"],
+  bv_maal:[["الفجوة","المنشأة الصغيرة اللي تدوّر تمويل عادةً عندها حركة معاملات في حسابها البنكي، بس ما عندها تاريخ ائتماني. فالممول ما يلقى شي يقيّمها عليه، ويصير ملفها رقيق."],["منهو المتأثر","صاحب المنشأة، اللي لازم يفهم أي قرار يخص منشأته، والممول، اللي يقرر وهو ما عنده تقييم يعتمد عليه."],["ليش الموجود ما يكفي","التدفق النقدي وكشف الشذوذ والزكاة كلها مشكلة بيانات وحدة، لكن كل واحد منها في أداة لحاله. وكل أداة ترى جزء من الصورة، وأي قرار لازم يكون متوافق مع الشريعة ونقدر نشرحه لصاحب المنشأة."],["الفكرة","نعتبر معاملات المنشأة نفسها هي تاريخها الائتماني: نبني منها ملف سلوكي واحد، ونقرأه للائتمان والتنبؤ والشذوذ، ومعه فحص الشريعة والزكاة. وإذا البيانات ما تكفي، نقول كذا بدل ما نخمّن."]],
+  tv_maal:[["النماذج","Python 3.13 مع pandas وscikit-learn. نموذج الائتمان انحدار لوجستي بتنظيم L2، وجرّبنا XGBoost وما تفوّق عليه. كشف الشذوذ بـ Isolation Forest. التنبؤ بـ naive90، وجرّبنا Prophet وARIMA وخسروا قدامه."],["البيانات والواجهة البرمجية","قاعدة بيانات DuckDB، وواجهة FastAPI فيها 10 مسارات، مع مفتاح API للدخول وحد لعدد الطلبات."],["الثقة","كل استجابة معها إيصال SHA-256، وفيه مدقق يعيد تشغيل أي قرار محفوظ ويطابقه بايت ببايت. عندنا نحو 30 أداة تقييم، والبناء يفشل إذا أي رقم مذكور انحرف."],["الواجهة الأمامية","Next.js 16 وReact 19 وTypeScript وTailwind 4، بمسارات عربية وإنجليزية. اختبرناها بـ Vitest وPlaywright وفحوص الوصول axe."]],
+  bvs_maal:["الفجوة: منشآت صغيرة بدون تاريخ ائتماني","الممول ما عنده شي يقيّمها عليه","أدوات متفرقة للتدفق والشذوذ والزكاة","الفكرة: معاملاتها هي تاريخها"],
+  plm_t:"مخطط تحوّل دورة حياة المنتج لمبردات ASY من زامل",
+  plm_w:"خطة لدورة حياة مبردات ASY (لولبية، مبردة بالهواء) من زامل للمكيفات: سجل واحد لكل وحدة مربوط برقمها التسلسلي، من التصميم لين خدمة الميدان. نجرّبه أول على تجربة صغيرة.",
+  plm_who:"شركة زامل للمكيفات، لمبردات ASY اللولبية المبردة بالهواء: 35 حجم، من 50 إلى 590 طن.",
+  plm_more:"مشروع مقرر IS454، اشتغلنا عليه ثلاثة: فيصل المنصور وحسين القريش وأنا، مع المدرس د. سعيد أبو عليت. سلّمنا تقرير من 23 صفحة وعرض من 12 شريحة.",
+  bv_plm:[["الفجوة","مبردات ASY من زامل ما لها مرجع مضبوط للتهيئة وقائمة المواد (BOM) لكل نسخة. وبيانات الميدان توقف عند نظام إدارة المبنى وما ترجع لزامل. وما فيه شي يربط مراجعة التصميم وسجل التصنيع وتاريخ الصيانة بالرقم التسلسلي للوحدة."],["منهو المتأثر","زامل، اللي تصنّع 35 حجم من 50 إلى 590 طن، وما تقدر تتبع الوحدة الواحدة طول عمرها."],["ليش الموجود ما يكفي","عند زامل أنظمة كثيرة: PTC Creo وWindchill+ وOracle Fusion ERP وMES وIncorta وGenesys Cloud CX، وفيه تجربة مفهوم على ThingWorx. الأنظمة موجودة، واللي ناقص هو الخيط اللي يربط بينها."],["الفكرة","نعطي كل مبرّد سجل واحد لدورة حياته مربوط برقمه التسلسلي، يتغذى من التهيئة المعتمدة وبيانات المصنع والتشغيل والبيانات الميدانية الموثّقة. وما يتحول أي شي لنتيجة هندسية إلا بعد ما يشخّصه نموذج ويراجعه فني. ونبدأ بتجربة للقراءة فقط على 10 وحدات في موقعين."]],
+  tv_plm:[["الأنظمة اللي رسمناها","PTC Creo وWindchill+، وOracle Fusion Cloud ERP وMES، وIncorta للتحليلات، وGenesys Cloud CX، ووحدة تحكم ASY (BACnet وModbus وGSM)، وتجربة مفهوم على ThingWorx."],["الوضع المستهدف","نستفيد من الأنظمة الموجودة، ونخلي الرقم التسلسلي هو مفتاح الربط بين مراحل دورة الحياة."],["القرار","قيّمنا خمسة مفاهيم بمصفوفة قرار موزونة، وفاز المفهوم C5 بدرجة 3.80 من 5."]],
   bvs_plm:["الفجوة: ما فيه خيط من التصميم للخدمة","بيانات الميدان ما ترجع لزامل","الأنظمة موجودة والرابط ناقص","الفكرة: سجل واحد لكل رقم تسلسلي"],
   afc_t:"نتائج كأس آسيا 2027 مباشرة",
-  afc_w:"نتائج مباشرة بالعربي أول ومن اليمين لليسار لكأس آسيا اللي تستضيفها السعودية في يناير 2027 (24 منتخب و51 مباراة). بتوقيت مكة، وبأربعة أنماط سعودية من المناطق، وتنبيهات الأهداف توصلك على جوالك.",
+  afc_w:"نتائج مباشرة لكأس آسيا اللي تستضيفها السعودية في يناير 2027 (24 منتخب و51 مباراة). عربي أول ومن اليمين لليسار، بتوقيت مكة، وبأربعة أنماط سعودية من مناطق المملكة، وتنبيهات الأهداف توصلك على جوالك.",
   afc_who:"مشجعو الكرة في السعودية اللي يتابعون كأس آسيا بالعربي.",
-  afc_more:"تطبيقات النتائج تبدأ بالإنجليزي وتعرض توقيت غلط وشكلها واحد في كل بطولة، والمصادر فوضى. هنا بيانات صادقة: «تأهل» بس لما نتأكد، وما فيه نتائج مخترعة. جداول المجموعات والقرعة والإحصاءات والتشكيلات على الملعب. وكل زيارة بطابع سعودي غير: نجدي أو حجازي أو عسيري أو حساوي.",
-  afc_mine:["جبت الفكرة وتدفق النظام والتصميم","قدت البناء: وكيل ذكاء اصطناعي ناقش الفكرة وكتب الكود","نزّلته مباشر على GitHub Pages"],
-  bv_afc:[["الفجوة","كأس آسيا تجي السعودية في يناير 2027 (24 منتخب و51 مباراة)، لكن تطبيقات النتائج تبدأ بالإنجليزي، وتعرض توقيت غلط، وشكلها واحد في كل بطولة، ومصادرها فوضى."],["منهو المتأثر","مشجعو الكرة في السعودية اللي يتابعون بالعربي."],["ليش الموجود ما يكفي","تعامل العربي كترجمة وكل بطولة كقالب واحد: إنجليزي أول، وتوقيت غلط، وشكل ما يتغير من بطولة لبطولة."],["الفكرة","نبنيه بالعربي أول ومن اليمين لليسار بتوقيت مكة، بطابع سعودي من منطقة غير في كل زيارة، وتنبيهات أهداف، وبيانات صادقة: «تأهل» بس لما نتأكد وما فيه نتائج مخترعة. والمحرك ما يرتبط ببطولة، فالبطولة الجديدة مجلد جديد."]],
-  tv_afc:[["الأدوات","JavaScript خالصة بلا تبعيات (وحدات ES) وCSS عادية على GitHub Pages، بلا خطوة بناء. اختبارات بمشغّل Node، وGitHub Actions يختبر ثم ينشر."],["التنبيهات","تنبيهات الأهداف تعمل على Cloudflare Worker بـ Web Push (RFC 8291) وVAPID (RFC 8292)، بلا تبعيات."],["محرك واحد","حقائق البطولة ملفات JSON في مجلد، فالبطولة الجديدة مجلد جديد. المحرك نفسه يشغّل WC26."]],
-  bvs_afc:["الفجوة: تطبيقات النتائج إنجليزي أول","توقيت غلط وشكل واحد لكل بطولة","الفكرة: عربي أول وبتوقيت مكة","بيانات صادقة وطابع سعودي في كل زيارة"],
+  afc_more:"تطبيقات النتائج غالباً إنجليزي أول، وتوقيتها غلط، وشكلها واحد في كل بطولة، ومصادرها فوضى. هنا البيانات صادقة: ما نكتب «تأهل» إلا إذا تأكدنا، وما فيه نتائج مخترعة. فيه جداول المجموعات والقرعة والإحصاءات وتشكيلات اللاعبين على الملعب، وكل زيارة بطابع سعودي مختلف: نجدي أو حجازي أو عسيري أو حساوي.",
+  afc_mine:["جبت الفكرة وتدفق النظام والتصميم","قدت البناء: وكيل ذكاء اصطناعي كان يناقش الفكرة ويكتب الكود","نشرته على GitHub Pages"],
+  bv_afc:[["الفجوة","كأس آسيا تجي السعودية في يناير 2027 (24 منتخب و51 مباراة). وتطبيقات النتائج غالباً إنجليزي أول، وتعرض توقيت غلط، وشكلها واحد في كل بطولة، ومصادرها فوضى."],["منهو المتأثر","مشجعو الكرة في السعودية اللي يتابعون البطولة بالعربي."],["ليش الموجود ما يكفي","تتعامل مع العربي كأنه ترجمة، ومع كل بطولة كقالب واحد: إنجليزي أول، وتوقيت غلط، وشكل ما يتغير من بطولة لبطولة."],["الفكرة","نبنيه بالعربي أول ومن اليمين لليسار، بتوقيت مكة، وبطابع سعودي من منطقة مختلفة في كل زيارة، مع تنبيهات الأهداف وبيانات صادقة: ما نكتب «تأهل» إلا إذا تأكدنا وما فيه نتائج مخترعة. والمحرك ما يرتبط ببطولة معينة، فالبطولة الجديدة مجلد جديد."]],
+  tv_afc:[["الأدوات","JavaScript خالصة بدون مكتبات (وحدات ES) وCSS عادية على GitHub Pages، بدون خطوة بناء. الاختبارات بمشغّل اختبار Node، وGitHub Actions يختبر وبعدها ينشر."],["التنبيهات","تنبيهات الأهداف تشتغل على Cloudflare Worker بـ Web Push (RFC 8291) وVAPID (RFC 8292)، بدون أي مكتبات."],["محرك واحد","حقائق البطولة ملفات JSON في مجلد، فالبطولة الجديدة تصير مجلد جديد. وهذا نفس المحرك اللي يشغّل WC26."]],
+  bvs_afc:["الفجوة: تطبيقات النتائج إنجليزي أول","توقيت غلط وشكل واحد لكل بطولة","الفكرة: عربي أول وبتوقيت مكة","بيانات صادقة وطابع سعودي كل زيارة"],
   wc_t:"نتائج كأس العالم 2026 مباشرة",
-  wc_w:"نتائج مباشرة لكأس العالم 2026، أعدت بناءها من ملف واحد فيه خمسة آلاف سطر لموقع موثّق ومختبَر. البطولة اللي انتهت مؤرشفة، فيظل الموقع يشتغل حتى بعد ما يوقف المصدر.",
+  wc_w:"نتائج مباشرة لكأس العالم 2026. أعدت بناءه من ملف واحد فيه خمسة آلاف سطر إلى موقع موثّق ومختبَر، وأرشفت البطولة المنتهية عشان يظل الموقع يشتغل حتى بعد ما يتوقف المصدر.",
   wc_who:"مشجعو الكرة اللي يتابعون كأس العالم 2026.",
-  wc_more:"النسخة الأولى كانت ملف index.html واحد بخمسة آلاف سطر انكتب مباشر، يربط البيانات باسم الفريق، ومصدره كان بيختفي بعد البطولة. في إعادة البناء صار 270 سطر و7 ملفات CSS وحوالي 20 وحدة، مع ساعة مباراة خاصة وإحصائية «الشباك النظيفة» اللي ما يوفرها أي مصدر. اختبرته مع خبير كرة وواحد مو متابع وواحد مو تقني.",
-  wc_mine:["جبت الفكرة وتدفق النظام والتصميم","قدت إعادة البناء: وكيل ذكاء اصطناعي ناقش الفكرة وكتب الكود","اختبرته مع ثلاثة أنواع من المستخدمين"],
-  bv_wc:[["الفجوة","موقع النتائج المباشرة ما يفيد إلا طول ما مصدره شغّال. نسختي الأولى كانت ملف واحد بخمسة آلاف سطر، يربط البيانات باسم الفريق، ومصدرها كان بيختفي بعد البطولة."],["منهو المتأثر","مشجعو الكرة اللي يتابعون كأس العالم 2026، وجرّبته مع خبير كرة وواحد مو متابع وواحد مو تقني."],["ليش الموجود ما يكفي","مصادر البيانات ما تعطي كل اللي يبيه المشجع، مثلاً ما فيه مصدر يوفر إحصائية «الشباك النظيفة»."],["الفكرة","أعيد بناءه موقع موثّق، بساعة مباراة خاصة فيه، وأؤرشف البطولة اللي انتهت عشان يظل الموقع شغّال، وأخلي المحرك يعاد استخدامه. وهذا المحرك هو اللي طلع منه AFC2027."]],
-  tv_wc:[["الأدوات","مثل AFC2027: JavaScript خالصة بلا تبعيات (وحدات ES) وCSS عادية وGitHub Pages، بلا خطوة بناء، ومشغّل اختبار Node."],["البيانات","Cloudflare Workers اثنان يعملان وسيطاً بمفتاح API. جدول الأدوار الإقصائية يُحسب ويُختبر مقابل دور الـ32 المنشور من FIFA. وله ساعة مباراة خاصة وإحصائية شباك نظيف لا يقدمها أي مصدر."]],
-  bvs_wc:["الفجوة: موقع يموت مع مصدره","النسخة 1: خمسة آلاف سطر في ملف","ما فيه مصدر يوفر الشباك النظيفة","الفكرة: نؤرشفه ونخلي المحرك يعاد استخدامه"],
-  tab_brief:"المشروع",tab_views:"الأعمال والتقنية",tab_biz:"منظور الأعمال",tab_tech:"المنظور التقني",tab_mine:"وش سويت",tab_lens:"جرّب العدسات",tab_video:"شاهد",nextbtn:"التالي",
-  what:"وش هو",who:"لمن",more:"زيادة",soon:"الفيديو قريباً",
-  lens_a:"عدسة الشذوذ",lens_f:"عدسة التنبؤ",lens_ca:"شهران يطلعون عن النمط المعتاد.",lens_cf:"الأشهر الستة الجاية، والنطاق يتّسع كل ما بعدنا.",sample:"بيانات تجريبية للتوضيح، مو أرقام عملاء حقيقية.",unusual:"غير معتاد",forecast:"توقع",
-  certh:"الشهادات",certsub:"دورات ومسارات خلّصتها. اضغط على إطار عشان تقرأ الشهادة.",certverify:"تحقق",certfull:"حجم كامل",certall:"الكل",certpg:"الصفحة",certview:"عرض الشهادة",certclose:"إغلاق",certprev:"السابقة",certnext:"التالية",certadd:"أضف شهادة",contacth:"تواصل معي",availline:"متاح للتدريب التعاوني: [التواريخ]",c_email:"البريد الإلكتروني",c_phone:"الهاتف",c_wa:"واتساب",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"السيرة الذاتية",c_cvv:"حمّل سيرتي الذاتية",unset:"لم تُضف بعد",dark:"داكن",light:"فاتح",other:"English"}
+  wc_more:"النسخة الأولى كانت ملف index.html واحد بخمسة آلاف سطر، كتبته على الهواء، وكان يربط البيانات باسم الفريق، ومصدره كان بيختفي بعد البطولة. بعد إعادة البناء صار 270 سطر و7 ملفات CSS وحوالي 20 وحدة، مع ساعة مباراة خاصة وإحصائية «الشباك النظيفة» اللي ما يوفرها أي مصدر. جرّبته مع خبير كرة، وواحد ما يتابع الكرة، وواحد مو تقني.",
+  wc_mine:["جبت الفكرة وتدفق النظام والتصميم","قدت إعادة البناء: وكيل ذكاء اصطناعي كان يناقش الفكرة ويكتب الكود","جرّبته مع ثلاثة أنواع من المستخدمين"],
+  bv_wc:[["الفجوة","موقع النتائج المباشرة ما يفيد إلا طول ما مصدره شغّال. نسختي الأولى كانت ملف واحد بخمسة آلاف سطر كتبته على الهواء، يربط البيانات باسم الفريق، وكان مصدره بيختفي بعد البطولة."],["منهو المتأثر","مشجعو الكرة اللي يتابعون كأس العالم 2026، وجرّبته مع خبير كرة وواحد ما يتابع الكرة وواحد مو تقني."],["ليش الموجود ما يكفي","مصادر البيانات ما تعطي كل اللي يبيه المشجع، مثلاً ما فيه مصدر يوفر إحصائية «الشباك النظيفة»."],["الفكرة","أعيد بناءه كموقع موثّق، فيه ساعة مباراة خاصة فيه، وأؤرشف البطولة اللي انتهت عشان يظل الموقع شغّال، وأخلي المحرك قابل لإعادة الاستخدام. ومن هذا المحرك طلع AFC2027."]],
+  tv_wc:[["الأدوات","نفس AFC2027: JavaScript خالصة بدون مكتبات (وحدات ES) وCSS عادية وGitHub Pages، بدون خطوة بناء، ومشغّل اختبار Node."],["البيانات","Cloudflare Workers اثنان يشتغلون وسيط بمفتاح API. جدول الأدوار الإقصائية نحسبه ونختبره مقابل دور الـ32 اللي نشره FIFA. وفيه ساعة مباراة خاصة وإحصائية الشباك النظيفة اللي ما يوفرها أي مصدر."]],
+  bvs_wc:["الفجوة: موقع يموت مع مصدره","النسخة 1: خمسة آلاف سطر في ملف","ما فيه مصدر يوفر الشباك النظيفة","الفكرة: أرشفة البطولة ومحرك يعاد استخدامه"],
+  tab_brief:"عن المشروع",tab_views:"الأعمال والتقنية",tab_biz:"منظور الأعمال",tab_tech:"المنظور التقني",tab_mine:"وش سويت",tab_lens:"جرّب العدسات",tab_video:"شاهد",nextbtn:"التالي",
+  what:"وش هو",who:"لمن هو",more:"تفاصيل أكثر",soon:"الفيديو قريباً",
+  lens_a:"عدسة الشذوذ",lens_f:"عدسة التنبؤ",lens_ca:"شهران طلعوا عن النمط المعتاد.",lens_cf:"توقعات الأشهر الستة الجاية، وكل ما بعدنا اتسع النطاق.",sample:"بيانات تجريبية للتوضيح، مو أرقام عملاء حقيقيين.",unusual:"غير معتاد",forecast:"توقّع",
+  certh:"الشهادات",certsub:"دورات ومسارات أنهيتها. اضغط على الشهادة عشان تشوفها.",certverify:"تحقق",certfull:"حجم كامل",certall:"الكل",certpg:"الصفحة",certview:"عرض الشهادة",certclose:"إغلاق",certprev:"السابقة",certnext:"التالية",certadd:"أضف شهادة",contacth:"تواصل معي",availline:"متاح للتدريب التعاوني: [التواريخ]",c_email:"البريد الإلكتروني",c_phone:"الهاتف",c_wa:"واتساب",c_gh:"GitHub",c_li:"LinkedIn",c_cv:"السيرة الذاتية",c_cvv:"حمّل سيرتي الذاتية",unset:"لم تُضف بعد",dark:"داكن",light:"فاتح",other:"English"}
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -252,6 +252,7 @@ function renderCerts(){
   const groups=certGroups();
   const items=groups.flatMap(x=>x.items);
   certNav=items.map(o=>o.i);
+  if(PH()){renderCertsPhone(rail,bar,groups);return}
   const phone=innerWidth<700,W=(rail.clientWidth||Math.min(innerWidth-40,1240))-(phone?24:60),H=(rail.clientHeight||Math.min(460,innerHeight*.5))-10;
   /* every shelf is the same size and holds 4 frames (2 on a phone); a field with more than that gets another shelf directly under the full one.
      Fields sit side by side in columns; we pick the number of columns that lets the frames be as big as possible while the whole wall still fits. */
@@ -282,6 +283,32 @@ function renderCerts(){
 }
 /* phone only: tapping anywhere on a certificate row opens it, not just the small picture */
 $("#certrail").addEventListener("click",e=>{if(!PH())return;const fr=e.target.closest(".fr");if(!fr||e.target.closest(".frame"))return;const b=fr.querySelector("button.frame[data-i],a.frame");if(b)b.click()});
+/* phone: the certificates become a few screen-sized panels; small fields share a panel and a big field is split, so nothing scrolls inside a panel */
+function renderCertsPhone(rail,bar,groups){
+  const avail=Math.max(280,innerHeight-56-64-16)-52,rowH=92,headH=44,gapH=14;
+  const panels=[];let cur={h:0,parts:[]};
+  const push=()=>{if(cur.parts.length)panels.push(cur);cur={h:0,parts:[]}};
+  groups.forEach(g=>{
+    let items=g.items.slice(),first=true;
+    while(items.length){
+      const room=avail-cur.h,need=headH+items.length*rowH;
+      if(need<=room){cur.parts.push({g,items:items.slice(),first,total:g.items.length});cur.h+=need+gapH;items=[]}
+      else if(cur.parts.length&&need<=avail){push()}
+      else{let cap=Math.floor((room-headH)/rowH);
+        if(cap<1&&cur.parts.length){push();continue}
+        cap=Math.max(1,cap);
+        cur.parts.push({g,items:items.splice(0,cap),first,total:g.items.length});first=false;push()}
+    }
+  });
+  push();
+  const visual=[];let k=0;
+  rail.innerHTML=panels.map((p,n)=>`<section class="cpanel" data-ptop="${t("nav_certs")} · ${n+1}/${panels.length}">${p.parts.map(pt=>{
+    const nm=pt.g.g[lang]||pt.g.g.en;
+    return `<div class="grp" style="--gc:var(--${pt.g.g.color})"><h3 class="sign"><i aria-hidden="true"></i>${nm}<em>${pt.total}</em></h3><div class="shelves"><div class="grow">${pt.items.map(o=>{visual.push(o.i);return frameHTML(o,k++,92)}).join("")}</div></div></div>`}).join("")}</section>`).join("");
+  certNav=visual;
+  $$("#certrail .frame[data-i]").forEach(b=>b.onclick=()=>openCert(+b.dataset.i,b));
+  bar.hidden=true;bar.innerHTML="";
+}
 let certResizeT=0;
 addEventListener("resize",()=>{clearTimeout(certResizeT);certResizeT=setTimeout(()=>{if(CERTS.length)renderCerts()},150)});
 const EXPAND='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
@@ -394,7 +421,12 @@ function renderProjects(){
     const parts=[{k:"brief",label:t("tab_brief"),html:`<dl class="brief">${rows.map(r=>`<div><dt>${t(r[0])}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`}];
     if(mine)parts.push({k:"mine",label:t("tab_mine"),html:`<ul class="mine">${mine.map(m=>`<li>${m}</li>`).join("")}</ul>`});
     const dl=list=>`<dl class="brief">${list.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`;
-    if(L["bv_"+p.id]&&L["tv_"+p.id])parts.push({k:"views",label:t("tab_views"),html:`<div class="views2"><section class="v biz"><h3><span class="dkchip ${w}">${t("bizl")}</span></h3>${dl(L["bv_"+p.id])}</section><section class="v tech"><h3><span class="dkchip t">${t("techl")}</span></h3>${dl(L["tv_"+p.id])}</section></div>`});
+    if(L["bv_"+p.id]&&L["tv_"+p.id]){
+      /* on a short phone screen each view is cut into panels of two points, so every panel fits one screen */
+      const per=PH()&&innerHeight<780?2:99,cut=l=>{const o=[];for(let i=0;i<l.length;i+=per)o.push(l.slice(i,i+per));return o};
+      const vs=(cls,chip,list)=>cut(list).map((c,i,all)=>`<section class="v ${cls}" data-part="${all.length>1?(i+1)+"/"+all.length:""}"><h3><span class="dkchip ${chip}">${t(cls==="biz"?"bizl":"techl")}</span></h3>${dl(c)}</section>`).join("");
+      parts.push({k:"views",label:t("tab_views"),html:`<div class="views2">${vs("biz",w,L["bv_"+p.id])}${vs("tech","t",L["tv_"+p.id])}</div>`});
+    }
     if(p.demo)parts.push({k:"lens",label:t("tab_lens"),html:`<div class="lens"><div class="seg" role="group"><button data-lens="anomaly" aria-pressed="true">${t("lens_a")}</button><button data-lens="forecast" aria-pressed="false">${t("lens_f")}</button></div>${lensSVG()}<p class="lenscap" aria-live="polite">${t("lens_ca")}</p><p class="note">${t("sample")}</p></div>`});
     if(p.video)parts.push({k:"video",label:t("tab_video"),html:video});
     const links=p.links.filter(l=>l.href).map(l=>`<a href="${l.href}" target="_blank" rel="noopener">${(lang==="ar"&&l.ar)||l.label}</a>`).join("");
@@ -411,6 +443,8 @@ function renderProjects(){
       <div class="stage rv" style="--i:2;${c}">
         ${parts.map((b,i)=>`<div class="panel" id="${p.id}-${b.k}" role="tabpanel" ${i?"hidden":""}>${b.html}${i<parts.length-1?`<button class="next ${w}" data-to="${parts[i+1].k}">${t("nextbtn")}: ${parts[i+1].label}</button>`:""}</div>`).join("")}
       </div>${p.id==="plm"?`<div class="pl-title rv" style="--i:4" aria-hidden="true"><div><span>${t("pl1")}</span><b>PLM</b></div><div><span>${t("pl2")}</span><b>Zamil</b></div><div><span>${t("pl3")}</span><b>1 / 1</b></div></div>`:""}`;
+    sec.querySelectorAll(".panel").forEach((pn,i)=>{pn.dataset.ptop=ptag(p)+" · "+parts[i].label});
+    sec.querySelectorAll(".v").forEach(v=>{v.dataset.ptop=ptag(p)+" · "+t(v.classList.contains("biz")?"bizl":"techl")+(v.dataset.part?"  "+v.dataset.part:"")});
     const show=k=>{
       sec.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===k));
       sec.querySelectorAll(".panel").forEach(pn=>pn.hidden=pn.id!==`${p.id}-${k}`);
@@ -470,6 +504,7 @@ const fine=matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduce;
 function renderDeck(){
   $("#work-h").textContent=t("workh");
   const deck=$("#deck");deck.innerHTML=PROJECTS.map(cardHTML).join("");
+  $$(".dkcard").forEach((c,i,all)=>c.dataset.ptop=t("nav_projects")+" · "+(i+1)+"/"+all.length);
   $$(".dkcard").forEach(card=>{
     const i=+card.dataset.i,face=card.querySelector(".dkface");let sx=0,id=null,dx=0,busy=false;
     card.addEventListener("click",e=>{if(+card.dataset.d>0&&!e.target.closest("button"))selectProject(i)});
@@ -515,6 +550,20 @@ const refresh=()=>{SLIDES=$$(".slide:not([hidden])");
   $$("#dots button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
   labelDots();$$("#dots button").forEach((b,i)=>b.setAttribute("aria-current",i===cur))};
 const PH = () => matchMedia("(max-width:900px),(pointer:coarse)").matches;   /* phone and touch: used by the phone-only parts */
+const SNAPSEL="#about,#contact,#more,.cpanel,.dkcard,.slide.proj>.info,.slide.proj .panel:not([id$='-views']),.slide.proj .v";
+function fitPhone(){
+  if(!PH())return;
+  $$(SNAPSEL).forEach(card=>{
+    if(!card.offsetHeight)return;
+    const el=card.matches(".dkcard")?card.querySelector(".dkface"):card;   /* a project card clips inside its face */
+    el.classList.remove("scrolls");const kids=[...el.children];kids.forEach(c=>c.style.zoom="");
+    let z=1;
+    while(el.scrollHeight>el.clientHeight+1&&z>.88){z=Math.round((z-.04)*100)/100;kids.forEach(c=>c.style.zoom=z)}
+    if(el.scrollHeight>el.clientHeight+1)el.classList.add("scrolls");
+  });
+}
+let fitT=0;const fitSoon=()=>{clearTimeout(fitT);fitT=setTimeout(fitPhone,120)};
+let tier=PH()&&innerHeight<780;addEventListener("resize",()=>{const t2=PH()&&innerHeight<780;if(t2!==tier){tier=t2;if(typeof apply==="function")apply(lang)}fitSoon()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSoon);
 function markHere(){$$("#dots button").forEach((b,i)=>{const on=i===cur||(SLIDES[cur]&&SLIDES[cur].matches(".proj,.more")&&SLIDES[i]&&SLIDES[i].id==="projects");b.dataset.here=String(!!on)})}
 function labelDots(){$$("#dots button").forEach((b,i)=>{const h=SLIDES[i].querySelector("h1,h2");const txt=h?h.textContent:SLIDES[i].dataset.title;b.setAttribute("aria-label",txt);b.title=txt;const k=SLIDES[i].dataset.title;b.dataset.nav=T[lang]["nav_"+k]||"";b.dataset.grp=SLIDES[i].matches(".proj,.more")?"proj":""});markHere()}
 function go(i){i=Math.max(0,Math.min(SLIDES.length-1,i));SLIDES[i].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
@@ -524,7 +573,7 @@ function openDeep(id){
   PROJECTS.forEach(p=>{if(p.id!==id)$("#"+p.id).hidden=true});
   $("#projects").after(sec);sec.after(more);
   sec.hidden=false;more.hidden=false;openId=id;deep=true;
-  renderMore();refresh();
+  renderMore();refresh();fitSoon();
   requestAnimationFrame(()=>requestAnimationFrame(()=>goId(id)));
 }
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();goId(a.dataset.go)});
@@ -565,6 +614,7 @@ function apply(l){
   $("#lang").textContent=T[l].other;$("#theme").textContent=T[l][root.dataset.theme==="dark"?"light":"dark"];
   renderAsk();renderWho();renderMag();renderProjects();renderDeck();renderCerts();renderContacts();if(openId)renderMore();
   if(!SLIDES.length)refresh();else labelDots();
+  fitSoon();
   SLIDES.forEach((s,i)=>s.classList.toggle("is-active",i===cur));
 }
 $("#lang").onclick=()=>{const next=lang==="en"?"ar":"en";

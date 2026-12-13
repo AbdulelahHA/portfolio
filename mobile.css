@@ -1,58 +1,66 @@
-/* PHONE AND TOUCH: a layout made for a phone, not the desktop page shrunk down.
+/* PHONE AND TOUCH: a layout made for a phone, scrolled like a feed.
    Loaded on screens up to 900px wide and on touch devices (see the link tags in index.html), after base.css and desktop.css.
-   One column, sections as tall as their content, 16px body text, 44px touch targets, a thumb-reach bottom bar, free scrolling. */
+   Every panel is exactly one screen tall, one swipe moves to the next panel, and nothing scrolls inside a panel.
+   Pages with more than a screen of content are split into several panels (app.js builds them); a panel that still
+   would not fit is shrunk a little by app.js (fitPhone) so it does. One column, 16px text, 44px touch targets, a bottom bar. */
 
-:root{--m-pad:20px;--m-nav:64px}
-html{scroll-snap-type:none;scroll-behavior:smooth}
-body{padding-bottom:calc(var(--m-nav) + env(safe-area-inset-bottom));font-size:1rem;line-height:1.6;-webkit-text-size-adjust:100%}
+:root{--hdr:56px;--nav:64px;--m-pad:20px;--ph:calc(100svh - var(--hdr) - var(--nav) - env(safe-area-inset-bottom,0px))}
+html{scroll-snap-type:y mandatory;scroll-padding-top:var(--hdr);scroll-padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px));scroll-behavior:smooth;overscroll-behavior-y:contain}
+body{padding-top:var(--hdr);padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px));font-size:1rem;line-height:1.6;-webkit-text-size-adjust:100%}
 :where(a,button,summary,[role=tab],[role=slider]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 /* ---- header: brand and the two switches, one line ---- */
-.top{padding:6px var(--m-pad);gap:8px;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--line)}
+.top{height:var(--hdr);padding:0 var(--m-pad);gap:8px;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--line)}
 .brand{display:inline-flex;align-items:center;min-height:44px;font-size:1.0625rem;white-space:nowrap}
 .ctl{gap:6px}
 .ctl .chip[data-go=contact]{display:none}   /* Contact lives in the bottom bar */
 .chip{min-height:44px;padding-inline:14px;font-size:.9375rem}
 
 /* ---- bottom bar: the four pages, within thumb reach ---- */
-.dots{inset:auto 0 0 0;top:auto;transform:none;display:flex;justify-content:space-around;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-radius:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);z-index:40}
+.dots{inset:auto 0 0 0;top:auto;transform:none;display:flex;justify-content:space-around;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-radius:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);z-index:40}
 .dots button{flex:1;width:auto;height:52px;padding:0;border-radius:12px;background:none;display:grid;place-items:center;font:500 .875rem var(--font-body);color:var(--muted)}
 .dots button::before{content:attr(data-nav)}
 .dots button[aria-current=true]{height:52px;background:none}
 .dots button[data-here=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--violet)}
 .dots button[data-grp=proj]{display:none}
 
-/* ---- every page: as tall as its content, left-aligned, one column ---- */
-.slide{min-height:0;scroll-snap-align:none;scroll-margin-top:60px;padding:32px var(--m-pad) 40px;justify-items:stretch;align-content:start;text-align:start;gap:16px}
-.slide h2{font-size:clamp(1.9rem,8.5vw,2.4rem);text-align:start}
+/* ---- pages are stacks of one-screen panels ---- */
+.slide{min-height:0;display:block;padding:0;gap:0;overflow:visible;scroll-snap-align:none;text-align:start}
+.slide h2{font-size:clamp(1.7rem,8vw,2.2rem);text-align:start}
+
+/* a panel: exactly one screen between the header and the bottom bar, snapping one swipe at a time */
+#about,#contact,#more,.cpanel,.dkcard,.slide.proj>.info,.slide.proj .panel:not([id$="-views"]),.slide.proj .v{scroll-snap-align:start;scroll-snap-stop:always;height:var(--ph);overflow:hidden;box-sizing:border-box}
+.scrolls{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+/* a small label at the top of a panel: where you are */
+:is(.cpanel,.dkcard,.slide.proj .panel,.slide.proj .v)::before{content:attr(data-ptop);display:block;font:500 .75rem var(--font-mono);letter-spacing:.04em;color:var(--muted);margin-bottom:10px}
 
 /* about */
-.hero{scroll-margin-top:0;padding-top:88px;gap:14px;justify-items:start}
-.hero h1{font-size:clamp(2.5rem,12vw,3.4rem);max-width:none;text-align:start}
-.headline{max-width:none;font-size:1.25rem;line-height:1.45}
-.about{max-width:none;font-size:1.0625rem}
-.who{justify-items:start;gap:10px;margin:0}
+#about{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:12px var(--m-pad)}
+.hero h1{font-size:clamp(2.1rem,10vw,2.9rem);max-width:none;text-align:start}
+.headline{max-width:none;font-size:1.1875rem;line-height:1.4}
+.about{max-width:none;font-size:1rem}
+.who{justify-items:start;gap:8px;margin:0}
 .status{font-size:1rem}
-.club{margin:0}
+.club{margin:0;font-size:.9375rem}
 .interests{justify-content:flex-start}
+.interests ul,.magrow ul{justify-content:flex-start}
 .mag{width:100%}
+.magrow{grid-template-columns:1fr}
+.magk{min-width:0}
 .hint{display:none}
 
-/* certificates: a compact list, one certificate per row, grouped by field */
-.slide.certs{padding-top:32px;gap:8px}
+/* certificates: the page title and caption stay for screen readers; each panel holds a few fields as a compact list */
+.slide.certs h2,.slide.certs .certsub,.slide.work h2,.slide.work .worksub{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .slide.certs::before,.slide.certs::after{display:none}
-.slide.certs h2{font-size:clamp(1.9rem,8.5vw,2.4rem)}
-.slide.certs .certsub{text-align:start;font-size:1rem}
-.slide.certs .certrail.wall{display:block;min-height:0;width:100%;max-height:none;overflow:visible;overscroll-behavior:auto;padding:0;margin:8px 0 0}
-.rows,.row,.col{display:block}
-.grp{display:block;margin-bottom:26px}
-.sign{margin:0 0 10px;font-size:.8125rem}
-.shelves{display:grid;gap:10px}
-.grow{display:grid;gap:10px;width:100%!important;padding:0}
+.slide.certs .certrail.wall{display:block;min-height:0;width:100%;max-height:none;overflow:visible;padding:0;margin:0}
+.cpanel{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:12px var(--m-pad)}
+.cpanel .grp{display:block;width:100%;margin:0}
+.sign{margin:0 0 8px;font-size:.8125rem}
+.shelves{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%}
+.grow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%!important;padding:0}
 .grow::before,.grow::after{display:none}
 .fr{--fw:92px!important;position:relative;width:100%!important;display:grid;grid-template-columns:92px minmax(0,1fr);justify-items:stretch;gap:14px;align-items:center;padding:8px 12px 8px 8px;border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:14px;background:var(--surface);transform:none!important;animation:none!important}
 .fr .frame{position:static;width:92px;padding:4px;filter:none;box-shadow:0 4px 10px -4px var(--shade)}
-/* the whole row is the tap target: see the phone-only click handler in app.js */
 .fr .glass{display:none}
 .fr .paper b,.fr .paper .by{display:none}
 .fr .plaque{margin:0;padding:0;background:none;box-shadow:none;border-radius:0;max-width:none}
@@ -60,59 +68,65 @@ body{padding-bottom:calc(var(--m-nav) + env(safe-area-inset-bottom));font-size:1
 .fr .plaque b{white-space:normal;font-size:1rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .fr .plaque span{white-space:normal;font-size:.8125rem;line-height:1.4}
 
-/* projects: four cards, one under the other, each fully readable */
-.slide.work{padding-top:32px}
-.worksub{display:none}
-.dk{display:grid;gap:18px;padding:0;margin:8px 0 0;width:100%;touch-action:auto}
-.dkcard{position:static;grid-area:auto;min-height:0!important;align-self:auto}
+/* projects: one project per screen */
+.slide.work .dk{display:block;padding:0;margin:0;width:100%;touch-action:auto}
+.dkcard{position:relative;display:flex;flex-direction:column;min-height:0!important;padding:12px 14px 10px}
 .dkcard[data-d]{transform:none!important;opacity:1!important;pointer-events:auto!important;z-index:auto;cursor:default}
 .dkcard[data-d] .dkmain,.dkcard[data-d] .dkcorner{visibility:visible!important}
 .dkcard .dkmain>*{animation:none!important}
-.dkface{border-radius:20px;padding:6px 0 0;min-height:0}
-.dkface::before,.dkface::after{display:none}
-.dkcorner,.dkviews{display:none}
-.dkhead{gap:10px;padding:16px 16px 4px}
-.dkhead h3,.dkcard:not([data-d="0"]) .dkhead h3{font-size:1.35rem;white-space:normal;overflow:visible;text-overflow:clip}
-.dkmain{display:grid;gap:12px;padding:0 12px 12px}
-.dkcols{grid-template-columns:1fr;gap:14px}
-.dkwhat{max-width:none;font-size:1.0625rem;line-height:1.6}
-.dkrow{display:grid;gap:8px}
-.dkroles li{font-size:.9375rem;padding:6px 12px}
+.dkface{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:20px;padding:4px 0 0;overflow:hidden}
+.dkface::before,.dkface::after,.dkcorner,.dkviews{display:none}
+.dkhead{gap:10px;padding:12px 14px 2px}
+.dkhead h3,.dkcard:not([data-d="0"]) .dkhead h3{font-size:1.3rem;white-space:normal;overflow:visible;text-overflow:clip}
+.dkmain{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:0 10px 10px}
+.dkpanel{flex:1;min-height:0;display:flex;flex-direction:column}
+.dkcols{grid-template-columns:1fr;gap:12px;flex:1}
+.dkwhat{max-width:none;font-size:1.0625rem;line-height:1.55}
+.dkrow{display:grid;gap:6px}
+.dkroles li{font-size:.9375rem;padding:5px 12px}
 .dkrow .chips li{font-size:.8125rem}
 .dkgo{min-height:56px;font-size:1.125rem}
 
-/* a project's own page */
-.proj{display:block;padding:32px var(--m-pad) 44px}
-.info{display:grid;gap:14px}
-.info h2{font-size:clamp(1.9rem,8.5vw,2.4rem)}
+/* a project's own page: a cover screen, then one screen for each part */
+.slide.proj{display:block;padding:0}
+.slide.proj>.info{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px var(--m-pad)}
+.info h2{font-size:clamp(1.9rem,9vw,2.5rem)}
 .back{display:inline-flex;align-items:center;min-height:44px}
-.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-inline:calc(var(--m-pad) * -1);padding-inline:var(--m-pad);scrollbar-width:none;scroll-snap-type:x proximity}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;white-space:nowrap;scroll-snap-align:start;min-height:44px;font-size:.9375rem}
-.stage{margin-top:18px;padding:20px 18px;border-radius:20px;min-height:0;display:block}
-.brief{gap:18px}
+.tabs,.next{display:none}
+.stage{display:contents}
+.slide.proj .panel[hidden]{display:block}
+.slide.proj .panel[id$="-views"]{display:contents}
+.views2{display:contents}
+.slide.proj .panel:not([id$="-views"]),.slide.proj .v{display:block;margin:8px 14px;height:calc(var(--ph) - 16px);scroll-margin-top:8px;padding:18px 18px 14px;border-radius:20px;background:var(--surface);border:1px solid var(--line);color:var(--ink);animation:none}
+.slide.proj .v+.v{border-top:1px solid var(--line);padding-top:18px}
+.views2 .v h3{margin-bottom:10px}
+.brief{gap:14px}
 .brief dt{font-size:1rem}
-.brief dd{font-size:1rem;line-height:1.65}
-.next,.seg button{min-height:44px}
+.brief dd{font-size:1rem;line-height:1.6}
+.seg button{min-height:44px}
 .links a,.olinks a{display:inline-flex;align-items:center;min-height:44px}
 .pl-title{display:none}
+.proj[data-p=maal] :is(.panel,.v){border-radius:22px;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 24px 60px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+.proj[data-p=plm] :is(.panel,.v){border-radius:3px;border:2px solid rgba(255,255,255,.7);background:rgba(8,28,58,.62);outline:1px solid rgba(255,255,255,.28);outline-offset:4px}
+.proj:is([data-p=afc],[data-p=wc]) :is(.panel,.v){border-radius:18px;background:rgba(4,22,15,.78);border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 60px -24px rgba(0,0,0,.8)}
 
 /* the "explore the rest" page */
-.ovmini{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:14px}
+#more{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:12px var(--m-pad)}
+.slide.more h2{font-size:clamp(1.5rem,7vw,1.9rem)}
+.ovmini{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:12px}
 .ovmini .m{width:100%}
 .ovmini .m button{width:100%;min-height:48px;justify-content:center}
-.slide.more h2{font-size:clamp(1.6rem,7vw,2rem)}
 
 /* contact */
-.slide.contact{padding-top:32px}
-.cwrap{grid-template-columns:1fr;gap:10px}
+#contact{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px var(--m-pad)}
+.cwrap{grid-template-columns:1fr;gap:6px}
 .chead{text-align:start;justify-items:start}
 .csub{font-size:1rem}
-.crow{padding:16px 4px}
-.crow .cl{font-size:1.5rem}
+.crow{padding:14px 4px}
+.crow .cl{font-size:1.4rem}
 .crow .cv{font-size:.9375rem;overflow-wrap:anywhere}
 
-/* small things: tap targets, readable type */
+/* small things */
 .magnet{min-height:44px;padding-inline:18px}
 .plaque span,.chips li{font-size:.8125rem}
 @media (hover:none){.cert .cvhint{opacity:.8;translate:0 0}}
@@ -128,14 +142,34 @@ body{padding-bottom:calc(var(--m-nav) + env(safe-area-inset-bottom));font-size:1
 .cv-fig{max-width:96vw}
 .cv-prev,.cv-next{top:auto;bottom:max(18px,env(safe-area-inset-bottom));translate:none}
 .cv-fig figcaption a{display:inline-flex;align-items:center;min-height:44px}
-.magrow{grid-template-columns:1fr}
-.magk{min-width:0}
-.slide.certs{display:flex;flex-direction:column;overflow:visible}
-.slide.certs .certrail.wall{flex:none;height:auto}
-.interests ul,.magrow ul{justify-content:flex-start}
-.slide.certs{padding-inline:var(--m-pad);align-items:stretch}
-.slide.certs .certrail.wall{align-self:stretch;width:100%}
-.col,.grp{width:100%}
-.shelves{width:100%;grid-template-columns:minmax(0,1fr)}
-.grow{grid-template-columns:minmax(0,1fr)}
-.slide.contact{min-height:calc(100svh - 60px)}
+
+/* short phones (about 640px tall or less): tighter spacing so each screen still fits */
+@media (max-height:700px){
+  #about{gap:8px;padding-block:8px}
+  .hero h1{font-size:clamp(1.8rem,9vw,2.3rem)}
+  .headline{font-size:1.0625rem}
+  .about,.status,.club{font-size:.9375rem}
+  .interests{gap:6px}
+  .tag{padding:3px 11px;font-size:.75rem}
+  .mag{padding:8px 10px;gap:6px}
+  .magnet{min-height:40px;padding:6px 14px;font-size:.9375rem}
+  #more{gap:10px}
+  .slide.more h2{font-size:1.35rem}
+  .ovmini{gap:8px}
+  .ovmini .m{padding:12px 14px;gap:8px}
+  .ovmini .m b{font-size:1rem}
+  .ovmini .m button{min-height:44px}
+}
+
+/* the page-level wrappers carry no padding of their own: the panels inside do */
+.slide.certs,.slide.work,.slide.proj,.slide.more,.slide.contact,.slide.hero{padding:0;gap:0}
+.slide.hero{display:block}
+.slide.certs{display:block}
+.dkcols{align-content:center}
+.slide.proj .v>h3{display:none}
+.slide[hidden]{display:none}
+.cpanel{justify-content:flex-start;text-align:start}
+.cpanel>.grp:first-of-type{margin-top:auto}
+.cpanel>.grp:last-of-type{margin-bottom:auto}
+.cpanel::before,.dkcard::before,.slide.proj .panel::before,.slide.proj .v::before{text-align:start}
+.slide.proj>.info::after{content:"↓";align-self:center;margin-top:auto;font-size:1.5rem;color:var(--muted);opacity:.7}
