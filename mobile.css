@@ -1,0 +1,483 @@
+/* phones and touch: the same page, reshaped. Sections still snap; a bottom bar replaces the side dots; project covers swipe sideways. */
+:root{--hdr:56px;--nav:62px;--pad:18px}
+.coopbar,.ctl .tlink[data-go]{display:none}
+.top{gap:10px;padding-inline:12px}
+.prog{width:74px;height:30px}
+.brand{font-size:1rem;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ctl{margin-inline-start:auto;gap:0}
+.tlink{padding:6px 10px;min-height:44px}
+.dots{inset:auto 0 0 0;translate:none;display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding-bottom:env(safe-area-inset-bottom);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.dots button{width:auto;height:var(--nav);justify-content:center}
+.dots button::before{position:absolute;top:0;inset-inline:22%;width:auto;height:3px;border-radius:0 0 3px 3px;background:transparent}
+.dots button[aria-current=true]::before{width:auto;background:var(--violet)}
+.dots span{position:static;opacity:1;background:none;color:var(--muted);padding:0;font:500 .72rem var(--font-body);text-align:center;white-space:normal;line-height:1.2}
+.dots button[aria-current=true] span{color:var(--ink);font-weight:700}
+.snap{min-height:100svh;padding:calc(var(--hdr) + 18px) var(--pad) calc(var(--nav) + env(safe-area-inset-bottom) + 18px);gap:20px}
+.snap h2{font-size:clamp(2rem,9vw,2.8rem)}
+.hint{display:none}
+.hero{grid-template-columns:1fr;align-content:center;gap:14px;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 14px)}
+.pillwrap{order:-1;height:clamp(150px,25svh,260px);justify-self:start;margin-inline-start:6px}
+.sticker{inset-inline-start:auto;inset-inline-end:-96px;bottom:18%;font-size:.78rem;padding:8px 12px}
+.herotext{gap:12px}
+.role{font-size:.9rem}
+.coop{font-size:.92rem;padding:10px 14px}
+.statement{grid-template-columns:1fr;gap:26px}
+.big{font-size:clamp(1.9rem,8.6vw,2.7rem)}
+.facts div{padding:11px 0}.facts dd{font-size:1rem}
+.doing{gap:26px}
+.dolist{grid-template-columns:1fr;gap:18px}
+.dolist li{padding-top:14px;gap:8px}
+.dolist h3{font-size:1.35rem}
+.dolist p{font-size:.95rem;line-height:1.5}
+.build{gap:28px}
+.marquees{gap:22px}
+.lg{width:38px;height:38px}
+.mq li{font-size:1.05rem;gap:10px}.mq-track{--g:44px}
+.work{gap:18px}
+.workhead{max-width:none}
+.viewer{grid-template-columns:minmax(0,1fr) 36px;gap:8px;margin-inline:calc(var(--pad)*-1) 0;padding-inline-start:var(--pad)}
+.deck{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y;margin-inline:0}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;grid-area:auto;grid-template-columns:1fr;opacity:1;visibility:visible;transform:none;scroll-snap-align:start;scroll-snap-stop:always;border-radius:22px;max-height:calc(100svh - var(--hdr) - var(--nav) - 112px);overflow-y:auto;scrollbar-width:none}
+.card-side{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.card-n{font-size:2.2rem}.card-tag{font-size:.9rem}
+.card-main{padding:16px;gap:12px}
+.card-main h3{font-size:1.35rem}
+.card-w{font-size:.92rem;line-height:1.5}
+.card-views{grid-template-columns:1fr;gap:12px}
+.card-views h4{margin-bottom:6px}
+.vb li{font-size:.9rem;line-height:1.4}
+.vt pre{font-size:.72rem;padding:10px 12px}
+.card-go .btn{min-height:46px;padding:10px 18px}
+.pmark{gap:6px}
+.pmark button{width:34px;height:34px}.pmark b{font-size:.8rem}
+@media (max-height:760px){
+  .card-w{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .vb li:nth-child(n+4){display:none}
+  .card-main{gap:9px;padding:12px 14px}
+  .card-main h3{font-size:1.2rem}
+  .card-go{gap:8px 16px}
+  .pillwrap{height:clamp(130px,22svh,200px)}
+}
+.pp{padding-inline:16px}
+.pp-cover{grid-template-columns:1fr;gap:6px}
+.pp-n{font-size:4.6rem}
+.pp-grid,.pp-views{grid-template-columns:1fr}
+.pp-end{flex-direction:column;align-items:stretch}
+.pp-end .btn{width:100%;justify-content:space-between}
+.edu{grid-template-columns:1fr;gap:26px;align-content:center}
+.degree h2{font-size:1.9rem}
+.edun{margin-top:0}.edun b{font-size:3rem}
+.dxcard{padding:18px 18px 16px;gap:10px;box-shadow:6px 6px 0 var(--violet)}
+[dir=rtl] .dxcard{box-shadow:-6px 6px 0 var(--violet)}
+.dxk{font-size:2.8rem}
+.dxsteps li{padding:9px 0;gap:12px}.dxsteps p{font-size:.88rem;line-height:1.4}
+.certs{padding-top:calc(var(--hdr) + 24px)}
+.cg{grid-template-columns:1fr;gap:12px}
+.cg h3{position:static}
+.cg-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.contact{display:block;padding:0}
+.cvside,.cwrap{min-height:100svh;padding:calc(var(--hdr) + 14px) var(--pad) calc(var(--nav) + env(safe-area-inset-bottom) + 14px);scroll-snap-align:start;scroll-snap-stop:always;align-content:center}
+.cvside{gap:10px}
+.cvh{font-size:1.5rem}.cvhint{font-size:.85rem}
+.board{width:min(100%,360px);padding:30px 12px 12px}
+.sheet{height:clamp(300px,50svh,480px);padding:28px 16px 20px}
+.cvbody{font-size:.98rem}.cvname{font-size:2.1rem}
+.cwrap h2{font-size:clamp(2.2rem,11vw,3rem)}
+.crow{grid-template-columns:minmax(4.6rem,6.5rem) minmax(0,1fr) auto;padding:12px 2px;min-height:56px;gap:10px}
+.cval{font-size:1rem}
+.crow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l a" "v a";gap:2px 12px;padding:11px 2px}
+.cl{grid-area:l}.cval{grid-area:v;font-size:.98rem}.ca{grid-area:a}
+.edun{display:none}
+.degree{gap:8px}.degree h2{font-size:1.6rem}.eduw{font-size:1.02rem}.edud{font-size:.92rem}
+.dxdef{font-size:.92rem;line-height:1.45}.dxcard h3{font-size:1.2rem}
+.dxsteps li{padding:7px 0}.dxsteps h4{font-size:.95rem}.dxsteps b{width:30px;height:30px}.dxsteps li{grid-template-columns:30px minmax(0,1fr)}
+.dxfoot{padding-top:8px}
+
+[lang=ar] .arname{font-size:clamp(2.2rem,11vw,3rem)}
+.seen button{min-height:44px;padding:8px 2px}
+.cvbody .cvl{display:inline-block;padding-block:9px;margin-block:-9px}
+.cvcerts{gap:6px}
+/* second pass: stacked covers become a sideways row; the logo wall, the education band and the certificate table, sized for a phone */
+.deck{padding-top:0}
+.card{transform:none!important;z-index:auto;background:var(--surface);border-top-width:6px}
+.card .card-head{height:auto;padding:14px 16px 2px;flex-wrap:wrap}
+.card .card-head h3{font-size:1.3rem;white-space:normal;flex-basis:100%;margin-top:4px}
+.card:not(.on) .card-body{visibility:visible}
+.card-body{padding:6px 16px 16px;gap:12px}
+.bigword{font-size:40vw;bottom:-.05em}
+.badge{width:190px}.badge h2{font-size:1.6rem}
+.wall{gap:16px}
+.wtrack{gap:28px;padding-inline-end:28px}
+.wtrack li{width:calc(42px*var(--s));height:calc(42px*var(--s))}
+.emq span{font-size:4.6rem}
+.eprog{width:100%}
+.edun{display:flex}.edun b{font-size:2.6rem}
+.dxsteps li{padding:6px 0}
+.cbox{grid-template-columns:1fr;gap:14px}
+.ctabs{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding:2px var(--pad)}
+.ctabs::-webkit-scrollbar{display:none}
+.ctabs button{flex:none;grid-template-columns:10px auto auto;padding:8px 14px;min-height:44px;font-size:.9rem;gap:8px}
+.ctabs button[aria-selected=true]{padding-inline-start:14px}
+.cstage{min-height:0;padding:14px;border-radius:20px}
+.cfield{margin-bottom:10px}.cfield b{font-size:1.2rem}
+.cdeal{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+.tile{padding:6px 6px 8px;border-radius:12px;gap:6px}
+.tmeta b{font-size:.74rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tmeta span{display:none}
+.card-n{font-size:.85rem}
+.card-w{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vb li:nth-child(n+4){display:none}
+.vt pre{font-size:.7rem;line-height:1.6}
+.card .card-head h3{font-size:1.2rem}
+.dxtop{padding:6px 14px}.dxk{font-size:2.6rem}.dxcard h3{font-size:1.1rem}.dxsteps p{font-size:.85rem}
+/* third pass, phone */
+.sig{font-size:2rem;top:4px;inset-inline-start:14px}[lang=ar] .sig{font-size:1.35rem}
+.ctl{top:6px;inset-inline-end:6px}
+.hub{width:100%;height:clamp(260px,44vh,360px)}
+.badge{width:170px}.badge h2{font-size:1.35rem}
+.viewer{grid-template-columns:1fr;gap:12px;margin-inline:0;padding-inline-start:0}
+.ptop{order:-2}.pmark{order:-1;display:flex;justify-content:center;gap:8px}
+.pt-l h3{font-size:1.2rem;flex-basis:100%}.pt-r{gap:12px}.pt-r .btn{min-height:44px;padding:8px 16px}
+.office{height:auto;display:grid;gap:22px;perspective:1200px}
+.office::after{display:none}
+.screen,.laptop{position:relative;inset:auto;width:100%}
+.screen{height:min(42svh,360px)}
+.screen-mount{display:none}
+.face{border-width:8px;border-radius:14px}
+.notes{grid-template-columns:1fr;gap:10px;padding:12px}
+.note p{font-size:.8rem}
+.vsc{height:min(32svh,260px);font-size:.7rem}
+.vact{display:none}
+.mug{left:auto;right:4px;bottom:-8px;transform:scale(.6);transform-origin:bottom right}
+.why{gap:12px}
+.dxbadge{width:64px;height:64px}.dxbadge b{font-size:1.2rem}
+.whyq{font-size:1.75rem}.whyx{font-size:.92rem;line-height:1.5}
+.whyflow li{font-size:.78rem;padding:6px 11px}
+.spark.s2{display:none}
+.ctabs{gap:10px;padding-top:4px}
+.ctabs .folder,.ctabs .folder[aria-selected=true]{flex:0 0 150px;width:150px}
+.fbody{padding:10px 12px}.fname{font-size:.85rem}
+.ctabs .folder[aria-selected=true] .fbody{translate:0 0}
+.chalk{width:min(100%,360px)}
+.office{grid-template-columns:minmax(0,1fr)}
+.screen,.laptop{min-width:0}
+.ctabs .folder,.ctabs .folder[aria-selected=true]{flex:0 0 190px;width:190px}
+.fname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wall{opacity:.9}
+.vtab{min-height:36px}
+/* fourth pass, phone: the room stacks */
+.room{height:auto;display:grid;gap:14px;padding:14px;border-radius:22px}
+.win,.desk,.lamp{display:none}
+.tv{position:relative;inset:auto;width:100%;height:min(46svh,380px);left:auto;top:auto}
+.room .laptop{position:relative;inset:auto;width:100%;left:auto;bottom:auto}
+.room .kb{margin:0 -4%}
+.room .mug{position:absolute;left:auto;right:14px;bottom:auto;top:calc(min(46svh,380px) + 28px);transform:scale(.5);transform-origin:top right}
+.bookwrap{position:relative;inset:auto;width:100%;justify-items:start}
+.books{flex-direction:row;overflow-x:auto;gap:8px;scrollbar-width:none;padding:8px 2px 4px}
+.books::-webkit-scrollbar{display:none}
+.book{flex:0 0 auto;width:auto;height:44px}
+.book.on{transform:translateY(-6px)}
+.bridge{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr)}
+.blink .dxbadge{width:58px;height:58px}
+.bnode{padding:10px 8px}.bnode b{font-size:.86rem}.bnode span{font-size:.64rem}
+.chalkcv{width:min(100%,360px)}.chalkcv .cvbody{font-size:.95rem;gap:12px}.chalkcv .cvbody h4{font-size:1.35rem}
+.room{grid-template-columns:minmax(0,1fr)}
+.tv,.room .laptop,.bookwrap{min-width:0;max-width:100%}
+.tv{height:min(40svh,330px)}
+.room .mug{top:calc(min(40svh,330px) + 28px)}
+.workhead .sub{display:none}
+.room .vsc{height:min(30svh,230px)}
+/* fifth pass, phone */
+.room{padding:0;gap:16px}
+.room::after{display:none}
+.tv::after{display:none}
+.tv{width:100%;right:auto}
+.room .laptop{width:100%}
+.bookwrap{width:100%}
+/* sixth pass, phone */
+.room{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px;padding:0}
+.room::before{left:-4%;right:-4%;top:-10px;bottom:auto;height:min(46svh,420px);border-radius:999px 999px 28px 28px}
+.tv,.room .laptop,.bookwrap{grid-column:1;grid-row:auto}
+.bscreen .notes{grid-template-columns:1fr}
+.room .mug{display:none}
+.bookwrap{justify-items:start}.books{justify-content:flex-start;overflow-x:auto;padding-top:26px}
+.book{height:calc(92px - var(--k)*5px);flex:0 0 42px}
+.room .ptop{grid-row:auto}
+.tv{height:auto}
+.room .kb{margin:0 -2%}
+.room .laptop{z-index:1}
+.bookwrap{z-index:3}
+.room::before{height:min(40svh,380px)}
+.room .ptop{order:-3}.bookwrap{order:-2;gap:8px}.books{padding-top:24px}
+.bookhint{text-align:start}
+/* seventh pass, phone */
+.room{grid-template-columns:minmax(0,1fr);gap:16px}
+.tv,.room .laptop,.bookwrap,.room .mug{grid-column:1;grid-row:auto}
+.room .mug{display:none}
+.bscreen{padding-bottom:0}
+.vside,.vmini,.vmenu{display:none}
+.vsearch{min-width:50%}
+.cbadge{width:48px;height:48px}.cbadge .lg,.cbadge>svg:not(.cbg){width:22px;height:22px}
+.sticker{width:96px;height:96px;font-size:.72rem;inset-inline-end:-70px;inset-inline-start:auto}
+.spk{display:none}
+.bscreen{padding-bottom:0}
+
+/* ===== ninth pass, phone projects: pick a project, read its title, then one view at a time =====
+   Chips instead of notebook spines (full names, no truncation), a pill switch between the business view and the
+   tech view (the thumb slides, like the language/theme switches on anas.juzr.sa), sticky notes as a sideways deck
+   with the next note peeking in, and a slim code window with no desktop chrome. */
+#projects .viewer{display:flex;flex-direction:column;gap:16px}
+#projects .room{display:contents}
+#projects .room::before,#projects .room::after{display:none}
+#projects .bookwrap{order:1;width:100%;padding:0}
+#projects .ptop{order:2}
+#projects .pviews{order:3}
+#projects .tv,#projects .laptop{order:4}
+#projects .mug,#projects .bookhint{display:none}
+#projects .books{display:flex;flex-wrap:wrap;gap:8px;padding:0;overflow:visible;justify-content:flex-start}
+#projects .book{writing-mode:horizontal-tb;height:auto;min-height:40px;width:auto;flex:0 0 auto;padding:0 15px;border-radius:999px;font-size:.84rem;transform:none;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--ink);transition:background-color .2s,color .2s}
+#projects .book span{white-space:nowrap}
+#projects .book.on{background:var(--c);color:var(--on);box-shadow:none;transform:none}
+#projects .book:active{transform:scale(.97)}
+.pviews{display:grid;grid-template-columns:1fr 1fr;position:relative;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,var(--bg));isolation:isolate}
+.pviews button{position:relative;z-index:1;min-height:42px;border:0;background:none;border-radius:999px;font:600 .92rem var(--font-body);color:var(--muted);transition:color .2s}
+.pviews button[aria-selected=true]{color:var(--bg)}
+.pthumb{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--ink);transition:transform .3s cubic-bezier(.23,1,.32,1)}
+#room[data-view=tech] .pthumb{transform:translateX(100%)}
+[dir=rtl] .pthumb{left:auto;right:4px}[dir=rtl] #room[data-view=tech] .pthumb{transform:translateX(-100%)}
+#room[data-view=biz] .laptop,#room[data-view=tech] .tv{display:none}
+/* business view: the notes become a sideways deck */
+#projects .tv{width:100%;height:auto;padding:0;background:none;box-shadow:none;border-radius:0}
+#projects .bscreen{height:auto;padding:0;background:none;border-radius:0;overflow:visible}
+#projects .bscreen .bhead{display:none}
+#projects .bscreen .notes{display:flex;gap:12px;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
+  padding:8px var(--pad) 18px;margin-inline:calc(var(--pad)*-1);scroll-padding-inline:var(--pad)}
+#projects .bscreen .notes::-webkit-scrollbar{display:none}
+#projects .bscreen .note{flex:0 0 84%;scroll-snap-align:start;rotate:none;min-height:190px;padding:18px 16px 16px;border-radius:14px;box-shadow:0 14px 24px -18px rgba(0,0,0,.5)}
+#projects .bscreen .note h4{font-size:.95rem;margin-bottom:6px}
+#projects .bscreen .note p{font-size:.95rem;line-height:1.5}
+#projects .bscreen .note::before{display:none}
+/* tech view: a slim code window */
+#projects .laptop{width:100%;margin:0}
+#projects .lid{padding:0;background:none;box-shadow:none;border-radius:0}
+#projects .kb{display:none}
+#projects .vsc{height:auto;aspect-ratio:auto;border-radius:16px;font-size:.78rem;line-height:1.6;box-shadow:0 20px 40px -26px rgba(0,0,0,.6)}
+#projects .vtabs,#projects .vact,#projects .vside,#projects .vmini,#projects .vmenu{display:none}
+#projects .vbar{height:34px;padding:0 14px}
+#projects .vsearch{min-width:0;margin-inline-start:auto}
+#projects .vcrumb{padding:8px 14px;font-size:.7rem}
+#projects .vcode{height:auto;overflow:visible;padding:8px 0 14px}
+#projects .ln{grid-template-columns:24px minmax(0,1fr);gap:8px;padding-right:14px}
+#projects .vstatus{height:24px;font-size:.62rem}
+#projects .vstatus span:nth-child(n+4){display:none}
+@media (prefers-reduced-motion:reduce){.pthumb,#projects .book{transition:none}}
+#projects .ptop .tag{display:none}  /* the chosen chip already names the project */
+/* the room is laid out left-to-right for the desktop scene; on a phone, Arabic reads right-to-left again */
+[dir=rtl] .pviews,[dir=rtl] #projects .books,[dir=rtl] #projects .bscreen .notes{direction:rtl}
+[dir=rtl] #projects .ptop{direction:rtl}
+
+/* certificates on a phone: every folder in view, two to a row, nothing hidden off to the side */
+#certs .ctabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;margin-inline:0;padding:4px 0 0}
+#certs .ctabs .folder,#certs .ctabs .folder[aria-selected=true]{flex:none;width:auto;min-width:0;padding-top:14px}
+#certs .ctabs .folder .fbody{min-height:46px;padding:8px 12px;font-size:.84rem;line-height:1.25}
+#certs .ctabs .folder[aria-selected=true] .fbody{translate:0 0}
+#certs .ctabs .sheets{display:none}
+.cvx{gap:12px}.cvx-job{padding:16px 18px}
+#certs .ctabs .fname{white-space:normal;overflow:visible;text-overflow:clip;display:block}
+
+/* the bottom bar is solid, so page text never shows through it */
+.dots{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 -1px 0 var(--line)}
+
+/* How I work, round 3 on phones: the statement and the four points share one screen */
+#statement .big{font-size:clamp(1.7rem,7.4vw,2.4rem)}
+#statement .howk{margin-bottom:6px}
+.howa{font-size:.95rem;line-height:1.45;margin-bottom:8px}
+.howl li{padding:7px 0;font-size:.86rem;line-height:1.4}
+/* 3. the Business / Tech switch answers a press */
+.pviews button{transition:color .2s,transform .16s var(--ease-out)}
+.pviews button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.pviews button:active{transform:none}}
+
+
+.badge h2{font-size:1.15rem}
+/* Round 4: education on phones */
+.edates{gap:8px 24px}.edates dd{font-size:1rem}
+.dxl{gap:6px}.dxl-h{font-size:.95rem}
+.dxl li{grid-template-columns:1fr;gap:0;padding:6px 10px}
+.dxl li b{font-size:.86rem}.dxl li span{font-size:.82rem;line-height:1.35}
+#do h2{font-size:clamp(1.6rem,7.4vw,2.1rem)}
+#degree .edun{display:none}
+
+/* Round 5: Roles panels on phones: stacked bars, the open one grows down like an accordion */
+.rpanels{flex-direction:column;height:auto;gap:8px}
+.rp{flex:none;display:grid;grid-template-rows:58px 0fr;border-radius:18px;transition:grid-template-rows .45s var(--ease-in-out)}
+.rp.on{grid-template-rows:0px 1fr}
+.rp::after{font-size:6.5rem}
+.rp-tab{position:relative;inset:auto;flex-direction:row-reverse;padding:0 20px;font-size:1.15rem;overflow:hidden}
+.rp-tab::before{font-size:1.6rem}
+.rp-tab span{writing-mode:horizontal-tb;rotate:0deg}
+.rp-body{position:relative;inset:auto;min-height:0;overflow:hidden}
+.rp-in{width:auto;height:auto;padding:18px 18px 20px;gap:10px}
+.rp-in h3{font-size:1.75rem}
+.rp-what{font-size:1rem}
+.rp-cols{grid-template-columns:1fr;gap:12px;margin-top:4px;padding-top:12px}
+.rp-c p{font-size:.86rem;line-height:1.45}
+.rp-open{margin-top:8px;min-height:40px;font-size:.86rem}
+
+/* Round 5: Education on phones */
+.edu{gap:22px}
+.degree h2{font-size:1.55rem}
+.etl b{font-size:1rem}
+.ewhy{margin-top:10px;padding-top:12px;gap:6px}
+.ewhy .whyq{font-size:1.3rem}.ewhy .whyx{font-size:.88rem}
+.dt-h{font-size:1.55rem}.dt-sub{font-size:.9rem}
+.dt-tabs{width:100%}
+.dt-tabs button{flex:1;padding:8px 6px;font-size:.76rem;white-space:normal;line-height:1.15;min-height:40px}
+.dt-card{grid-template-columns:1fr;gap:12px;padding:16px;min-height:0}
+.dt-stage{min-height:150px}
+.dt-ch b{font-size:1.25rem}.dt-ex{font-size:.9rem;margin-top:4px}
+/* Round 6: Roles on phones, neutral bars with the question word in colour */
+.rp-tab{flex-direction:row;justify-content:flex-start;gap:14px}
+.rp-q{font-size:1.15rem;min-width:3.4ch}
+.rp-qb{font-size:2.4rem}
+.rp-in h3{font-size:1.5rem}
+/* Round 6: the cycle on phones */
+.dt-def{font-size:.98rem}
+.dt-cycle{gap:24px}
+.dt-step{padding:11px 12px;border-radius:14px;gap:2px}
+.dt-step b{font-size:1rem}.dt-x{font-size:.76rem;line-height:1.4}
+.dt-mid{width:38px;height:38px}.dt-mid svg{width:18px;height:18px}
+.dt-loop{font-size:.85rem}
+
+/* Round 6: certificates on phones: chips scroll sideways in one row, cards snap one at a time */
+.cf{gap:12px}
+.cf-units{gap:6px}.cu-g{gap:3px}.cu-g i{width:14px;height:14px;border-radius:4px}
+.cf-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding:2px var(--pad)}
+.cf-chips::-webkit-scrollbar{display:none}
+.cf-chips button{flex:none;font-size:.86rem;min-height:40px;padding:6px 12px}
+.cf-rail{grid-auto-columns:74vw;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.cf-nav{display:none}
+.rp{grid-template-rows:50px 0fr}.rp.on{grid-template-rows:0px 1fr}
+.rp-qb{font-size:1.9rem}.rp-in{padding:14px 16px 16px;gap:7px}.rp-in h3{font-size:1.35rem}
+.rp-what{font-size:.94rem}.rp-cols{gap:9px;padding-top:9px}.rp-c h4{font-size:.78rem;margin-bottom:3px}.rp-c p{font-size:.82rem}
+.rp-open{min-height:38px;margin-top:4px}
+
+/* Round 7: Projects on phones, matching the wide layout: neutral chips (violet when picked), a violet view switch,
+   the business view on a small whiteboard with the notes as a sideways deck, and one sticky-note colour */
+#projects .book{background:var(--bg);border:1.5px solid var(--line);color:var(--ink);font:500 .86rem var(--font-body);box-shadow:none}
+#projects .book.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.pthumb{background:var(--violet)}
+.pviews button[aria-selected=true]{color:#fff}
+#projects .ptop h3{font-size:1.3rem;line-height:1.25}
+#projects .ptop .btn.go{min-height:44px;padding:8px 16px;font-size:.92rem}
+#projects .bscreen{padding:10px 0 6px;border:6px solid #d9d9df;outline:1px solid #c2c2ca;border-radius:14px;background:radial-gradient(#dcdde5 1.1px,transparent 1.5px) 0 0/16px 16px,#fdfdfd}
+[data-theme=dark] #projects .bscreen{border-color:#3a3a42;outline-color:#4a4a54;background:radial-gradient(#e3e3ea 1px,transparent 1.4px) 0 0/16px 16px,#f1f1f4}
+#projects .bscreen .notes{margin-inline:0;padding:6px 12px 14px;scroll-padding-inline:12px}
+#projects .bscreen .note{flex:0 0 82%;background:#fff3c4;color:#1d1b16;border-radius:3px;min-height:170px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 16px -12px rgba(60,45,0,.45)}
+#projects .bscreen .note p{color:#3b3628;font-size:.9rem}
+#projects .books{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding:2px var(--pad)}
+#projects .books::-webkit-scrollbar{display:none}
+#projects .ptop h3{font-size:1.15rem}
+#projects .ptop .btn.go{min-height:40px;padding:6px 14px;font-size:.88rem}
+.pviews button{min-height:38px;font-size:.88rem}
+#projects .bscreen .note{min-height:150px;padding:14px 14px 12px}
+#projects .bscreen .note p{font-size:.86rem;line-height:1.45}
+#projects .bscreen .note{min-height:0}
+/* Round 9: the project pill on phones */
+.ppill{font-size:1rem;padding:6px 16px 6px 6px;gap:9px}.ppill:not(:has(img)){padding:10px 18px}
+.ppill img{width:34px;height:34px}
+#projects .ptop .pt-l{gap:10px}
+/* Round 11 on phones */
+.plogo{width:58px;height:58px;border-radius:16px}
+.dt-cycle{padding:10px}
+.dt-step{grid-template-columns:1fr}.dt-step .dt-ic{grid-row:auto;width:30px;height:30px;border-radius:9px;margin-bottom:4px}.dt-step .dt-ic svg{width:17px;height:17px}
+
+/* round 13 (phone): education is two pages, the degree, then what digital transformation means */
+@media (max-width:900px){
+.edu{display:block;padding:0;min-height:0}
+#degree,#why{min-height:100svh;padding:calc(var(--hdr) + 14px) var(--pad) calc(var(--nav) + env(safe-area-inset-bottom) + 14px);scroll-snap-align:start;scroll-snap-stop:always;display:grid;align-content:center;gap:14px}
+}
+
+/* round 13 (phone): every page fits one screen, so the pager always stops on a whole page and nothing hides under the top or the tab bar */
+@media (max-width:900px) and (max-height:800px){
+.snap,#degree,#why,.cvside,.cwrap{padding-top:calc(var(--hdr) + 6px);padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 8px)}
+.statement{gap:14px}
+#statement .big{font-size:clamp(1.45rem,min(6.6vw,4.4svh),2.2rem)}
+#how-a{font-size:.84rem;line-height:1.4}
+.howl li{padding:5px 0;font-size:.8rem;line-height:1.38}
+.doing{gap:14px}
+#do h2{font-size:clamp(1.4rem,min(6.6vw,4.2svh),2rem)}
+.rp{grid-template-rows:46px 0fr}
+.rp-in{padding:12px 14px 14px;gap:6px}.rp-qb{font-size:1.6rem}.rp-in h3{font-size:1.25rem}
+.rp-what{font-size:.88rem}.rp-c p{font-size:.78rem;line-height:1.4}.rp-cols{gap:7px;padding-top:7px}
+.rp-flow{margin-top:6px;font-size:.7rem}.rp-flow li{padding:3px 7px}
+.work{gap:12px}
+#degree{gap:10px}
+.dt-def{font-size:.9rem;line-height:1.4}
+.dt-cycle{gap:16px;padding:8px}
+.dt-step{padding:9px 10px}.dt-step b{font-size:.92rem}.dt-x{font-size:.72rem;line-height:1.35}
+.dt-step .dt-ic{width:26px;height:26px;margin-bottom:2px}
+.dt-loop{font-size:.78rem}
+}
+
+@media (max-width:900px){#edu{padding:0!important}}
+@media (max-width:900px) and (max-height:800px){
+#projects .ptop .pt-l{flex-wrap:nowrap;align-items:center;gap:12px}
+#projects .pt-l h3{flex:1 1 auto;flex-basis:auto;font-size:1.02rem;line-height:1.25}
+#projects .plogo{width:44px;height:44px;border-radius:12px}
+#projects .pt-r:empty{display:none}
+#projects .pt-r .plink{min-height:36px;font-size:.88rem}
+#projects .viewer{gap:10px}
+.pviews button{min-height:36px}
+.crow{padding:7px 2px;min-height:0}
+.cbadge{width:40px;height:40px}.cbadge .lg,.cbadge>svg:not(.cbg){width:19px;height:19px}
+.cval{font-size:.88rem;overflow-wrap:anywhere}
+#contact-h{font-size:clamp(1.8rem,9vw,2.4rem)}
+.cwrap{gap:12px}
+}
+@media (max-width:900px){#contact{padding:0!important}}
+@media (max-width:900px) and (max-height:680px){
+.snap,#degree,#why,.cvside,.cwrap{padding-top:calc(var(--hdr) + 2px);padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 4px)}
+#statement .big{font-size:clamp(1.3rem,min(6vw,4svh),2rem)}
+#how-a{font-size:.8rem}.howl li{padding:4px 0;font-size:.76rem;line-height:1.34}
+.rp{grid-template-rows:42px 0fr}.rp-c p{font-size:.74rem}.rp-what{font-size:.84rem}.rp-in h3{font-size:1.15rem}.rp-qb{font-size:1.4rem}
+.dt-def{font-size:.84rem}.dt-cycle{gap:12px}.dt-x{font-size:.68rem}.dt-loop{font-size:.72rem}
+.certs{gap:10px}
+.cvside{gap:6px}
+}
+@media (max-width:900px){
+.cf-rail.cyl{margin-inline:0;padding-inline:0}
+.cf-rail.cyl .cc{width:min(64vw,250px);margin-left:calc(min(64vw,250px)/-2)}
+.cf-nav{display:flex;margin-top:0}.cf-nav .cf-btn{width:40px;height:40px}
+.cf-railwrap{margin-inline:calc(var(--pad)*-1)}
+}
+@media (max-width:900px){.bin{height:min(21svh,190px);margin-top:16px}.cvside{overflow-x:clip}}
+@media (max-width:900px) and (max-height:720px){.bin{height:96px;margin-top:8px}}
+@media (max-width:900px) and (max-height:760px){
+.cf-rail.cyl .cc{width:min(56vw,220px);margin-left:calc(min(56vw,220px)/-2)}
+.cf-rail.cyl .cc .cc-body{padding:10px 12px 12px}
+.cf-nav .cf-btn{width:36px;height:36px}
+.crow{padding:5px 2px}
+.cwrap{gap:8px}
+}
+@media (max-width:900px) and (max-height:760px){
+.cf-rail.cyl{margin-block:0}
+.cf-rail.cyl .cc{top:4px}
+.certs .cf{gap:8px}
+#certs-h{font-size:clamp(1.6rem,8vw,2.1rem)}
+}
+@media (max-width:900px) and (max-height:760px){.signoff{font-size:.78rem;margin-top:0}}
+/* round 14 (phone): the roles page is exactly one screen; the open panel takes the room left and scrolls inside if it needs to */
+@media (max-width:900px){
+#do{height:100svh;min-height:0;grid-template-rows:auto minmax(0,1fr);align-content:stretch}
+#rpanels{min-height:0;display:flex;flex-direction:column;gap:8px}
+#rpanels .rp{flex:none}
+#rpanels .rp.on{flex:0 1 auto;min-height:0;grid-template-rows:0px minmax(0,1fr)}
+#rpanels .rp.on .rp-body{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+
+/* roles on a phone: the text uses the full panel width, so the longest role fits without scrolling */
+#rpanels .rp-what{max-width:none;line-height:1.3}#rpanels .rp-flow{margin-top:0;gap:5px 3px}#rpanels .rp-flow li:not(.lbl){font-size:.7rem;padding:2px 7px}
+@media (max-height:720px){#do .rp-in{gap:4px!important;padding:10px 14px!important}#rpanels .rp-what{font-size:.82rem!important;line-height:1.25}#rpanels .rp-open{min-height:32px!important;padding:4px 14px}#rpanels .rp-c p{line-height:1.3}}

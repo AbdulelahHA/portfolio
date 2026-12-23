@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>/* intro: hide the page before first paint, once per visit, never with reduced motion or a deep link */try{var seen=null;try{seen=sessionStorage.getItem("intro")}catch(e){}if(!seen&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Abdulelah Alsalamah, software engineering student at PSU</title>
+<meta name="description" content="Senior software engineering student at Prince Sultan University in the Digital Transformation track, looking for a co-op in technology product management, project management or business analysis.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Kalam:wght@400;700&family=Caveat:wght@600;700&family=Mrs+Saint+Delafield&family=Permanent+Marker&family=Caveat+Brush&family=Aref+Ruqaa:wght@700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0b0d'/%3E%3Ctext x='32' y='44' font-family='Ubuntu,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Abdulelah Alsalamah">
+<meta property="og:description" content="Senior software engineering student at PSU, looking for a co-op in product management, project management or business analysis.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="base.css?v=76">
+<link rel="stylesheet" href="desktop.css?v=76" media="(min-width:901px), (hover:hover) and (pointer:fine)">
+<link rel="stylesheet" href="mobile.css?v=76" media="(max-width:900px), (hover:none) and (pointer:coarse)">
+</head>
+<body>
+<a class="sig" href="#about" data-go="about" aria-label="Abdulelah Alsalamah"><span id="sigtext">Abdulelah</span></a>
+<nav class="ctl" aria-label="Page settings">
+  <button class="tlink lang" id="lang" type="button">عربي</button>
+  <button class="tlink" id="theme" type="button">Dark</button>
+</nav>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
+
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+<div class="topband" aria-hidden="true"></div>
+<main id="feed">
+  <!-- About: the opening -->
+  <section class="snap hero" id="about" data-nav="about" aria-labelledby="h1name">
+    <div class="herotext">
+      
+      <h1 class="sr" id="h1name"></h1>
+      <div class="nameart rv" style="--i:1" id="nameart" aria-hidden="true"></div>
+      <p class="role rv" style="--i:2" data-i18n="headline"></p>
+    </div>
+    <figure class="pillwrap rv" style="--i:2">
+      <div class="pill" id="pill"><img id="photo" src="media/me.jpg" alt="" width="468" height="807" decoding="async"><span class="mono" id="mono" aria-hidden="true">A</span></div>
+      <figcaption class="sticker" data-i18n="sticker">Open to co-op</figcaption>
+    </figure>
+    <p class="hint" aria-hidden="true"><span data-i18n="swipe">Scroll down</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></p>
+  </section>
+
+  <section class="snap statement" id="statement" data-nav="about" aria-labelledby="statement-h">
+    <p class="big rv" style="--i:0" id="statement-h"></p>
+    <div class="howw rv" style="--i:1"><p class="howk" id="how-h"></p><p class="howa" id="how-a"></p><ul class="howl" id="howlist"></ul></div>
+  </section>
+
+  <!-- What I do -->
+  <section class="snap doing" id="do" data-nav="do" aria-labelledby="do-h">
+    <h2 class="rv" style="--i:0" id="do-h" data-i18n="do_h"></h2>
+    <div class="rpanels rv" style="--i:1" id="rpanels"></div>
+  </section>
+
+  <!-- What I build with -->
+  <section class="snap build" id="build" data-nav="build" aria-labelledby="build-h">
+    <div class="wall" id="wall" aria-hidden="true"></div>
+    <div class="hub"><div class="badge rv" style="--i:0"><svg class="badgebg" viewBox="0 0 220 220" aria-hidden="true" id="badgebg"></svg><h2 id="build-h" data-i18n="toolsh">Experienced with</h2></div></div>
+    <ul class="sr" id="toollist"></ul>
+  </section>
+
+  <!-- Education: the degree, then the certificates by field -->
+  <section class="snap edu" id="edu" data-nav="edu" aria-labelledby="edu-h">
+    <div class="edubg" id="edubg" aria-hidden="true"></div>
+    <div class="degree rv" style="--i:0" id="degree"></div>
+    <aside class="why rv" style="--i:1" id="why" aria-labelledby="why-h"></aside>
+  </section>
+  <section class="snap certs" id="certs" data-nav="edu" aria-labelledby="certs-h">
+    <header class="certhead rv" style="--i:0"><h2 id="certs-h" data-i18n="certh"></h2><p class="sub" id="certsub"></p></header>
+    <div class="cf rv" style="--i:1">
+      <div class="cf-units" id="cunits" aria-hidden="true"></div>
+      <div class="cf-chips" id="cchips" role="tablist" data-i18n-aria="certpick"></div>
+      <div class="cf-railwrap"><div class="cf-rail" id="crail" role="tabpanel" tabindex="0"></div>
+        <div class="cf-nav"><button type="button" class="cf-btn" id="cfprev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="cf-btn" id="cfnext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="snap work" id="projects" data-nav="projects" aria-labelledby="work-h">
+    <div class="workhead">
+      <h2 class="rv" style="--i:0" id="work-h" data-i18n="workh"></h2>
+      <p class="sub rv" style="--i:1" id="worksub" data-i18n="worksub"></p>
+    </div>
+    <span class="bigword" id="bigword" aria-hidden="true"></span>
+    <div class="viewer" id="viewer">
+      <div class="ptop" id="ptop"></div>
+      <div class="room" id="room" data-view="biz">
+        <div class="pviews" role="tablist" aria-label="Project views"><span class="pthumb" aria-hidden="true"></span><button type="button" role="tab" data-view="biz" aria-selected="true" id="pv-biz"></button><button type="button" role="tab" data-view="tech" aria-selected="false" id="pv-tech"></button></div>
+        <div class="tv"><div class="bscreen" id="bscreen" aria-live="polite"></div><i class="static" id="static" aria-hidden="true"></i></div>
+        <div class="laptop"><div class="lid"><div class="vsc" id="vsc"></div></div><div class="kb" aria-hidden="true"></div></div>
+        <div class="mug" aria-hidden="true"><svg class="steam" viewBox="0 0 40 46"><path d="M10 44c-6-8 6-12 0-20s4-12 0-20"/><path d="M22 44c-6-8 6-12 0-20s4-12 0-20"/><path d="M33 44c-6-8 6-12 0-20s4-12 0-20"/></svg><span class="mug-body"></span></div>
+        <div class="bookwrap"><p class="bookhint" id="bookhint"></p><div class="books" id="books" role="group" aria-label="Projects"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact: the summary, then the ways to reach me -->
+  <section class="snap contact" id="contact" data-nav="contact" aria-labelledby="contact-h">
+    <div class="cvside rv" style="--i:0" id="cv"></div>
+    <div class="cwrap">
+      <h2 class="rv" style="--i:1" id="contact-h" data-i18n="contacth">Contact</h2>
+      <ul class="clist" id="contacts"></ul>
+      <p class="signoff rv" style="--i:8" id="signoff"></p>
+    </div>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -2.4 0 0 0 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="g" in2="w" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<dialog class="ppage" id="ppage" aria-labelledby="pp-h"></dialog>
+<dialog class="cview" id="certview" aria-label="Certificate">
+  <button class="cv-close" id="cvclose" type="button" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="cv-nav cv-prev" id="cvprev" type="button" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="cv-nav cv-next" id="cvnext" type="button" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <figure class="cv-fig" id="cvfig"><img id="cvimg" alt=""><figcaption id="cvcap"></figcaption></figure>
+</dialog>
+<script src="app.js?v=76"></script>
+</body>
+</html>
